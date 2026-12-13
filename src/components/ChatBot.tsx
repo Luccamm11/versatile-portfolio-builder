@@ -37,7 +37,10 @@ const ChatBot = () => {
   }, [messages, isTyping]);
 
   const sendToAgent = async (userMessage: string, currentHistory: Message[]): Promise<string> => {
-    const apiUrl = '/api/chat';
+    const apiUrl =
+      window.location.hostname === 'luccam.com.br'
+        ? 'https://www.luccam.com.br/api/chat'
+        : '/api/chat';
     const historyPayload = currentHistory
       .filter((msg) => msg.id !== '1')
       .slice(-10)
