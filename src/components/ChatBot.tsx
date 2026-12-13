@@ -149,7 +149,7 @@ const ChatBot = () => {
               {message.isBot && <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-slate-800 flex items-center justify-center flex-shrink-0 text-gray-600 dark:text-gray-400"><Gem size={16} /></div>}
 
               <div
-                className={`max-w-[80%] p-3 rounded-lg text-sm ${message.isBot
+                className={`max-w-[80%] p-3 rounded-lg text-sm whitespace-pre-line leading-relaxed ${message.isBot
                   ? 'bg-gray-100 dark:bg-slate-900 text-gray-800 dark:text-gray-200'
                   : 'bg-portfolio-600 text-white'
                   }`}
