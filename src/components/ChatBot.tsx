@@ -18,7 +18,7 @@ const ChatBot = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: '⚠️ Assistente temporariamente indisponível. Por questões de orçamento, o bot está fora do ar. Para dúvidas, entre em contato diretamente: luccammiranda@gmail.com',
+      text: 'Olá! Sou o assistente virtual do Lucca Miranda. Posso responder dúvidas sobre os serviços dele (sites, automações e IA), projetos do portfólio ou formas de contato. Como posso ajudar?',
       isBot: true,
       timestamp: new Date()
     }
@@ -36,36 +36,41 @@ const ChatBot = () => {
     scrollToBottom();
   }, [messages, isTyping]);
 
-  // --- LÓGICA CORRIGIDA E FUNCIONAL ---
-  //testando
-  const sendToN8n = async (userMessage: string): Promise<string> => {
-    // IMPORTANTE: Coloque a URL correta do seu webhook n8n aqui
-    const webhookUrl = 'https://primary-production-37034.up.railway.app/webhook/chatbot-portfolio';
+  const sendToAgent = async (userMessage: string, currentHistory: Message[]): Promise<string> => {
+    const apiUrl = '/api/chat';
+    const historyPayload = currentHistory
+      .filter((msg) => msg.id !== '1')
+      .slice(-10)
+      .map((msg) => ({
+        role: msg.isBot ? 'model' : 'user',
+        text: msg.text,
+      }));
 
     try {
-      const response = await fetch(webhookUrl, {
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        // O corpo da requisição que o seu n8n funcional espera
         body: JSON.stringify({
-          question: userMessage
+          question: userMessage,
+          history: historyPayload,
         }),
       });
 
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        throw new Error(`Erro HTTP: ${response.status}`);
+        if (typeof data?.reply === 'string' && data.reply.trim()) {
+          return data.reply;
+        }
+        throw new Error(data?.error || `Erro HTTP: ${response.status}`);
       }
 
-      const data = await response.json();
-
-      // *** A MUDANÇA CRUCIAL ESTÁ AQUI ***
-      // Lendo a resposta do campo "reply" que configuramos no n8n, em vez de "output"
       return data.reply || 'Desculpe, não consegui processar sua pergunta no momento.';
 
     } catch (error) {
-      console.error('Erro ao conectar com n8n:', error);
+      console.error('Erro ao conectar com o assistente:', error);
 
       toast({
         title: "Erro de Conexão",
@@ -87,13 +92,14 @@ const ChatBot = () => {
       timestamp: new Date()
     };
 
+    const previousMessages = messages;
     setMessages(prev => [...prev, userMessage]);
     const currentMessage = inputMessage;
     setInputMessage('');
     setIsTyping(true);
 
     try {
-      const botResponseText = await sendToN8n(currentMessage);
+      const botResponseText = await sendToAgent(currentMessage, previousMessages);
 
       const botResponse: Message = {
         id: (Date.now() + 1).toString(),
