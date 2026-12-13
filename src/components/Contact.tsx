@@ -58,7 +58,7 @@ const Contact = () => {
             <div className="mt-8">
               <h4 className="font-bold text-gray-800 dark:text-white mb-4">Me encontre online</h4>
               <a
-                href="https://wa.me/qr/QJ5EUPTS3RVJH1"
+                href="https://wa.me/5537998246294"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 transition-colors hover-scale"
