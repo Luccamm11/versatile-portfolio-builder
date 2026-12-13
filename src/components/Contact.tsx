@@ -50,7 +50,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-800 dark:text-white">Telefone</h4>
-                  <a href="tel:+5537998084178" className="text-portfolio-600 dark:text-portfolio-400 hover:underline">(37) 99808-4178</a>
+                  <a href="tel:+5537998246294" className="text-portfolio-600 dark:text-portfolio-400 hover:underline">(37) 99824-6294</a>
                 </div>
               </div>
             </div>
