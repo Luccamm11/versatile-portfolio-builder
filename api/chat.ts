@@ -18,9 +18,15 @@ interface VercelResponseLike {
   end: () => void;
 }
 
-const DEFAULT_MODEL = 'gemini-3.8-flash';
+const MODEL_CHAIN = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.6-flash',
+  'gemini-3.8-flash',
+];
+const REQUEST_TIMEOUT_MS = 3500;
+const TOTAL_DEADLINE_MS = 8500;
 const MAX_QUESTION_LENGTH = 1000;
-const MAX_HISTORY_ITEMS = 10;
+const MAX_HISTORY_ITEMS = 8;
 
 const SYSTEM_PROMPT = `Você é o assistente virtual oficial do portfólio de Lucca Miranda.
 Seu papel é atender visitantes como um consultor atencioso e inteligente: primeiro entender o negócio e a necessidade do cliente, e depois mostrar como o trabalho do Lucca pode resolver o problema dele.
@@ -91,6 +97,85 @@ function sanitizeHistory(rawHistory: unknown): ChatHistoryItem[] {
     }));
 }
 
+function buildLocalFallbackReply(question: string): string {
+  const q = question.toLowerCase();
+
+  if (q.includes('site') || q.includes('landing') || q.includes('loja') || q.includes('ecommerce')) {
+    return 'O melhor tipo de site depende do seu objetivo: Landing Page para captar clientes rápido, Site Institucional para passar credibilidade no Google, ou E-commerce para vender produtos online. Me conta qual é o seu ramo e objetivo — ou se preferir falar direto com o Lucca, chame no WhatsApp (37) 99824-6294.';
+  }
+
+  if (q.includes('preço') || q.includes('valor') || q.includes('orçamento') || q.includes('quanto')) {
+    return 'O investimento varia conforme o escopo do projeto (tipo de site, automação ou integração com IA). Para um orçamento rápido e sem compromisso, fale direto com o Lucca no WhatsApp (37) 99824-6294 ou pelo e-mail luccammiranda@gmail.com.';
+  }
+
+  return 'Posso te ajudar a escolher a melhor solução em sites, sistemas web, automações ou IA para o seu negócio. Me conte um pouco sobre o que você precisa — ou fale direto com o Lucca no WhatsApp (37) 99824-6294.';
+}
+
+async function callGeminiModel(
+  model: string,
+  apiKey: string,
+  contents: Array<{ role: string; parts: Array<{ text: string }> }>,
+  timeoutMs: number
+): Promise<{ ok: true; reply: string } | { ok: false; status: number }> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+
+  const generationConfig: Record<string, unknown> = {
+    temperature: 0.7,
+    maxOutputTokens: 600,
+  };
+
+  if (model.includes('3.6') || model.includes('3.8')) {
+    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
+
+  try {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: SYSTEM_PROMPT }],
+          },
+          contents,
+          generationConfig,
+        }),
+      }
+    );
+
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => '');
+      console.error(`Erro no modelo ${model}:`, response.status, errorText);
+      return { ok: false, status: response.status };
+    }
+
+    const data = await response.json();
+    const rawReply =
+      data?.candidates?.[0]?.content?.parts
+        ?.map((part: { text?: string }) => part?.text || '')
+        .join('')
+        .trim() || '';
+
+    const cleaned = cleanPlainText(rawReply);
+    if (!cleaned) {
+      return { ok: false, status: 502 };
+    }
+
+    return { ok: true, reply: cleaned };
+  } catch (error) {
+    console.error(`Falha/timeout no modelo ${model}:`, error);
+    return { ok: false, status: 504 };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 export default async function handler(req: VercelRequestLike, res: VercelResponseLike) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -106,8 +191,10 @@ export default async function handler(req: VercelRequestLike, res: VercelRespons
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({
-      error: 'GEMINI_API_KEY não configurada nas variáveis de ambiente da Vercel.',
+    return res.status(200).json({
+      reply: buildLocalFallbackReply(
+        typeof req.body?.question === 'string' ? req.body.question : ''
+      ),
     });
   }
 
@@ -118,7 +205,10 @@ export default async function handler(req: VercelRequestLike, res: VercelRespons
 
   const question = rawQuestion.trim().slice(0, MAX_QUESTION_LENGTH);
   const history = sanitizeHistory(req.body?.history);
-  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+
+  const modelsToTry = process.env.GEMINI_MODEL
+    ? [process.env.GEMINI_MODEL, ...MODEL_CHAIN.filter((m) => m !== process.env.GEMINI_MODEL)]
+    : MODEL_CHAIN;
 
   const contents = [
     ...history.map((item) => ({
@@ -131,60 +221,20 @@ export default async function handler(req: VercelRequestLike, res: VercelRespons
     },
   ];
 
-  try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: SYSTEM_PROMPT }],
-          },
-          contents,
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 2048,
-          },
-        }),
-      }
-    );
+  const deadline = Date.now() + TOTAL_DEADLINE_MS;
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error('Erro na API do Gemini:', response.status, errorText);
+  for (const model of modelsToTry) {
+    const remaining = deadline - Date.now();
+    if (remaining < 1000) break;
 
-      if (response.status === 429) {
-        return res.status(429).json({
-          reply:
-            'Muitas perguntas em sequência no momento. Aguarde alguns segundos e tente novamente, ou fale diretamente pelo WhatsApp (37) 99824-6294.',
-        });
-      }
-
-      return res.status(502).json({
-        error: 'Falha ao consultar o modelo de IA.',
-      });
+    const timeoutMs = Math.min(REQUEST_TIMEOUT_MS, remaining);
+    const result = await callGeminiModel(model, apiKey, contents, timeoutMs);
+    if (result.ok) {
+      return res.status(200).json({ reply: result.reply });
     }
-
-    const data = await response.json();
-    const rawReply =
-      data?.candidates?.[0]?.content?.parts
-        ?.map((part: { text?: string }) => part?.text || '')
-        .join('')
-        .trim() || '';
-
-    const reply =
-      cleanPlainText(rawReply) ||
-      'Desculpe, não consegui gerar uma resposta agora. Você pode falar diretamente com o Lucca pelo e-mail luccammiranda@gmail.com.';
-
-    return res.status(200).json({ reply });
-  } catch (error) {
-    console.error('Erro interno no endpoint /api/chat:', error);
-    return res.status(500).json({
-      error: 'Erro interno ao processar sua pergunta.',
-    });
   }
+
+  return res.status(200).json({
+    reply: buildLocalFallbackReply(question),
+  });
 }

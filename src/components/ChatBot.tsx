@@ -49,7 +49,7 @@ const ChatBot = () => {
         text: msg.text,
       }));
 
-    try {
+    const requestOnce = async () => {
       const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
@@ -70,18 +70,30 @@ const ChatBot = () => {
         throw new Error(data?.error || `Erro HTTP: ${response.status}`);
       }
 
-      return data.reply || 'Desculpe, não consegui processar sua pergunta no momento.';
+      if (typeof data?.reply === 'string' && data.reply.trim()) {
+        return data.reply;
+      }
 
+      throw new Error('Resposta vazia do servidor');
+    };
+
+    try {
+      try {
+        return await requestOnce();
+      } catch (firstError) {
+        console.warn('Primeira tentativa falhou, tentando novamente...', firstError);
+        return await requestOnce();
+      }
     } catch (error) {
       console.error('Erro ao conectar com o assistente:', error);
 
       toast({
-        title: "Erro de Conexão",
-        description: "Não foi possível conectar com o assistente. Tente novamente.",
+        title: "Instabilidade temporária",
+        description: "Não foi possível obter resposta agora. Tente novamente em instantes.",
         variant: "destructive",
       });
 
-      return 'Desculpe, estou com problemas de conexão no momento. Por favor, tente novamente ou entre em contato diretamente: luccammiranda@gmail.com';
+      return 'Estou com uma instabilidade momentânea, mas você pode falar direto com o Lucca no WhatsApp (37) 99824-6294 ou pelo e-mail luccammiranda@gmail.com.';
     }
   };
 
