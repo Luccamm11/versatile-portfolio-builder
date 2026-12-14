@@ -41,7 +41,7 @@ const projects: Project[] = [
       'Página criada para apresentar os serviços de estética e facilitar o agendamento direto pelo WhatsApp.',
     deliverable:
       'Visual alinhado à marca, leitura simples no celular e estrutura preparada para busca local.',
-    image: '/images/jessicamm-beauty.jpg',
+    image: '/images/projects/jessica-miranda-beauty.png',
     imageFit: 'cover',
     imageBg: 'bg-[#f7f8fa]',
     liveUrl: 'https://jessicamm-beauty.vercel.app',
@@ -74,9 +74,9 @@ const projects: Project[] = [
       'Site corporativo para empresa de engenharia contra incêndio e pânico transmitir solidez e receber pedidos de orçamento.',
     deliverable:
       'Áreas de atuação organizadas, navegação clara e formulário integrado para atendimento comercial.',
-    image: '/images/visaoprojetos.svg',
-    imageFit: 'contain',
-    imageBg: 'bg-[#eef3f7]',
+    image: '/images/projects/visao-projetos.png',
+    imageFit: 'cover',
+    imageBg: 'bg-[#111827]',
     liveUrl: 'https://visaoprojetos.com',
     caseStudy: {
       context:
@@ -107,9 +107,9 @@ const projects: Project[] = [
       'Loja virtual voltada para moda unissex com vitrine organizada e sistema (CRM) completo para o lojista gerenciar o negócio.',
     deliverable:
       'O lojista cadastra produtos e fotos, acompanha clientes, pedidos e métricas em um só painel.',
-    image: '/images/excelentissimo.jpg',
-    imageFit: 'contain',
-    imageBg: 'bg-white',
+    image: '/images/projects/excelentissimo.png',
+    imageFit: 'cover',
+    imageBg: 'bg-[#0f0f0f]',
     liveUrl: 'https://exmo-site.vercel.app/',
     caseStudy: {
       context:
@@ -140,9 +140,9 @@ const projects: Project[] = [
       'Página focada em apresentar uma oferta de forma direta, com leitura rápida e chamada clara para ação.',
     deliverable:
       'Estrutura enxuta com promessa principal, benefícios organizados e carregamento veloz para anúncios.',
-    image: '/images/produto48h.jpg',
+    image: '/images/projects/produto-48h.png',
     imageFit: 'cover',
-    imageBg: 'bg-[#f7f8fa]',
+    imageBg: 'bg-[#18181b]',
     liveUrl: 'https://produto48h.vercel.app/',
     caseStudy: {
       context:
@@ -172,9 +172,9 @@ const projects: Project[] = [
       'Site comercial desenvolvido para apresentar e vender serviços de auditoria empresarial com clareza e autoridade.',
     deliverable:
       'Apresentação estruturada dos planos de auditoria, benefícios e captação direta de clientes.',
-    image: '/images/auditoriapro.jpg',
+    image: '/images/projects/auditoriapro.png',
     imageFit: 'cover',
-    imageBg: 'bg-[#f7f8fa]',
+    imageBg: 'bg-[#0f172a]',
     liveUrl: 'https://auditoriapro.vercel.app/',
     caseStudy: {
       context:
@@ -204,9 +204,9 @@ const projects: Project[] = [
       'Plataforma SaaS completa em produção para reunir indicadores, métricas e gestão operacional em tempo real.',
     deliverable:
       'Sistema ativo com gráficos, filtros avançados e leitura rápida para tomada de decisão.',
-    image: '/images/dashcore.png',
-    imageFit: 'contain',
-    imageBg: 'bg-white',
+    image: '/images/projects/dashcore.png',
+    imageFit: 'cover',
+    imageBg: 'bg-[#0b1120]',
     liveUrl: 'https://dashcore-pro.vercel.app/',
     caseStudy: {
       context:
