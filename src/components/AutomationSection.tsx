@@ -1,4 +1,5 @@
-import { Workflow, MessageCircle, BellRing, FileSpreadsheet, Bot, BarChart3 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Workflow, MessageCircle, BellRing, FileSpreadsheet, Bot, BarChart3, ArrowRight } from 'lucide-react';
 import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
 
 const useCases = [
@@ -46,7 +47,7 @@ const AutomationSection = () => {
                 com uma pessoa no controle do que importa.
               </p>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap gap-3">
                 <a
                   href={getWhatsAppUrl(WHATSAPP_MESSAGES.automacao)}
                   target="_blank"
@@ -57,6 +58,13 @@ const AutomationSection = () => {
                   <MessageCircle size={18} aria-hidden="true" />
                   Quero automatizar uma tarefa
                 </a>
+                <Link
+                  to="/automacao"
+                  className="inline-flex items-center justify-center gap-2 min-h-[50px] px-5 rounded-[14px] border border-[#d0d5dd] dark:border-slate-700 text-[#101828] dark:text-slate-100 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-sm transition-colors"
+                >
+                  Ver página de Automação e IA
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
               </div>
             </div>
 

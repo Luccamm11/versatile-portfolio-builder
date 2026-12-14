@@ -1,7 +1,9 @@
-import { MapPin, Mail, MessageCircle } from 'lucide-react';
+import { MapPin, Mail, MessageCircle, Instagram } from 'lucide-react';
 import ChatBot from './ChatBot';
 import {
   CONTACT_EMAIL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
   WHATSAPP_DISPLAY,
   WHATSAPP_MESSAGES,
   getWhatsAppUrl,
@@ -61,8 +63,8 @@ const Contact = () => {
               </a>
             </div>
 
-            {/* Cards secundários: E-mail e Localização */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {/* Cards secundários: E-mail, Instagram e Localização */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div className="rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6">
                 <div className="h-10 w-10 rounded-xl bg-[#eef3f7] dark:bg-slate-900 text-[#123c69] dark:text-sky-400 flex items-center justify-center mb-3">
                   <Mail size={20} aria-hidden="true" />
@@ -74,6 +76,22 @@ const Contact = () => {
                   className="text-sm font-medium text-[#123c69] dark:text-sky-400 hover:underline break-all"
                 >
                   {CONTACT_EMAIL}
+                </a>
+              </div>
+
+              <div className="rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6">
+                <div className="h-10 w-10 rounded-xl bg-[#eef3f7] dark:bg-slate-900 text-[#123c69] dark:text-sky-400 flex items-center justify-center mb-3">
+                  <Instagram size={20} aria-hidden="true" />
+                </div>
+                <h3 className="font-bold text-[#101828] dark:text-white mb-1">Instagram</h3>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('instagram_click', { location: 'contact' })}
+                  className="text-sm font-medium text-[#123c69] dark:text-sky-400 hover:underline break-all"
+                >
+                  {INSTAGRAM_HANDLE}
                 </a>
               </div>
 

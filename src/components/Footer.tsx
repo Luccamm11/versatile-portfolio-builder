@@ -1,5 +1,8 @@
+import { Link } from 'react-router-dom';
 import {
   CONTACT_EMAIL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
   WHATSAPP_DISPLAY,
   WHATSAPP_MESSAGES,
   getWhatsAppUrl,
@@ -18,6 +21,8 @@ const Footer = () => {
               <img
                 src="/images/logo-nova.jpeg"
                 alt="Logo Lucca Miranda"
+                width={36}
+                height={36}
                 className="h-9 w-9 rounded-lg object-cover border border-slate-700"
               />
               <span className="text-lg font-bold font-sora">Lucca Miranda</span>
@@ -34,24 +39,32 @@ const Footer = () => {
             </h4>
             <ul className="space-y-2 text-sm text-slate-300">
               <li>
-                <a href="#servicos" className="hover:text-white transition-colors">
+                <a href="/#servicos" className="hover:text-white transition-colors">
                   Site profissional
                 </a>
               </li>
               <li>
-                <a href="#servicos" className="hover:text-white transition-colors">
+                <a href="/#servicos" className="hover:text-white transition-colors">
                   Landing page
                 </a>
               </li>
               <li>
-                <a href="#servicos" className="hover:text-white transition-colors">
+                <a href="/#servicos" className="hover:text-white transition-colors">
                   Loja virtual
                 </a>
               </li>
               <li>
-                <a href="#automacao" className="hover:text-white transition-colors">
+                <Link to="/automacao" className="hover:text-white transition-colors">
                   Automação e IA
-                </a>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/criacao-de-sites-divinopolis"
+                  className="hover:text-white transition-colors"
+                >
+                  Sites em Divinópolis
+                </Link>
               </li>
             </ul>
           </div>
@@ -62,22 +75,22 @@ const Footer = () => {
             </h4>
             <ul className="space-y-2 text-sm text-slate-300">
               <li>
-                <a href="#portfolio" className="hover:text-white transition-colors">
+                <a href="/#portfolio" className="hover:text-white transition-colors">
                   Projetos
                 </a>
               </li>
               <li>
-                <a href="#como-funciona" className="hover:text-white transition-colors">
+                <a href="/#como-funciona" className="hover:text-white transition-colors">
                   Como funciona
                 </a>
               </li>
               <li>
-                <a href="#sobre" className="hover:text-white transition-colors">
+                <a href="/#sobre" className="hover:text-white transition-colors">
                   Sobre
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-white transition-colors">
+                <a href="/#faq" className="hover:text-white transition-colors">
                   FAQ
                 </a>
               </li>
@@ -102,6 +115,17 @@ const Footer = () => {
               </li>
               <li>
                 <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('instagram_click', { location: 'footer' })}
+                  className="hover:text-white transition-colors"
+                >
+                  Instagram: {INSTAGRAM_HANDLE}
+                </a>
+              </li>
+              <li>
+                <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="hover:text-white transition-colors break-all"
                 >
@@ -117,7 +141,7 @@ const Footer = () => {
 
         <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
           <p>© {currentYear} Lucca Miranda. Todos os direitos reservados.</p>
-          <a href="#home" className="hover:text-white transition-colors">
+          <a href="/#home" className="hover:text-white transition-colors">
             Voltar ao topo
           </a>
         </div>

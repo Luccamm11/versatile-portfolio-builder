@@ -4,11 +4,11 @@ import { ModeToggle } from './ModeToggle';
 import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
 
 const navLinks = [
-  { name: 'Serviços', href: '#servicos' },
-  { name: 'Projetos', href: '#portfolio' },
-  { name: 'Como funciona', href: '#como-funciona' },
-  { name: 'Sobre', href: '#sobre' },
-  { name: 'Contato', href: '#contato' },
+  { name: 'Serviços', href: '/#servicos' },
+  { name: 'Projetos', href: '/#portfolio' },
+  { name: 'Como funciona', href: '/#como-funciona' },
+  { name: 'Sobre', href: '/#sobre' },
+  { name: 'Contato', href: '/#contato' },
 ];
 
 const Navbar = () => {
@@ -52,7 +52,7 @@ const Navbar = () => {
     >
       <div className="container-page flex justify-between items-center gap-4">
         <a
-          href="#home"
+          href="/#home"
           className="text-lg md:text-xl font-bold text-[#123c69] dark:text-white font-sora tracking-tight flex items-center gap-2.5 shrink-0"
         >
           <img
@@ -66,7 +66,7 @@ const Navbar = () => {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
           {navLinks.map((link) => {
-            const isActive = activeSection === link.href.slice(1);
+            const isActive = activeSection === link.href.replace('/#', '');
             return (
               <a
                 key={link.name}
