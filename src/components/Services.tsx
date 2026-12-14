@@ -1,97 +1,169 @@
+import { Check, Globe, MousePointerClick, ShoppingBag, MessageCircle } from 'lucide-react';
+import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
 
-import { Code, Database, Bot } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+const offers = [
+  {
+    id: 'site-profissional',
+    icon: Globe,
+    title: 'Site profissional',
+    audience: 'Para clínicas, escritórios, comércios e prestadores de serviço',
+    promise:
+      'Uma página completa para apresentar seu negócio, mostrar serviços, responder dúvidas e receber contatos pelo WhatsApp.',
+    includes: [
+      'Página inicial profissional',
+      'Seção de serviços e sobre o negócio',
+      'Fotos e depoimentos, quando houver',
+      'Localização, horários e botão de WhatsApp',
+      'Estrutura básica para o Google (SEO)',
+      'Adaptação para celular e orientação de domínio',
+    ],
+    ctaLabel: 'Quero um site profissional',
+    whatsappMessage: WHATSAPP_MESSAGES.siteProfissional,
+    featured: true,
+  },
+  {
+    id: 'landing-page',
+    icon: MousePointerClick,
+    title: 'Landing page',
+    audience: 'Para campanha, lançamento, serviço específico ou captação de orçamento',
+    promise:
+      'Uma página focada em uma única ação: chamar no WhatsApp, pedir orçamento, agendar ou comprar.',
+    includes: [
+      'Mensagem principal direta e clara',
+      'Benefícios e prova do serviço',
+      'Perguntas frequentes objetivas',
+      'Chamada para WhatsApp ou formulário',
+      'Carregamento rápido no celular',
+      'Preparo para anúncios e compartilhamento',
+    ],
+    ctaLabel: 'Quero uma landing page',
+    whatsappMessage: WHATSAPP_MESSAGES.landingPage,
+    featured: false,
+  },
+  {
+    id: 'loja-virtual',
+    icon: ShoppingBag,
+    title: 'Loja virtual',
+    audience: 'Para quem quer vender produtos online com mais organização',
+    promise:
+      'Uma loja clara e segura para apresentar produtos, receber pedidos e facilitar a compra pelo celular.',
+    includes: [
+      'Catálogo organizado de produtos',
+      'Páginas individuais de produto',
+      'Carrinho e fluxo de checkout',
+      'Meios de pagamento combinados',
+      'Navegação pensada para o celular',
+      'Orientação inicial de uso',
+    ],
+    ctaLabel: 'Quero vender online',
+    whatsappMessage: WHATSAPP_MESSAGES.lojaVirtual,
+    featured: false,
+  },
+];
 
 const Services = () => {
-  const services = [
-    {
-      title: 'Criação de Sites e Sistemas Web',
-      description: 'Desenvolvo páginas de vendas de alta performance, lojas virtuais completas (e-commerce) e sistemas web personalizados para as necessidades do seu negócio.',
-      details: [
-        'Sites rápidos, modernos e otimizados para o Google',
-        'Lojas virtuais seguras para vender online',
-        'Sistemas de gestão interna sob medida',
-        'Páginas de vendas (landing pages) focadas em conversão',
-        'Segurança de dados e design moderno adaptável para celular'
-      ],
-      icon: Code
-    },
-    {
-      title: 'Automação de Tarefas & Robôs',
-      description: 'Crio robôs e sistemas que realizam trabalhos repetitivos de forma automática, liberando seu tempo e evitando erros humanos.',
-      details: [
-        'Automação de planilhas e tarefas burocráticas',
-        'Extração automática de dados de sites da web (Web Scraping)',
-        'Conexão automática entre as ferramentas que você já usa',
-        'Sistemas de alertas e relatórios automatizados no seu WhatsApp/Email',
-        'Integração de sistemas legados ou plataformas diferentes'
-      ],
-      icon: Database
-    },
-    {
-      title: 'Atendimento & Soluções com IA',
-      description: 'Implemento Inteligência Artificial para melhorar o atendimento ao seu cliente, automatizar respostas e analisar dados complexos de forma simples.',
-      details: [
-        'Assistentes virtuais e chatbots de atendimento inteligentes',
-        'Robôs de resposta rápida para leads de anúncios (ex: WhatsApp)',
-        'Classificação e leitura automática de documentos com IA',
-        'Integração de APIs de Inteligência Artificial (OpenAI GPT, Google Gemini)',
-        'Sistemas de recomendação de produtos automatizados'
-      ],
-      icon: Bot
-    }
-  ];
-
   return (
-    <section id="services" className="section-padding bg-white dark:bg-slate-950 transition-colors duration-500">
-      <div className="container mx-auto">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">Meus Serviços</h2>
-          <div className="w-20 h-1 bg-portfolio-600 mx-auto mb-8"></div>
-          <p className="text-gray-600 dark:text-gray-400 max-w-3xl mx-auto text-lg">
-            Ofereço soluções tecnológicas completas, desde desenvolvimento full stack
-            até automações inteligentes e integração com IA para impulsionar seu negócio.
+    <section id="servicos" className="section-padding bg-[#f7f8fa] dark:bg-slate-950 transition-colors">
+      <div className="container-page">
+        <div className="max-w-3xl mb-12">
+          <h2 className="text-[30px] md:text-[40px] leading-[1.15] font-bold text-[#101828] dark:text-white mb-4">
+            O site certo para o momento do seu negócio
+          </h2>
+          <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
+            Comece pelo essencial, apresente seu trabalho com profissionalismo e evolua quando
+            precisar vender, agendar ou automatizar.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <Card
-              key={index}
-              className="border border-gray-200 dark:border-slate-800 dark:bg-slate-900/50 hover:border-portfolio-300 dark:hover:border-portfolio-500 hover:shadow-md transition-all animate-fade-in animate-on-scroll portfolio-item"
-              style={{ animationDelay: `${index * 150}ms` }}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+          {offers.map((offer) => (
+            <div
+              key={offer.id}
+              className={`rounded-[20px] p-7 flex flex-col transition-all ${
+                offer.featured
+                  ? 'bg-white dark:bg-slate-900 border-2 border-[#123c69] dark:border-sky-500 shadow-md lg:scale-[1.02]'
+                  : 'bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 shadow-sm'
+              }`}
             >
-              <CardHeader className="pb-3">
-                <div className="w-12 h-12 bg-portfolio-100 dark:bg-portfolio-900/30 text-portfolio-600 dark:text-portfolio-400 rounded-lg flex items-center justify-center mb-4 floating-icon">
-                  <service.icon size={24} />
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <div className="h-11 w-11 rounded-xl bg-[#eef3f7] dark:bg-slate-800 text-[#123c69] dark:text-sky-400 flex items-center justify-center">
+                  <offer.icon size={22} aria-hidden="true" />
                 </div>
-                <CardTitle className="text-xl font-bold text-gray-800 dark:text-white">{service.title}</CardTitle>
-                <CardDescription className="text-gray-600 dark:text-gray-400">{service.description}</CardDescription>
-              </CardHeader>
+                {offer.featured && (
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#123c69] text-white dark:bg-sky-500 dark:text-slate-950">
+                    Mais procurado
+                  </span>
+                )}
+              </div>
 
-              <CardContent>
-                <ul className="space-y-2">
-                  {service.details.map((detail, detailIndex) => (
-                    <li key={detailIndex} className="text-gray-600 dark:text-gray-400 flex items-start hover-scale" style={{ animationDelay: `${(index * 150) + (detailIndex * 100)}ms` }}>
-                      <span className="text-portfolio-600 mr-2">•</span>
-                      <span>{detail}</span>
+              <h3 className="text-[22px] font-bold text-[#101828] dark:text-white mb-2">
+                {offer.title}
+              </h3>
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#123c69] dark:text-sky-400 mb-3">
+                {offer.audience}
+              </p>
+              <p className="text-[15px] leading-[1.6] text-[#475467] dark:text-slate-300 mb-6">
+                {offer.promise}
+              </p>
+
+              <div className="border-t border-[#d0d5dd]/70 dark:border-slate-800 pt-5 mb-7 flex-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#475467] dark:text-slate-400 mb-3">
+                  Inclui, conforme proposta:
+                </p>
+                <ul className="space-y-2.5">
+                  {offer.includes.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-[15px] text-[#101828] dark:text-slate-200"
+                    >
+                      <Check
+                        size={17}
+                        className="text-[#16a34a] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-              </CardContent>
-            </Card>
+              </div>
+
+              <a
+                href={getWhatsAppUrl(offer.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('service_cta_click', { service: offer.id })}
+                className={`inline-flex items-center justify-center gap-2 min-h-[50px] px-5 rounded-[14px] font-semibold text-sm transition-colors w-full ${
+                  offer.featured
+                    ? 'bg-[#16a34a] hover:bg-[#15803d] text-white shadow-sm'
+                    : 'bg-[#123c69] hover:bg-[#0f2f56] text-white dark:bg-slate-800 dark:hover:bg-slate-700'
+                }`}
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                {offer.ctaLabel}
+              </a>
+            </div>
           ))}
         </div>
 
-        <div className="mt-16 text-center animate-fade-in">
-          <p className="text-xl text-gray-700 dark:text-gray-300 mb-6">
-            Precisa de uma solução tecnológica personalizada? Vamos conversar sobre o seu projeto!
-          </p>
+        <div className="mt-10 rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-6 md:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="max-w-2xl">
+            <h3 className="text-lg font-bold text-[#101828] dark:text-white mb-1">
+              Como funciona o investimento?
+            </h3>
+            <p className="text-[15px] text-[#475467] dark:text-slate-300 leading-relaxed">
+              O investimento depende do tamanho do site e dos recursos. Me conte o que você precisa
+              e eu te passo uma proposta clara, sem compromisso.
+            </p>
+          </div>
           <a
-            href="#contact"
-            className="inline-block bg-portfolio-600 hover:bg-portfolio-700 text-white font-medium py-3 px-8 rounded-lg transition-colors hover-scale btn-highlight"
+            href={getWhatsAppUrl(WHATSAPP_MESSAGES.geral)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { location: 'services_investment' })}
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-sm transition-colors shrink-0"
           >
-            Entre em Contato
+            <MessageCircle size={18} aria-hidden="true" />
+            Pedir proposta
           </a>
         </div>
       </div>

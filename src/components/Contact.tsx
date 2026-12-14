@@ -1,80 +1,96 @@
-
-import { MapPin, Mail, Phone } from 'lucide-react';
+import { MapPin, Mail, MessageCircle } from 'lucide-react';
 import ChatBot from './ChatBot';
+import {
+  CONTACT_EMAIL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_MESSAGES,
+  getWhatsAppUrl,
+  trackEvent,
+} from '@/lib/whatsapp';
 
 const Contact = () => {
+  const whatsappHref = getWhatsAppUrl(WHATSAPP_MESSAGES.geral);
+
   return (
-    <section id="contact" className="section-padding bg-gray-50 dark:bg-slate-900 transition-colors duration-500">
-      <div className="container mx-auto">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">Entre em Contato</h2>
-          <div className="w-20 h-1 bg-portfolio-600 mx-auto mb-8"></div>
-          <p className="text-gray-600 dark:text-gray-400 max-w-3xl mx-auto text-lg">
-            Tem alguma pergunta ou está interessado em trabalhar comigo?
-            Use o chatbot para saber mais sobre mim ou entre em contato diretamente!
+    <section
+      id="contato"
+      className="section-padding bg-[#f7f8fa] dark:bg-slate-900/60 transition-colors"
+    >
+      <div className="container-page">
+        <div className="max-w-3xl mb-12">
+          <h2 className="text-[30px] md:text-[40px] leading-[1.15] font-bold text-[#101828] dark:text-white mb-4">
+            Vamos tirar seu site do papel?
+          </h2>
+          <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
+            Me conte o que seu negócio vende e o que você espera do site. Eu te respondo com o
+            caminho mais simples para começar, sem compromisso.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div className="space-y-8 animate-fade-in">
-            <h3 className="text-2xl font-bold text-gray-800 dark:text-white">Vamos Conversar</h3>
-            <p className="text-gray-600 dark:text-gray-400">
-              Estou disponível para novos projetos. Você pode me contatar através
-              dos canais abaixo ou usar o chatbot para fazer perguntas sobre minha experiência.
-            </p>
-
-            <div className="space-y-4">
-              <div className="flex items-center hover-scale">
-                <div className="w-12 h-12 bg-portfolio-100 dark:bg-portfolio-900/30 text-portfolio-600 dark:text-portfolio-400 rounded-full flex items-center justify-center mr-4">
-                  <MapPin size={24} />
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Coluna principal de contato humano */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Card principal: WhatsApp */}
+            <div className="rounded-[20px] bg-white dark:bg-slate-950 border-2 border-[#16a34a]/40 dark:border-green-800 p-7 md:p-8 shadow-sm">
+              <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
-                  <h4 className="font-semibold text-gray-800 dark:text-white">Localização</h4>
-                  <p className="text-gray-600 dark:text-gray-400">Minas Gerais, Brasil</p>
+                  <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-green-50 dark:bg-green-950/60 text-[#16a34a] dark:text-green-400 border border-green-200 dark:border-green-900 mb-3">
+                    Canal principal
+                  </span>
+                  <h3 className="text-2xl font-bold text-[#101828] dark:text-white">
+                    Conversar no WhatsApp
+                  </h3>
+                  <p className="text-[15.5px] text-[#475467] dark:text-slate-300 mt-1">
+                    Resposta direta comigo · {WHATSAPP_DISPLAY}
+                  </p>
+                </div>
+                <div className="h-12 w-12 rounded-2xl bg-green-50 dark:bg-green-950/50 text-[#16a34a] flex items-center justify-center shrink-0">
+                  <MessageCircle size={24} aria-hidden="true" />
                 </div>
               </div>
 
-              <div className="flex items-center hover-scale">
-                <div className="w-12 h-12 bg-portfolio-100 dark:bg-portfolio-900/30 text-portfolio-600 dark:text-portfolio-400 rounded-full flex items-center justify-center mr-4">
-                  <Mail size={24} />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-800 dark:text-white">Email</h4>
-                  <a href="mailto:luccammiranda@gmail.com" className="text-portfolio-600 dark:text-portfolio-400 hover:underline">luccammiranda@gmail.com</a>
-                </div>
-              </div>
-
-              <div className="flex items-center hover-scale">
-                <div className="w-12 h-12 bg-portfolio-100 dark:bg-portfolio-900/30 text-portfolio-600 dark:text-portfolio-400 rounded-full flex items-center justify-center mr-4">
-                  <Phone size={24} />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-800 dark:text-white">Telefone</h4>
-                  <a href="tel:+5537998246294" className="text-portfolio-600 dark:text-portfolio-400 hover:underline">(37) 99824-6294</a>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8">
-              <h4 className="font-bold text-gray-800 dark:text-white mb-4">Me encontre online</h4>
               <a
-                href="https://wa.me/5537998246294"
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 transition-colors hover-scale"
+                onClick={() => trackEvent('whatsapp_click', { location: 'contact_main' })}
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors w-full sm:w-auto shadow-sm"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
-                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
-                  <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Z" />
-                  <path d="M14 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Z" />
-                  <path d="M9.5 13.5c.5 1 1.5 1 2.5 1s2-.5 2.5-1" />
-                </svg>
-                WhatsApp
+                <MessageCircle size={20} aria-hidden="true" />
+                Chamar agora no WhatsApp
               </a>
+            </div>
+
+            {/* Cards secundários: E-mail e Localização */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6">
+                <div className="h-10 w-10 rounded-xl bg-[#eef3f7] dark:bg-slate-900 text-[#123c69] dark:text-sky-400 flex items-center justify-center mb-3">
+                  <Mail size={20} aria-hidden="true" />
+                </div>
+                <h3 className="font-bold text-[#101828] dark:text-white mb-1">Prefere e-mail?</h3>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  onClick={() => trackEvent('email_click', { location: 'contact' })}
+                  className="text-sm font-medium text-[#123c69] dark:text-sky-400 hover:underline break-all"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </div>
+
+              <div className="rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6">
+                <div className="h-10 w-10 rounded-xl bg-[#eef3f7] dark:bg-slate-900 text-[#123c69] dark:text-sky-400 flex items-center justify-center mb-3">
+                  <MapPin size={20} aria-hidden="true" />
+                </div>
+                <h3 className="font-bold text-[#101828] dark:text-white mb-1">Localização</h3>
+                <p className="text-sm text-[#475467] dark:text-slate-300">
+                  Minas Gerais, Brasil · Atendimento online para todo o Brasil
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="animate-fade-in-right">
+          {/* Coluna secundária: Assistente Virtual como apoio */}
+          <div className="lg:col-span-5">
             <ChatBot />
           </div>
         </div>

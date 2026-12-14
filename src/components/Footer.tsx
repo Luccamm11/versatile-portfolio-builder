@@ -1,49 +1,127 @@
-import { Heart } from 'lucide-react';
+import {
+  CONTACT_EMAIL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_MESSAGES,
+  getWhatsAppUrl,
+  trackEvent,
+} from '@/lib/whatsapp';
+
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  return <footer className="bg-gray-900 dark:bg-slate-950 text-white py-12 transition-colors duration-500">
-    <div className="container mx-auto">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div className="col-span-1 md:col-span-2">
-          <h3 className="text-xl font-bold mb-4">Lucca Miranda</h3>
-          <p className="text-gray-400 dark:text-gray-500 mb-4 max-w-md">
-            Desenvolvedor Full Stack especializado no stack MERN, automações Python
-            e integrações com inteligência artificial para soluções inovadoras.
-          </p>
-          <p className="text-gray-400 dark:text-gray-500">
-            © {currentYear} Lucca Miranda. Todos os direitos reservados.
-          </p>
+
+  return (
+    <footer className="bg-[#101828] dark:bg-slate-950 text-white py-14 border-t border-slate-800">
+      <div className="container-page">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+          <div className="md:col-span-5 space-y-3">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#123c69] text-white text-sm font-bold">
+                LM
+              </span>
+              <span className="text-lg font-bold font-sora">Lucca Miranda</span>
+            </div>
+            <p className="text-slate-300 text-sm leading-relaxed max-w-sm">
+              Sites profissionais para pequenos negócios aparecerem no Google, transmitirem
+              confiança e receberem contatos pelo WhatsApp.
+            </p>
+          </div>
+
+          <div className="md:col-span-2">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
+              Serviços
+            </h4>
+            <ul className="space-y-2 text-sm text-slate-300">
+              <li>
+                <a href="#servicos" className="hover:text-white transition-colors">
+                  Site profissional
+                </a>
+              </li>
+              <li>
+                <a href="#servicos" className="hover:text-white transition-colors">
+                  Landing page
+                </a>
+              </li>
+              <li>
+                <a href="#servicos" className="hover:text-white transition-colors">
+                  Loja virtual
+                </a>
+              </li>
+              <li>
+                <a href="#automacao" className="hover:text-white transition-colors">
+                  Automação e IA
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
+              Navegação
+            </h4>
+            <ul className="space-y-2 text-sm text-slate-300">
+              <li>
+                <a href="#portfolio" className="hover:text-white transition-colors">
+                  Projetos
+                </a>
+              </li>
+              <li>
+                <a href="#como-funciona" className="hover:text-white transition-colors">
+                  Como funciona
+                </a>
+              </li>
+              <li>
+                <a href="#sobre" className="hover:text-white transition-colors">
+                  Sobre
+                </a>
+              </li>
+              <li>
+                <a href="#faq" className="hover:text-white transition-colors">
+                  FAQ
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
+              Contato
+            </h4>
+            <ul className="space-y-2 text-sm text-slate-300">
+              <li>
+                <a
+                  href={getWhatsAppUrl(WHATSAPP_MESSAGES.geral)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { location: 'footer' })}
+                  className="hover:text-white transition-colors"
+                >
+                  WhatsApp: {WHATSAPP_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="hover:text-white transition-colors break-all"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
+              <li className="text-slate-400">
+                Minas Gerais · Online para todo o Brasil
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <h4 className="text-lg font-semibold mb-4">Links Rápidos</h4>
-          <ul className="space-y-2">
-            <li><a href="#home" className="text-gray-400 dark:text-gray-500 hover:text-white transition-colors">Home</a></li>
-            <li><a href="#about" className="text-gray-400 dark:text-gray-500 hover:text-white transition-colors">Sobre</a></li>
-            <li><a href="#portfolio" className="text-gray-400 dark:text-gray-500 hover:text-white transition-colors">Portfolio</a></li>
-            <li><a href="#services" className="text-gray-400 dark:text-gray-500 hover:text-white transition-colors">Serviços</a></li>
-            <li><a href="#contact" className="text-gray-400 dark:text-gray-500 hover:text-white transition-colors">Contato</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-lg font-semibold mb-4">Especialidades</h4>
-          <ul className="space-y-2">
-            <li><a href="#services" className="text-gray-400 dark:text-gray-500 hover:text-white transition-colors">Desenvolvimento MERN</a></li>
-            <li><a href="#services" className="text-gray-400 dark:text-gray-500 hover:text-white transition-colors">Automações Python</a></li>
-            <li><a href="#services" className="text-gray-400 dark:text-gray-500 hover:text-white transition-colors">Integrações IA</a></li>
-          </ul>
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+          <p>© {currentYear} Lucca Miranda. Todos os direitos reservados.</p>
+          <a href="#home" className="hover:text-white transition-colors">
+            Voltar ao topo
+          </a>
         </div>
       </div>
-
-      <div className="border-t border-gray-800 dark:border-slate-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
-        <p className="text-gray-500 dark:text-gray-600 text-sm mb-4 md:mb-0">Este site foi criado usando React e Tailwind CSS</p>
-
-        <div className="flex space-x-6">
-          <a href="#contact" className="text-gray-400 dark:text-gray-500 hover:text-white transition-colors">Entre em Contato</a>
-        </div>
-      </div>
-    </div>
-  </footer>;
+    </footer>
+  );
 };
+
 export default Footer;

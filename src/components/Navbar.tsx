@@ -1,116 +1,156 @@
-
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { Button } from "@/components/ui/button";
+import { Menu, X, MessageCircle } from 'lucide-react';
+import { ModeToggle } from './ModeToggle';
+import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
+
+const navLinks = [
+  { name: 'Serviços', href: '#servicos' },
+  { name: 'Projetos', href: '#portfolio' },
+  { name: 'Como funciona', href: '#como-funciona' },
+  { name: 'Sobre', href: '#sobre' },
+  { name: 'Contato', href: '#contato' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
-      // Detecta scroll para mudar o estilo da navbar
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 24);
 
-      // Detecta a seção ativa
-      const sections = ['home', 'about', 'portfolio', 'services', 'contact'];
-
-      for (const section of sections) {
-        const element = document.getElementById(section);
+      const sectionIds = ['servicos', 'portfolio', 'como-funciona', 'sobre', 'contato'];
+      let current = '';
+      for (const id of sectionIds) {
+        const element = document.getElementById(id);
         if (element) {
           const rect = element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            setActiveSection(section);
+          if (rect.top <= 120 && rect.bottom >= 120) {
+            current = id;
             break;
           }
         }
       }
+      setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Sobre', href: '#about' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Serviços', href: '#services' },
-    { name: 'Contato', href: '#contact' },
-  ];
+  const whatsappHref = getWhatsAppUrl(WHATSAPP_MESSAGES.geral);
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'py-3 bg-white/95 dark:bg-slate-950/95 shadow-md backdrop-blur-sm' : 'py-5 bg-transparent'}`}>
-      <div className="container mx-auto px-4 flex justify-between items-center">
-        <a href="#home" className="text-xl md:text-2xl font-bold text-portfolio-700 font-montserrat hover-scale">
-          Lucca Miranda
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        isScrolled
+          ? 'py-3 bg-white/95 dark:bg-slate-950/95 border-b border-[#d0d5dd]/70 dark:border-slate-800 shadow-sm backdrop-blur-md'
+          : 'py-4 bg-white/85 dark:bg-slate-950/85 backdrop-blur-sm border-b border-transparent'
+      }`}
+    >
+      <div className="container-page flex justify-between items-center gap-4">
+        <a
+          href="#home"
+          className="text-lg md:text-xl font-bold text-[#123c69] dark:text-white font-sora tracking-tight flex items-center gap-2 shrink-0"
+        >
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#123c69] text-white text-sm font-bold">
+            LM
+          </span>
+          <span>Lucca Miranda</span>
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`font-medium transition-colors relative story-link ${activeSection === link.href.substring(1)
-                  ? 'text-portfolio-600'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-portfolio-600 dark:hover:text-portfolio-500'
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.slice(1);
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'text-[#123c69] dark:text-sky-400 font-semibold'
+                    : 'text-[#475467] dark:text-slate-300 hover:text-[#123c69] dark:hover:text-white'
                 }`}
-            >
-              {link.name}
-              {activeSection === link.href.substring(1) && (
-                <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-portfolio-600 transition-transform" />
-              )}
-            </a>
-          ))}
-          <Button className="bg-portfolio-600 hover:bg-portfolio-700 text-white hover-scale">
-            <a href="#contact">Entre em Contato</a>
-          </Button>
+              >
+                {link.name}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="hidden lg:flex items-center gap-2">
+          <ModeToggle />
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { location: 'header' })}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors shadow-sm"
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+            Pedir orçamento
+          </a>
         </div>
 
-        {/* Mobile Navigation Toggle */}
-        <div className="md:hidden">
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="text-gray-500 dark:text-gray-400 hover:text-portfolio-600 focus:outline-none"
+        {/* Mobile Actions */}
+        <div className="flex lg:hidden items-center gap-2">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { location: 'header_mobile' })}
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-[12px] bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors"
           >
-            {isOpen ? <X size={24} className="animate-fade-in" /> : <Menu size={24} className="animate-fade-in" />}
+            <MessageCircle size={16} aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+          <ModeToggle />
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={isOpen}
+            className="inline-flex items-center justify-center h-11 w-11 rounded-xl text-[#101828] dark:text-slate-200 hover:bg-[#eef3f7] dark:hover:bg-slate-800 transition-colors"
+          >
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Menu */}
+      {/* Mobile Navigation Drawer */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white dark:bg-slate-900 shadow-md py-4 px-4 animate-fade-in">
-          <div className="flex flex-col space-y-4">
-            {navLinks.map((link, index) => (
+        <div className="lg:hidden absolute top-full left-0 right-0 bg-white dark:bg-slate-950 border-b border-[#d0d5dd] dark:border-slate-800 shadow-lg py-4 px-5 animate-fade-in">
+          <nav className="flex flex-col space-y-1" aria-label="Menu mobile">
+            {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className={`font-medium transition-colors animate-fade-in ${activeSection === link.href.substring(1)
-                    ? 'text-portfolio-600'
-                    : 'text-gray-600 dark:text-gray-300 hover:text-portfolio-600 dark:hover:text-portfolio-500'
-                  }`}
-                style={{ animationDelay: `${index * 50}ms` }}
                 onClick={() => setIsOpen(false)}
+                className="py-3 px-3 rounded-xl text-base font-medium text-[#101828] dark:text-slate-200 hover:bg-[#eef3f7] dark:hover:bg-slate-900 transition-colors"
               >
                 {link.name}
               </a>
             ))}
-            <Button className="bg-portfolio-600 hover:bg-portfolio-700 text-white w-full animate-fade-in" style={{ animationDelay: '250ms' }}>
-              <a href="#contact" onClick={() => setIsOpen(false)}>Entre em Contato</a>
-            </Button>
-          </div>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                setIsOpen(false);
+                trackEvent('whatsapp_click', { location: 'header_mobile_menu' });
+              }}
+              className="mt-2 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white text-base font-semibold transition-colors"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              Pedir orçamento no WhatsApp
+            </a>
+          </nav>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 

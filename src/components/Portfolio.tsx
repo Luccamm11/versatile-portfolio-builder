@@ -1,131 +1,450 @@
-import { ExternalLink, Github, Construction } from 'lucide-react';
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { useState } from 'react';
+import { ExternalLink, MessageCircle, FileText, Check } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
+
+interface Project {
+  id: string;
+  title: string;
+  segment: string;
+  projectType: string;
+  summary: string;
+  deliverable: string;
+  image: string;
+  imageFit: 'cover' | 'contain';
+  imageBg: string;
+  liveUrl: string;
+  caseStudy: {
+    context: string;
+    problem: string;
+    goal: string;
+    solution: string;
+    deliverables: string[];
+    result: string;
+    technologies: string[];
+  };
+}
+
+const projects: Project[] = [
+  {
+    id: 'jessica-miranda-beauty',
+    title: 'Jéssica Miranda Beauty',
+    segment: 'Estética',
+    projectType: 'Landing page com agendamento',
+    summary:
+      'Página criada para apresentar os serviços de estética e facilitar o agendamento direto pelo WhatsApp.',
+    deliverable:
+      'Visual alinhado à marca, leitura simples no celular e estrutura preparada para busca local.',
+    image: '/images/jessicamm-beauty.jpg',
+    imageFit: 'cover',
+    imageBg: 'bg-[#f7f8fa]',
+    liveUrl: 'https://jessicamm-beauty.vercel.app',
+    caseStudy: {
+      context:
+        'Espaço de estética que precisava centralizar serviços e facilitar o contato de clientes vindas do Instagram e de buscas.',
+      problem:
+        'Informações de procedimentos ficavam espalhadas em conversas e destaques, dificultando a decisão rápida.',
+      goal:
+        'Apresentar os serviços com clareza e levar a visitante ao agendamento pelo WhatsApp em poucos toques.',
+      solution:
+        'Landing page leve, com identidade visual feminina e elegante, seções diretas de serviços e botões estratégicos de agendamento.',
+      deliverables: [
+        'Página responsiva pensada primeiro para o celular',
+        'Destaque claro dos procedimentos oferecidos',
+        'Botão direto para agendamento no WhatsApp',
+        'Estrutura organizada para busca local no Google',
+      ],
+      result:
+        'Presença profissional em endereço próprio, pronta para receber tráfego do Instagram e indicar serviços com clareza.',
+      technologies: ['HTML5', 'CSS3', 'JavaScript', 'SEO básico'],
+    },
+  },
+  {
+    id: 'visao-projetos',
+    title: 'Visão Projetos Estratégicos',
+    segment: 'Engenharia',
+    projectType: 'Site institucional',
+    summary:
+      'Site corporativo para empresa de engenharia contra incêndio e pânico transmitir solidez e receber pedidos de orçamento.',
+    deliverable:
+      'Áreas de atuação organizadas, navegação clara e formulário integrado para atendimento comercial.',
+    image: '/images/visaoprojetos.svg',
+    imageFit: 'contain',
+    imageBg: 'bg-[#eef3f7]',
+    liveUrl: 'https://visaoprojetos.com',
+    caseStudy: {
+      context:
+        'Empresa técnica de engenharia que precisava de um endereço institucional à altura da responsabilidade do serviço.',
+      problem:
+        'Empresas e gestores que buscam engenharia contra incêndio precisam sentir confiança técnica antes de pedir orçamento.',
+      goal:
+        'Organizar áreas de atuação, facilitar o pedido de orçamento e melhorar a clareza das informações institucionais.',
+      solution:
+        'Site institucional limpo, com apresentação objetiva dos serviços técnicos e canal direto para solicitação de proposta.',
+      deliverables: [
+        'Estrutura institucional com áreas de atuação',
+        'Formulário integrado para recebimento de pedidos',
+        'Layout responsivo para desktop e celular',
+        'Base técnica preparada para buscadores',
+      ],
+      result:
+        'Canal institucional sólido para apoiar indicações comerciais e buscas orgânicas da empresa.',
+      technologies: ['HTML5', 'CSS3', 'JavaScript', 'Integração de formulário'],
+    },
+  },
+  {
+    id: 'excelentissimo',
+    title: 'Excelentíssimo',
+    segment: 'E-commerce',
+    projectType: 'Loja virtual',
+    summary:
+      'Loja virtual voltada para moda unissex com vitrine organizada, páginas de produto e experiência fluida no celular.',
+    deliverable:
+      'Catálogo estruturado, navegação por produtos e fluxo pensado para facilitar a compra online.',
+    image: '/images/excelentissimo.jpg',
+    imageFit: 'cover',
+    imageBg: 'bg-[#f7f8fa]',
+    liveUrl: 'https://exmo-site.vercel.app/',
+    caseStudy: {
+      context:
+        'Projeto de e-commerce de moda unissex focado em apresentar peças com estética limpa e navegação rápida.',
+      problem:
+        'Vender moda pelo celular exige fotos bem apresentadas, pouca fricção na escolha e caminho claro até o pedido.',
+      goal:
+        'Criar uma vitrine digital organizada para navegar por produtos e montar o pedido com facilidade.',
+      solution:
+        'Interface moderna de loja virtual com catálogo limpo, páginas de produto objetivas e adaptação completa para mobile.',
+      deliverables: [
+        'Vitrine de produtos com foco visual',
+        'Páginas de produto com seleção clara',
+        'Navegação otimizada para telas pequenas',
+      ],
+      result:
+        'Estrutura de loja online pronta para apresentar catálogo e conduzir o visitante até o fechamento do pedido.',
+      technologies: ['React', 'Vite', 'TypeScript', 'Tailwind CSS'],
+    },
+  },
+  {
+    id: 'produto-48h',
+    title: 'Produto 48h',
+    segment: 'Landing page',
+    projectType: 'Página de oferta',
+    summary:
+      'Página focada em apresentar uma oferta de forma direta, com leitura rápida e chamada clara para ação.',
+    deliverable:
+      'Estrutura enxuta com promessa principal, benefícios organizados e carregamento veloz.',
+    image: '/images/produto48h.jpg',
+    imageFit: 'cover',
+    imageBg: 'bg-[#f7f8fa]',
+    liveUrl: 'https://produto48h.vercel.app/',
+    caseStudy: {
+      context:
+        'Projeto de página única desenhada para campanhas e lançamentos rápidos de um produto ou serviço específico.',
+      problem:
+        'Quando o visitante vem de um anúncio ou link direto, excesso de menu e texto longo dispersam a atenção.',
+      goal:
+        'Conduzir o visitante do título até o botão de ação sem distrações.',
+      solution:
+        'Landing page de carregamento rápido com hierarquia clara entre promessa, benefícios e chamada principal.',
+      deliverables: [
+        'Seção inicial com proposta direta',
+        'Blocos de benefícios fáceis de escanear',
+        'Botões de ação posicionados ao longo da leitura',
+      ],
+      result:
+        'Página enxuta e objetiva, preparada para campanhas e compartilhamento em redes sociais.',
+      technologies: ['Next.js', 'Tailwind CSS', 'Vercel'],
+    },
+  },
+  {
+    id: 'auditoriapro',
+    title: 'AuditoriaPro',
+    segment: 'Sistema interno',
+    projectType: 'Gestão operacional',
+    summary:
+      'Sistema web desenvolvido para organizar processos de auditoria e dar mais clareza às rotinas da equipe.',
+    deliverable:
+      'Fluxo centralizado de registros e acompanhamento operacional em interface web.',
+    image: '/images/auditoriapro.jpg',
+    imageFit: 'cover',
+    imageBg: 'bg-[#f7f8fa]',
+    liveUrl: 'https://auditoriapro.vercel.app/',
+    caseStudy: {
+      context:
+        'Solução voltada para empresas e equipes que precisam padronizar verificações e reduzir controles manuais em planilhas.',
+      problem:
+        'Auditorias feitas em arquivos soltos geram retrabalho e dificultam acompanhar o que já foi resolvido.',
+      goal:
+        'Centralizar etapas e facilitar o registro e a consulta pela equipe.',
+      solution:
+        'Sistema web com navegação estruturada por etapas, organização clara de status e interface limpa.',
+      deliverables: [
+        'Painel web para gestão de auditorias',
+        'Fluxo organizado para uso contínuo da equipe',
+        'Interface responsiva para uso em diferentes telas',
+      ],
+      result:
+        'Mais organização operacional e menos dependência de planilhas manuais dispersas.',
+      technologies: ['React', 'Vite', 'TypeScript', 'Tailwind CSS'],
+    },
+  },
+  {
+    id: 'dashcore',
+    title: 'DashCore',
+    segment: 'Dashboard',
+    projectType: 'Visualização de indicadores',
+    summary:
+      'Painel administrativo demonstrativo para reunir métricas e facilitar a leitura rápida de indicadores do negócio.',
+    deliverable:
+      'Interface com gráficos, filtros e organização visual para acompanhamento de dados.',
+    image: '/images/dashcore.png',
+    imageFit: 'cover',
+    imageBg: 'bg-[#f7f8fa]',
+    liveUrl: 'https://dashcore-pro.vercel.app/',
+    caseStudy: {
+      context:
+        'Projeto demonstrativo de painel gerencial criado para mostrar como indicadores podem ficar acessíveis em uma única tela.',
+      problem:
+        'Dados espalhados em relatórios longos atrasam decisões do dia a dia.',
+      goal:
+        'Reunir métricas essenciais em um painel visual fácil de ler.',
+      solution:
+        'Dashboard com cards de resumo, gráficos limpos e organização modular para diferentes áreas.',
+      deliverables: [
+        'Painel demonstrativo com indicadores visuais',
+        'Leitura rápida de resumos e tendências',
+        'Layout adaptável para desktop e tablet',
+      ],
+      result:
+        'Referência visual clara para empresas que precisam transformar dados em painéis práticos.',
+      technologies: ['React', 'Tailwind CSS', 'Vite'],
+    },
+  },
+];
 
 const Portfolio = () => {
-  const projects = [
-    {
-      title: 'Site Portfólio Pessoal',
-      description: 'Meu site pessoal desenvolvido com React, TypeScript e Tailwind CSS, incluindo chatbot integrado com n8n para interação automatizada com visitantes.',
-      image: '/images/logo-nova.jpeg',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'n8n'],
-      githubUrl: '#',
-      liveUrl: window.location.origin,
-      status: 'Concluído'
-    },
-    {
-      title: 'Jéssica Miranda Beauty',
-      description: 'Landing page premium para espaço de estética, com agendamento integrado via WhatsApp, SEO local avançado, animações interativas e alta fidelidade visual.',
-      image: '/images/jessicamm-beauty.jpg',
-      technologies: ['HTML5', 'CSS3', 'JavaScript', 'SEO', 'Responsivo'],
-      githubUrl: '#',
-      liveUrl: 'https://jessicamm-beauty.vercel.app',
-      status: 'Concluído'
-    },
-    {
-      title: 'Visão Projetos Estratégicos',
-      description: 'Site institucional corporativo para empresa de engenharia contra incêndio e pânico, contendo integração de formulários do Google Docs, seleção de temas dinâmicos e otimização para SEO.',
-      image: '/images/visaoprojetos.svg',
-      technologies: ['HTML5', 'CSS3', 'JavaScript', 'Lucide Icons', 'Responsivo'],
-      githubUrl: '#',
-      liveUrl: 'https://visaoprojetos.com',
-      status: 'Concluído'
-    },
-    {
-      title: 'Excelentíssimo',
-      description: 'Uma plataforma de e-commerce moderna e elegante voltada para moda unissex, com design premium e experiência de compra fluida.',
-      image: '/images/excelentissimo.jpg',
-      technologies: ['React', 'Vite', 'Tailwind CSS', 'TypeScript'],
-      githubUrl: '#',
-      liveUrl: 'https://exmo-site.vercel.app/',
-      status: 'Concluído'
-    },
-    {
-      title: 'AuditoriaPro',
-      description: 'Sistema profissional de gestão de auditorias, focado em simplificar processos e aumentar a eficiência operacional de equipes.',
-      image: '/images/auditoriapro.jpg',
-      technologies: ['React', 'Vite', 'TypeScript', 'Tailwind CSS'],
-      githubUrl: '#',
-      liveUrl: 'https://auditoriapro.vercel.app/',
-      status: 'Concluído'
-    },
-    {
-      title: 'Produto 48h',
-      description: 'Landing page otimizada para lançamentos rápidos e alta conversão, com design moderno e foco total em performance de vendas.',
-      image: '/images/produto48h.jpg',
-      technologies: ['Next.js', 'Tailwind CSS', 'Vercel'],
-      githubUrl: '#',
-      liveUrl: 'https://produto48h.vercel.app/',
-      status: 'Concluído'
-    },
-    {
-      title: 'DashCore',
-      description: 'Dashboard administrativo robusto com visualizações de dados avançadas, gestão de métricas em tempo real e interface personalizável.',
-      image: '/images/dashcore.png',
-      technologies: ['React', 'Tailwind CSS', 'Vite', 'Lucide React'],
-      githubUrl: '#',
-      liveUrl: 'https://dashcore-pro.vercel.app/',
-      status: 'Concluído'
-    }
-  ];
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
-    <section id="portfolio" className="section-padding bg-gray-50 dark:bg-slate-900 transition-colors duration-500 overflow-hidden">
-      <div className="container mx-auto">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">Meu Portfólio</h2>
-          <div className="w-20 h-1 bg-portfolio-600 mx-auto mb-8"></div>
-          <p className="text-gray-600 dark:text-gray-400 max-w-3xl mx-auto text-lg">
-            Aqui você poderá ver meus projetos e trabalhos conforme eles forem desenvolvidos.
-            Estou sempre buscando novos desafios para aprimorar minhas habilidades.
+    <section
+      id="portfolio"
+      className="section-padding bg-[#eef3f7] dark:bg-slate-900/60 transition-colors"
+    >
+      <div className="container-page">
+        <div className="max-w-3xl mb-12">
+          <h2 className="text-[30px] md:text-[40px] leading-[1.15] font-bold text-[#101828] dark:text-white mb-4">
+            Projetos recentes
+          </h2>
+          <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
+            Sites e sistemas criados para negócios reais — com visual profissional, navegação
+            simples e contato facilitado pelo celular.
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <Card key={index} className="overflow-hidden border border-gray-200 dark:border-slate-800 dark:bg-slate-950 hover:shadow-lg transition-shadow animate-fade-in portfolio-item flex flex-col">
-              <div className="h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform hover:scale-105 duration-300"
-                />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {projects.map((project) => (
+            <article
+              key={project.id}
+              className="rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 overflow-hidden flex flex-col portfolio-item shadow-sm"
+            >
+              {/* Mockup frame uniforme 16:10 */}
+              <div className="border-b border-[#d0d5dd]/70 dark:border-slate-800">
+                <div className="flex items-center gap-1.5 px-3.5 py-2 bg-[#f7f8fa] dark:bg-slate-900 border-b border-[#d0d5dd]/60 dark:border-slate-800">
+                  <span className="h-2 w-2 rounded-full bg-[#d0d5dd] dark:bg-slate-700" />
+                  <span className="h-2 w-2 rounded-full bg-[#d0d5dd] dark:bg-slate-700" />
+                  <span className="h-2 w-2 rounded-full bg-[#d0d5dd] dark:bg-slate-700" />
+                </div>
+                <div
+                  className={`aspect-[16/10] w-full overflow-hidden ${project.imageBg} dark:bg-slate-900`}
+                >
+                  <img
+                    src={project.image}
+                    alt={`${project.title} — ${project.segment} (${project.projectType})`}
+                    loading="lazy"
+                    className={`w-full h-full ${
+                      project.imageFit === 'contain'
+                        ? 'object-contain p-6'
+                        : 'object-cover object-top'
+                    }`}
+                  />
+                </div>
               </div>
 
-              <CardContent className="p-6 flex flex-col flex-grow">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xl font-bold text-gray-800 dark:text-white">{project.title}</h3>
-                  <Badge variant="outline" className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800">
-                    {project.status}
-                  </Badge>
-                </div>
+              <div className="p-6 flex flex-col flex-1">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#123c69] dark:text-sky-400 mb-1.5">
+                  {project.segment} · {project.projectType}
+                </p>
+                <h3 className="text-xl font-bold text-[#101828] dark:text-white mb-2.5">
+                  {project.title}
+                </h3>
 
-                <p className="text-gray-600 dark:text-gray-400 mb-4 flex-grow">{project.description}</p>
+                <p className="text-[15px] leading-[1.6] text-[#475467] dark:text-slate-300 mb-2">
+                  {project.summary}
+                </p>
+                <p className="text-sm leading-[1.55] text-[#475467]/90 dark:text-slate-400 mb-5 flex-1">
+                  {project.deliverable}
+                </p>
 
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, techIndex) => (
-                    <Badge key={techIndex} variant="secondary" className="bg-portfolio-100 dark:bg-portfolio-900/30 text-portfolio-700 dark:text-portfolio-300 hover:bg-portfolio-200 dark:hover:bg-portfolio-800/40">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
+                <div className="space-y-2.5 pt-2 border-t border-[#d0d5dd]/60 dark:border-slate-800">
+                  <div className="flex gap-2">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent('project_view', { project: project.id })}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-[12px] bg-[#123c69] hover:bg-[#0f2f56] text-white text-sm font-semibold transition-colors"
+                    >
+                      <ExternalLink size={15} aria-hidden="true" />
+                      Ver projeto
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedProject(project);
+                        trackEvent('project_case_study_open', { project: project.id });
+                      }}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-[12px] bg-[#eef3f7] dark:bg-slate-900 hover:bg-[#dce7f0] dark:hover:bg-slate-800 text-[#101828] dark:text-slate-200 text-sm font-semibold transition-colors"
+                    >
+                      <FileText size={15} aria-hidden="true" />
+                      Detalhes
+                    </button>
+                  </div>
 
-                <div className="flex gap-3 mt-auto">
-                  <Button
-                    size="sm"
-                    className="bg-portfolio-600 hover:bg-portfolio-700 text-white flex items-center gap-2 w-full"
-                    onClick={() => window.open(project.liveUrl, '_blank')}
+                  <a
+                    href={getWhatsAppUrl(WHATSAPP_MESSAGES.projetoParecido(project.title))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('project_similar_click', { project: project.id })}
+                    className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-[12px] border border-[#16a34a]/40 text-[#16a34a] dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-950/30 text-sm font-semibold transition-colors"
                   >
-                    <ExternalLink size={16} />
-                    Ver Site
-                  </Button>
+                    <MessageCircle size={15} aria-hidden="true" />
+                    Quero algo parecido
+                  </a>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </article>
           ))}
         </div>
+
+        {/* CTA depois dos projetos */}
+        <div className="mt-12 rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+          <div className="max-w-xl">
+            <h3 className="text-xl md:text-2xl font-bold text-[#101828] dark:text-white mb-2">
+              Quer um site com essa clareza para o seu negócio?
+            </h3>
+            <p className="text-[16px] text-[#475467] dark:text-slate-300">
+              Me conte o que você vende e para quem. Eu te digo o caminho mais simples para começar.
+            </p>
+          </div>
+          <a
+            href={getWhatsAppUrl(WHATSAPP_MESSAGES.geral)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { location: 'portfolio_cta' })}
+            className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
+          >
+            <MessageCircle size={19} aria-hidden="true" />
+            Conversar no WhatsApp
+          </a>
+        </div>
       </div>
+
+      {/* Modal de Estudo de Caso */}
+      <Dialog open={!!selectedProject} onOpenChange={(open) => !open && setSelectedProject(null)}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto rounded-[20px]">
+          {selectedProject && (
+            <>
+              <DialogHeader>
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#123c69] dark:text-sky-400">
+                  {selectedProject.segment} · {selectedProject.projectType}
+                </p>
+                <DialogTitle className="text-2xl font-bold text-[#101828] dark:text-white">
+                  {selectedProject.title}
+                </DialogTitle>
+                <DialogDescription className="text-base text-[#475467] dark:text-slate-300">
+                  {selectedProject.summary}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="space-y-5 pt-2 text-[15px] text-[#475467] dark:text-slate-300">
+                <div>
+                  <h4 className="font-bold text-[#101828] dark:text-white mb-1">Contexto</h4>
+                  <p>{selectedProject.caseStudy.context}</p>
+                </div>
+                <div>
+                  <h4 className="font-bold text-[#101828] dark:text-white mb-1">Problema</h4>
+                  <p>{selectedProject.caseStudy.problem}</p>
+                </div>
+                <div>
+                  <h4 className="font-bold text-[#101828] dark:text-white mb-1">Objetivo</h4>
+                  <p>{selectedProject.caseStudy.goal}</p>
+                </div>
+                <div>
+                  <h4 className="font-bold text-[#101828] dark:text-white mb-1">Solução</h4>
+                  <p>{selectedProject.caseStudy.solution}</p>
+                </div>
+                <div>
+                  <h4 className="font-bold text-[#101828] dark:text-white mb-2">Entregas</h4>
+                  <ul className="space-y-1.5">
+                    {selectedProject.caseStudy.deliverables.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check
+                          size={16}
+                          className="text-[#16a34a] shrink-0 mt-1"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-bold text-[#101828] dark:text-white mb-1">Resultado</h4>
+                  <p>{selectedProject.caseStudy.result}</p>
+                </div>
+                <p className="text-xs text-[#475467]/80 dark:text-slate-400 pt-1">
+                  Tecnologias utilizadas: {selectedProject.caseStudy.technologies.join(' · ')}
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-3 pt-3 border-t border-[#d0d5dd]/70 dark:border-slate-800">
+                  <a
+                    href={getWhatsAppUrl(
+                      WHATSAPP_MESSAGES.projetoParecido(selectedProject.title)
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('project_similar_click', {
+                        project: selectedProject.id,
+                        source: 'modal',
+                      })
+                    }
+                    className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-sm transition-colors"
+                  >
+                    <MessageCircle size={17} aria-hidden="true" />
+                    Quero um projeto parecido
+                  </a>
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[14px] border border-[#d0d5dd] dark:border-slate-700 text-[#101828] dark:text-white hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-sm transition-colors"
+                  >
+                    <ExternalLink size={16} aria-hidden="true" />
+                    Abrir site
+                  </a>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };

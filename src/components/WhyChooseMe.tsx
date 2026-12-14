@@ -1,85 +1,82 @@
-import { CheckCircle, Target, Clock, Trophy, Users, Lightbulb } from 'lucide-react';
-import { Card, CardContent } from "@/components/ui/card";
+import { UserCheck, MessageSquareText, PhoneCall, Search, MessageCircle } from 'lucide-react';
+import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
+
+const commitments = [
+  {
+    icon: UserCheck,
+    title: 'Atendimento direto comigo',
+    description:
+      'Você fala com quem cria o site, sem passar por vendedor, suporte genérico ou intermediário.',
+  },
+  {
+    icon: MessageSquareText,
+    title: 'Linguagem simples',
+    description:
+      'Eu explico opções, custos e prazos sem jargão. Você decide sabendo exatamente o que está contratando.',
+  },
+  {
+    icon: PhoneCall,
+    title: 'Feito para gerar contato',
+    description:
+      'Serviços claros, leitura fácil no celular e botão direto para WhatsApp em pontos estratégicos.',
+  },
+  {
+    icon: Search,
+    title: 'Base preparada para o Google',
+    description:
+      'Estrutura, títulos e informações do negócio organizados para buscadores entenderem o que você oferece.',
+  },
+];
 
 const WhyChooseMe = () => {
-  const reasons = [
-    {
-      icon: Target,
-      title: 'Foco em Resultados',
-      description: 'Entrego soluções que realmente impactam seu negócio, priorizando eficiência e ROI.'
-    },
-    {
-      icon: Clock,
-      title: 'Agilidade na Entrega',
-      description: 'Cumpro prazos rigorosamente e mantenho comunicação transparente durante todo o projeto.'
-    },
-    {
-      icon: Lightbulb,
-      title: 'Soluções Inovadoras',
-      description: 'Utilizo as tecnologias mais modernas para criar experiências digitais únicas e funcionais.'
-    },
-    {
-      icon: Users,
-      title: 'Atendimento Personalizado',
-      description: 'Cada projeto é único. Adapto minhas soluções às suas necessidades específicas.'
-    },
-    {
-      icon: Trophy,
-      title: 'Qualidade Garantida',
-      description: 'Código limpo, performático e seguindo as melhores práticas do mercado.'
-    },
-    {
-      icon: CheckCircle,
-      title: 'Suporte Contínuo',
-      description: 'Não abandono o projeto após a entrega. Ofereço suporte e atualizações quando necessário.'
-    }
-  ];
-
   return (
-    <section id="why-choose-me" className="section-padding bg-white dark:bg-slate-950 transition-colors duration-500 overflow-hidden">
-      <div className="container mx-auto">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
-            Por que me escolher?
+    <section className="section-padding bg-[#f7f8fa] dark:bg-slate-950 transition-colors">
+      <div className="container-page">
+        <div className="max-w-3xl mb-12">
+          <h2 className="text-[30px] md:text-[40px] leading-[1.15] font-bold text-[#101828] dark:text-white mb-4">
+            Por que trabalhar comigo
           </h2>
-          <div className="w-20 h-1 bg-portfolio-600 mx-auto mb-8"></div>
-          <p className="text-gray-600 dark:text-gray-400 max-w-3xl mx-auto text-lg">
-            Não sou apenas mais um desenvolvedor. Sou seu parceiro estratégico para transformar
-            ideias em soluções digitais que realmente funcionam e geram valor.
+          <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
+            Compromissos práticos para você ter tranquilidade durante a criação e um site útil no
+            dia a dia do seu negócio.
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mb-16">
-          {reasons.map((reason, index) => (
-            <Card
-              key={index}
-              className="border border-gray-200 dark:border-slate-800 dark:bg-slate-900/50 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {commitments.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-6 flex flex-col gap-3 shadow-sm"
             >
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 bg-portfolio-100 dark:bg-portfolio-900/30 text-portfolio-600 dark:text-portfolio-400 rounded-full flex items-center justify-center mx-auto mb-4 hover:scale-110 transition-transform duration-300">
-                  <reason.icon size={32} />
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-3">{reason.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400">{reason.description}</p>
-              </CardContent>
-            </Card>
+              <div className="h-11 w-11 rounded-xl bg-[#eef3f7] dark:bg-slate-800 text-[#123c69] dark:text-sky-400 flex items-center justify-center">
+                <item.icon size={22} aria-hidden="true" />
+              </div>
+              <h3 className="text-lg font-bold text-[#101828] dark:text-white">{item.title}</h3>
+              <p className="text-[15px] leading-[1.6] text-[#475467] dark:text-slate-300">
+                {item.description}
+              </p>
+            </div>
           ))}
         </div>
 
-        <div className="bg-gradient-to-r from-portfolio-50 to-portfolio-100 dark:from-slate-900 dark:to-slate-800 rounded-2xl p-8 md:p-12 text-center animate-fade-in">
-          <h3 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-4">
-            Pronto para transformar sua ideia em realidade?
-          </h3>
-          <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-2xl mx-auto">
-            Não perca tempo com profissionais que prometem e não entregam. Trabalhe com quem tem
-            compromisso real com o seu sucesso e experiência comprovada no mercado.
-          </p>
+        {/* Banner intermediário de clareza */}
+        <div className="mt-12 rounded-[20px] bg-[#123c69] dark:bg-slate-900 border border-[#123c69] dark:border-slate-800 p-7 md:p-10 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <h3 className="text-2xl font-bold mb-2">Não sabe por onde começar?</h3>
+            <p className="text-white/85 text-[16px] leading-relaxed">
+              Me conte o que seu negócio vende. Eu te ajudo a entender se você precisa de um site
+              completo, uma landing page ou só organizar sua presença online.
+            </p>
+          </div>
           <a
-            href="#contact"
-            className="inline-block bg-portfolio-600 hover:bg-portfolio-700 text-white px-8 py-3 rounded-lg transition-colors duration-300 font-semibold"
+            href={getWhatsAppUrl(WHATSAPP_MESSAGES.geral)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { location: 'differentials_banner' })}
+            className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto shadow-sm"
           >
-            Vamos conversar sobre seu projeto
+            <MessageCircle size={19} aria-hidden="true" />
+            Conversar no WhatsApp
           </a>
         </div>
       </div>
