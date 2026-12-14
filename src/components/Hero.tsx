@@ -66,6 +66,9 @@ const Hero = () => {
                 <img
                   src="/images/logo-nova.jpeg"
                   alt="Logo Lucca Miranda"
+                  width={288}
+                  height={288}
+                  loading="eager"
                   className="w-full h-full object-contain"
                 />
               </div>

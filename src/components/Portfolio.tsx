@@ -267,6 +267,8 @@ const Portfolio = () => {
                   <img
                     src={project.image}
                     alt={`${project.title} — ${project.segment} (${project.projectType})`}
+                    width={1280}
+                    height={800}
                     loading="lazy"
                     className={`w-full h-full ${
                       project.imageFit === 'contain'
