@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import Index from "./pages/Index";
 import AutomationPage from "./pages/AutomationPage";
+import AutomationExamplesPage from "./pages/AutomationExamplesPage";
 import LocalDivinopolisPage from "./pages/LocalDivinopolisPage";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "./components/ThemeProvider";
@@ -22,6 +23,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/automacao" element={<AutomationPage />} />
+            <Route path="/automacao/exemplos" element={<AutomationExamplesPage />} />
             <Route path="/criacao-de-sites-divinopolis" element={<LocalDivinopolisPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

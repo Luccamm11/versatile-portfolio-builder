@@ -62,8 +62,14 @@ const AutomationSection = () => {
                   to="/automacao"
                   className="inline-flex items-center justify-center gap-2 min-h-[50px] px-5 rounded-[14px] border border-[#d0d5dd] dark:border-slate-700 text-[#101828] dark:text-slate-100 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-sm transition-colors"
                 >
-                  Ver página de Automação e IA
+                  Ver como funciona
                   <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/automacao/exemplos"
+                  className="inline-flex items-center justify-center gap-2 min-h-[50px] px-5 rounded-[14px] text-[#123c69] dark:text-sky-400 hover:underline font-semibold text-sm transition-colors"
+                >
+                  Ver exemplos na prática
                 </Link>
               </div>
             </div>
