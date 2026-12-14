@@ -164,8 +164,8 @@ const projects: Project[] = [
     },
   },
   {
-    id: 'auditoriapro',
-    title: 'AuditoriaPro',
+    id: 'audiencify',
+    title: 'Audiencify',
     segment: 'Site comercial',
     projectType: 'Venda de auditorias',
     summary:
