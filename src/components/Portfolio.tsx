@@ -44,7 +44,7 @@ const projects: Project[] = [
     image: '/images/projects/jessica-miranda-beauty.png',
     imageFit: 'cover',
     imageBg: 'bg-[#f7f8fa]',
-    liveUrl: 'https://jessicamm-beauty.vercel.app',
+    liveUrl: 'https://jessicammbeauty.luccam.com.br',
     caseStudy: {
       context:
         'Espaço de estética que precisava centralizar serviços e facilitar o contato de clientes vindas do Instagram e de buscas.',
@@ -110,7 +110,7 @@ const projects: Project[] = [
     image: '/images/projects/excelentissimo.png',
     imageFit: 'cover',
     imageBg: 'bg-[#0f0f0f]',
-    liveUrl: 'https://exmo-site.vercel.app/',
+    liveUrl: 'https://excelentissimo.luccam.com.br',
     caseStudy: {
       context:
         'Projeto de e-commerce de moda unissex criado para unir experiência de compra limpa para o cliente e autonomia total de gestão para o lojista.',
@@ -143,7 +143,7 @@ const projects: Project[] = [
     image: '/images/projects/produto-48h.png',
     imageFit: 'cover',
     imageBg: 'bg-[#18181b]',
-    liveUrl: 'https://produto48h.vercel.app/',
+    liveUrl: 'https://produto48h.luccam.com.br',
     caseStudy: {
       context:
         'Projeto de página única desenhada para campanhas de Meta Ads, Google Ads e lançamentos rápidos de um produto ou serviço específico.',
@@ -175,7 +175,7 @@ const projects: Project[] = [
     image: '/images/projects/auditoriapro.png',
     imageFit: 'cover',
     imageBg: 'bg-[#0f172a]',
-    liveUrl: 'https://auditoriapro.vercel.app/',
+    liveUrl: 'https://audiencify.luccam.com.br',
     caseStudy: {
       context:
         'Site criado para comercializar serviços de auditoria para empresas que precisam de diagnóstico e conformidade.',
@@ -207,7 +207,7 @@ const projects: Project[] = [
     image: '/images/projects/dashcore.png',
     imageFit: 'cover',
     imageBg: 'bg-[#0b1120]',
-    liveUrl: 'https://dashcore-pro.vercel.app/',
+    liveUrl: 'https://dashcore.luccam.com.br',
     caseStudy: {
       context:
         'SaaS completo em produção desenvolvido para centralizar métricas e gestão de dados em uma interface web rápida.',
