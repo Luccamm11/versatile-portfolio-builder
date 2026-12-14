@@ -23,8 +23,8 @@ const Footer = () => {
               <span className="text-lg font-bold font-sora">Lucca Miranda</span>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed max-w-sm">
-              Sites profissionais para empresas de todos os segmentos aparecerem no Google,
-              potencializarem anúncios e receberem contatos pelo WhatsApp.
+              Sites profissionais para empresas aparecerem no Google, transmitirem confiança e
+              receberem contatos pelo WhatsApp.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ const Footer = () => {
                 </a>
               </li>
               <li className="text-slate-400">
-                Minas Gerais · Online para todo o Brasil
+                Divinópolis, MG · Online para todo o Brasil
               </li>
             </ul>
           </div>

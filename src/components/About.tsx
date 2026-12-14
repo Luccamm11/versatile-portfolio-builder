@@ -35,11 +35,10 @@ const About = () => {
               Prazer, eu sou o Lucca
             </h2>
             <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
-              Crio sites para empresas de todos os segmentos que precisam ser encontradas, passar
-              confiança e facilitar o contato com o cliente. Meu trabalho junta design, tecnologia e
-              linguagem simples: você entende cada etapa, sabe o que está incluído e recebe um site
-              pensado para todas as plataformas (computador, tablet e celular), para o Google, para
-              anúncios e para o WhatsApp.
+              Crio sites para empresas que precisam ser encontradas, passar confiança e facilitar o
+              contato com o cliente. Meu trabalho junta design, tecnologia e linguagem simples:
+              você entende cada etapa, sabe o que está incluído e recebe um site preparado para
+              funcionar bem no computador, no celular, no Google e no WhatsApp.
             </p>
             <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
               Além dos sites, também desenvolvo automações e soluções com IA para empresas que
@@ -49,7 +48,7 @@ const About = () => {
 
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#eef3f7] dark:bg-slate-900 text-sm font-medium text-[#101828] dark:text-slate-200 border border-[#d0d5dd]/80 dark:border-slate-800">
               <MapPin size={17} className="text-[#123c69] dark:text-sky-400" aria-hidden="true" />
-              <span>Minas Gerais, Brasil · Atendimento online para todo o Brasil</span>
+              <span>Divinópolis, MG · Atendimento online para todo o Brasil</span>
             </div>
           </div>
 

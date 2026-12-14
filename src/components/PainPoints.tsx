@@ -61,7 +61,7 @@ const PainPoints = () => {
 
         <div className="mt-10 rounded-[20px] bg-white dark:bg-slate-950 border border-[#123c69]/20 dark:border-slate-800 px-6 py-5">
           <p className="text-base md:text-lg font-semibold text-[#123c69] dark:text-sky-300">
-            Um site profissional resolve isso em um endereço só: claro, funciona em todas as telas e ajuda seus anúncios no Meta Ads e Google a gerarem mais contatos.
+            Um site profissional resolve isso em um endereço só: claro, rápido e feito para transformar visitas em contatos.
           </p>
         </div>
       </div>

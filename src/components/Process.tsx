@@ -39,9 +39,9 @@ const steps = [
 ];
 
 const includedItems = [
-  'Visual profissional adaptado para todas as plataformas (computador, tablet e celular)',
+  'Visual profissional adaptado para computador, tablet e celular',
   'Botão direto para WhatsApp com mensagem pronta',
-  'Estrutura organizada para o Google e campanhas no Meta Ads',
+  'Estrutura básica organizada para o Google entender seu negócio',
   'Revisão com você antes da publicação oficial',
   'Hospedagem incluída e duas opções de domínio: gratuito (suaempresa.luccam.com.br) ou pago (suaempresa.com.br)',
   'Suporte combinado após a publicação, conforme proposta',

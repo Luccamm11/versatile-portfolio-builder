@@ -58,11 +58,6 @@ const AutomationSection = () => {
                   Quero automatizar uma tarefa
                 </a>
               </div>
-
-              <p className="text-xs text-[#475467]/80 dark:text-slate-400 pt-2">
-                Tecnologias que uso conforme o projeto: React, Next.js, TypeScript, Node.js,
-                Python, n8n e APIs de IA.
-              </p>
             </div>
 
             <div className="lg:col-span-5 space-y-3">

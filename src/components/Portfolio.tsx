@@ -243,8 +243,8 @@ const Portfolio = () => {
             Projetos recentes
           </h2>
           <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
-            Sites, lojas virtuais e sistemas criados para empresas de todos os segmentos — com
-            visual profissional, funcionamento em todas as telas e contato facilitado pelo WhatsApp.
+            Sites, lojas virtuais e sistemas criados para negócios reais — com visual profissional,
+            navegação simples e contato facilitado pelo WhatsApp.
           </p>
         </div>
 

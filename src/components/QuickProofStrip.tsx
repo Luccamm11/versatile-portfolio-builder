@@ -3,7 +3,7 @@ import { Briefcase, MessageCircle, MonitorSmartphone, UserCheck } from 'lucide-r
 const items = [
   {
     icon: Briefcase,
-    text: 'Sites para todos os tipos de negócios e segmentos',
+    text: 'Projetos sob medida para qualquer tipo de negócio',
   },
   {
     icon: UserCheck,
@@ -11,11 +11,11 @@ const items = [
   },
   {
     icon: MonitorSmartphone,
-    text: 'Adaptado para computador, tablet e celular',
+    text: 'Experiência fluida no computador, tablet e celular',
   },
   {
     icon: MessageCircle,
-    text: 'Pronto para Meta Ads, Google e WhatsApp',
+    text: 'Contato facilitado pelo WhatsApp',
   },
 ];
 

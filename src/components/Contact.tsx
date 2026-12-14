@@ -83,7 +83,7 @@ const Contact = () => {
                 </div>
                 <h3 className="font-bold text-[#101828] dark:text-white mb-1">Localização</h3>
                 <p className="text-sm text-[#475467] dark:text-slate-300">
-                  Minas Gerais, Brasil · Atendimento online para todo o Brasil
+                  Divinópolis, MG · Atendimento online para todo o Brasil
                 </p>
               </div>
             </div>

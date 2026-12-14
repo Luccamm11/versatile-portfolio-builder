@@ -6,15 +6,15 @@ const offers = [
     id: 'site-profissional',
     icon: Globe,
     title: 'Site profissional',
-    audience: 'Para empresas de todos os segmentos e prestadores de serviço',
+    audience: 'Para empresas, profissionais autônomos e prestadores de serviço',
     promise:
       'Uma página completa para apresentar sua empresa, mostrar serviços, responder dúvidas e receber contatos pelo WhatsApp.',
     includes: [
-      'Página inicial profissional para todas as telas',
+      'Página inicial profissional e responsiva',
       'Seção de serviços e sobre o negócio',
       'Fotos e depoimentos, quando houver',
       'Localização, horários e botão de WhatsApp',
-      'Estrutura básica para o Google (SEO) e Meta Ads',
+      'Estrutura básica para o Google (SEO)',
       'Hospedagem incluída e orientação de domínio',
     ],
     ctaLabel: 'Quero um site profissional',
@@ -70,8 +70,8 @@ const Services = () => {
             O site certo para o momento do seu negócio
           </h2>
           <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
-            Atendo todos os tipos de negócios. Comece pelo essencial, potencialize seus anúncios no
-            Meta Ads e Google e evolua quando precisar vender, agendar ou automatizar.
+            Comece pelo essencial, apresente sua empresa com profissionalismo e evolua quando
+            precisar vender, agendar ou automatizar.
           </p>
         </div>
 

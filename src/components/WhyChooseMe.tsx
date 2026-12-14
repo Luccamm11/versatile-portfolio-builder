@@ -16,9 +16,9 @@ const commitments = [
   },
   {
     icon: PhoneCall,
-    title: 'Feito para gerar contato e apoiar anúncios',
+    title: 'Feito para gerar contato',
     description:
-      'Serviços claros, leitura fácil em todas as telas e estrutura ideal para quem anuncia no Meta Ads ou Google Ads.',
+      'Serviços claros, leitura confortável em qualquer dispositivo e botão direto para WhatsApp em pontos estratégicos.',
   },
   {
     icon: Search,

@@ -14,7 +14,7 @@ const Hero = () => {
           {/* Coluna de texto */}
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 text-[#123c69] dark:text-sky-300 text-sm font-semibold">
-              Sites para empresas de todos os segmentos
+              Criação de sites profissionais
             </div>
 
             <h1 className="text-[36px] leading-[1.1] md:text-[48px] lg:text-[54px] font-extrabold text-[#101828] dark:text-white tracking-tight">
@@ -22,9 +22,9 @@ const Hero = () => {
             </h1>
 
             <p className="text-[17px] md:text-[18px] leading-[1.6] text-[#475467] dark:text-slate-300 max-w-[60ch]">
-              Eu crio sites profissionais para todos os tipos de negócios apresentarem o trabalho,
-              aparecerem nas buscas, potencializarem seus anúncios no Meta Ads e Google e receberem
-              pedidos de orçamento pelo WhatsApp — sem complicação.
+              Eu crio sites sob medida para empresas apresentarem seu trabalho, aparecerem nas
+              buscas, converterem melhor quem vem de anúncios e receberem pedidos de orçamento pelo
+              WhatsApp — sem complicação.
             </p>
 
             {/* Botões de ação */}
@@ -51,10 +51,10 @@ const Hero = () => {
             {/* Microprova + assinatura discreta */}
             <div className="space-y-2 pt-1">
               <p className="text-sm font-medium text-[#475467] dark:text-slate-400">
-                Atendimento direto comigo · Todas as telas (PC, tablet e celular) · Pronto para Google e Meta Ads
+                Atendimento direto comigo · Responsivo para computador e celular · Preparado para o Google
               </p>
               <p className="text-sm text-[#475467]/90 dark:text-slate-500">
-                Por Lucca Miranda — criação de sites para todos os tipos de negócios.
+                Por Lucca Miranda — Divinópolis, MG e atendimento online para todo o Brasil.
               </p>
             </div>
           </div>
@@ -73,11 +73,11 @@ const Hero = () => {
               <div className="mt-5 flex flex-wrap gap-2.5 justify-center">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 text-xs font-medium text-[#101828] dark:text-slate-200 shadow-sm">
                   <MonitorSmartphone size={14} className="text-[#123c69] dark:text-sky-400" aria-hidden="true" />
-                  Todas as plataformas
+                  Computador e celular
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 text-xs font-medium text-[#101828] dark:text-slate-200 shadow-sm">
                   <Megaphone size={14} className="text-[#16a34a]" aria-hidden="true" />
-                  Forte para Meta Ads e Google
+                  Pronto para Meta Ads
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 text-xs font-medium text-[#101828] dark:text-slate-200 shadow-sm">
                   <Search size={14} className="text-[#123c69] dark:text-sky-400" aria-hidden="true" />
