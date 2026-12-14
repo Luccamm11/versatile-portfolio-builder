@@ -53,11 +53,13 @@ const Navbar = () => {
       <div className="container-page flex justify-between items-center gap-4">
         <a
           href="#home"
-          className="text-lg md:text-xl font-bold text-[#123c69] dark:text-white font-sora tracking-tight flex items-center gap-2 shrink-0"
+          className="text-lg md:text-xl font-bold text-[#123c69] dark:text-white font-sora tracking-tight flex items-center gap-2.5 shrink-0"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#123c69] text-white text-sm font-bold">
-            LM
-          </span>
+          <img
+            src="/images/logo-nova.jpeg"
+            alt="Logo Lucca Miranda"
+            className="h-9 w-9 rounded-lg object-cover border border-[#d0d5dd]/70 dark:border-slate-700"
+          />
           <span>Lucca Miranda</span>
         </a>
 

@@ -1,4 +1,4 @@
-import { Instagram, SearchX, LayoutList, ShieldAlert } from 'lucide-react';
+import { Instagram, SearchX, Megaphone, ShieldAlert } from 'lucide-react';
 
 const pains = [
   {
@@ -11,19 +11,19 @@ const pains = [
     icon: SearchX,
     title: 'Difícil de encontrar',
     description:
-      'Sem uma página preparada para busca, seu negócio perde quem já está procurando pelo serviço.',
+      'Sem uma página preparada para busca, seu negócio perde quem já está procurando no Google.',
   },
   {
-    icon: LayoutList,
-    title: 'Informação espalhada',
+    icon: Megaphone,
+    title: 'Anúncios sem página forte',
     description:
-      'Preço, horário, localização e forma de contato ficam perdidos em posts, destaques e conversas.',
+      'Quem já investe em Meta Ads ou Google Ads perde contatos quando manda o clique para um perfil solto ou sem clareza.',
   },
   {
     icon: ShieldAlert,
     title: 'Pouca confiança',
     description:
-      'Um visual amador faz o cliente hesitar, mesmo quando seu trabalho é bom.',
+      'Um visual amador ou informações espalhadas fazem o cliente hesitar, mesmo quando seu trabalho é bom.',
   },
 ];
 
@@ -36,9 +36,9 @@ const PainPoints = () => {
             Seu cliente está procurando. Ele encontra você ou o concorrente?
           </h2>
           <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
-            Muita gente conhece seu trabalho pelo Instagram ou por indicação, mas pesquisa no
-            Google antes de chamar. Se encontra só um perfil incompleto, informações espalhadas ou
-            nenhum site, a confiança cai — e o pedido vai para quem parece mais profissional.
+            Muita gente conhece sua empresa pelo Instagram, por anúncios ou por indicação, mas
+            pesquisa no Google antes de chamar. Se encontra só um perfil incompleto ou nenhum site,
+            a confiança cai — e o pedido vai para quem parece mais profissional.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ const PainPoints = () => {
 
         <div className="mt-10 rounded-[20px] bg-white dark:bg-slate-950 border border-[#123c69]/20 dark:border-slate-800 px-6 py-5">
           <p className="text-base md:text-lg font-semibold text-[#123c69] dark:text-sky-300">
-            Um site profissional resolve isso em um endereço só: claro, rápido e feito para gerar contato.
+            Um site profissional resolve isso em um endereço só: claro, funciona em todas as telas e ajuda seus anúncios no Meta Ads e Google a gerarem mais contatos.
           </p>
         </div>
       </div>

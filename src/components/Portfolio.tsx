@@ -101,32 +101,33 @@ const projects: Project[] = [
   {
     id: 'excelentissimo',
     title: 'Excelentíssimo',
-    segment: 'E-commerce',
-    projectType: 'Loja virtual',
+    segment: 'E-commerce + CRM',
+    projectType: 'Loja virtual com gestão',
     summary:
-      'Loja virtual voltada para moda unissex com vitrine organizada, páginas de produto e experiência fluida no celular.',
+      'Loja virtual voltada para moda unissex com vitrine organizada e sistema (CRM) completo para o lojista gerenciar o negócio.',
     deliverable:
-      'Catálogo estruturado, navegação por produtos e fluxo pensado para facilitar a compra online.',
+      'O lojista cadastra produtos e fotos, acompanha clientes, pedidos e métricas em um só painel.',
     image: '/images/excelentissimo.jpg',
-    imageFit: 'cover',
-    imageBg: 'bg-[#f7f8fa]',
+    imageFit: 'contain',
+    imageBg: 'bg-white',
     liveUrl: 'https://exmo-site.vercel.app/',
     caseStudy: {
       context:
-        'Projeto de e-commerce de moda unissex focado em apresentar peças com estética limpa e navegação rápida.',
+        'Projeto de e-commerce de moda unissex criado para unir experiência de compra limpa para o cliente e autonomia total de gestão para o lojista.',
       problem:
-        'Vender moda pelo celular exige fotos bem apresentadas, pouca fricção na escolha e caminho claro até o pedido.',
+        'Muitas lojas virtuais dependem de terceiros para trocar uma foto, cadastrar produtos ou acompanhar pedidos e clientes.',
       goal:
-        'Criar uma vitrine digital organizada para navegar por produtos e montar o pedido com facilidade.',
+        'Entregar uma vitrine moderna aliada a um sistema (CRM) completo para o lojista gerenciar toda a operação.',
       solution:
-        'Interface moderna de loja virtual com catálogo limpo, páginas de produto objetivas e adaptação completa para mobile.',
+        'Loja virtual integrada a um painel administrativo onde o lojista adiciona produtos, sobe fotos, visualiza clientes, acompanha métricas e gerencia pedidos.',
       deliverables: [
-        'Vitrine de produtos com foco visual',
-        'Páginas de produto com seleção clara',
-        'Navegação otimizada para telas pequenas',
+        'Vitrine de produtos e páginas individuais para todas as telas',
+        'Sistema (CRM) completo para o lojista cadastrar produtos e fotos',
+        'Visualização de clientes, pedidos e métricas da loja',
+        'Navegação fluida no computador, tablet e celular',
       ],
       result:
-        'Estrutura de loja online pronta para apresentar catálogo e conduzir o visitante até o fechamento do pedido.',
+        'Operação completa de e-commerce com autonomia para o lojista gerenciar catálogo, clientes e indicadores.',
       technologies: ['React', 'Vite', 'TypeScript', 'Tailwind CSS'],
     },
   },
@@ -138,14 +139,14 @@ const projects: Project[] = [
     summary:
       'Página focada em apresentar uma oferta de forma direta, com leitura rápida e chamada clara para ação.',
     deliverable:
-      'Estrutura enxuta com promessa principal, benefícios organizados e carregamento veloz.',
+      'Estrutura enxuta com promessa principal, benefícios organizados e carregamento veloz para anúncios.',
     image: '/images/produto48h.jpg',
     imageFit: 'cover',
     imageBg: 'bg-[#f7f8fa]',
     liveUrl: 'https://produto48h.vercel.app/',
     caseStudy: {
       context:
-        'Projeto de página única desenhada para campanhas e lançamentos rápidos de um produto ou serviço específico.',
+        'Projeto de página única desenhada para campanhas de Meta Ads, Google Ads e lançamentos rápidos de um produto ou serviço específico.',
       problem:
         'Quando o visitante vem de um anúncio ou link direto, excesso de menu e texto longo dispersam a atenção.',
       goal:
@@ -158,71 +159,71 @@ const projects: Project[] = [
         'Botões de ação posicionados ao longo da leitura',
       ],
       result:
-        'Página enxuta e objetiva, preparada para campanhas e compartilhamento em redes sociais.',
+        'Página enxuta e objetiva, preparada para campanhas pagas e compartilhamento em redes sociais.',
       technologies: ['Next.js', 'Tailwind CSS', 'Vercel'],
     },
   },
   {
     id: 'auditoriapro',
     title: 'AuditoriaPro',
-    segment: 'Sistema interno',
-    projectType: 'Gestão operacional',
+    segment: 'Site comercial',
+    projectType: 'Venda de auditorias',
     summary:
-      'Sistema web desenvolvido para organizar processos de auditoria e dar mais clareza às rotinas da equipe.',
+      'Site comercial desenvolvido para apresentar e vender serviços de auditoria empresarial com clareza e autoridade.',
     deliverable:
-      'Fluxo centralizado de registros e acompanhamento operacional em interface web.',
+      'Apresentação estruturada dos planos de auditoria, benefícios e captação direta de clientes.',
     image: '/images/auditoriapro.jpg',
     imageFit: 'cover',
     imageBg: 'bg-[#f7f8fa]',
     liveUrl: 'https://auditoriapro.vercel.app/',
     caseStudy: {
       context:
-        'Solução voltada para empresas e equipes que precisam padronizar verificações e reduzir controles manuais em planilhas.',
+        'Site criado para comercializar serviços de auditoria para empresas que precisam de diagnóstico e conformidade.',
       problem:
-        'Auditorias feitas em arquivos soltos geram retrabalho e dificultam acompanhar o que já foi resolvido.',
+        'Serviços técnicos como auditoria exigem apresentação clara de escopo e credibilidade para gerar pedidos comerciais.',
       goal:
-        'Centralizar etapas e facilitar o registro e a consulta pela equipe.',
+        'Transformar visitantes interessados em pedidos de contratação e orçamento de auditoria.',
       solution:
-        'Sistema web com navegação estruturada por etapas, organização clara de status e interface limpa.',
+        'Site comercial objetivo com apresentação dos diferenciais da auditoria, etapas do serviço e chamada direta para contato.',
       deliverables: [
-        'Painel web para gestão de auditorias',
-        'Fluxo organizado para uso contínuo da equipe',
-        'Interface responsiva para uso em diferentes telas',
+        'Página comercial estruturada para venda de auditorias',
+        'Apresentação clara de escopo e benefícios para empresas',
+        'Design responsivo para computador, tablet e celular',
       ],
       result:
-        'Mais organização operacional e menos dependência de planilhas manuais dispersas.',
+        'Canal comercial dedicado para divulgar e vender serviços de auditoria com profissionalismo.',
       technologies: ['React', 'Vite', 'TypeScript', 'Tailwind CSS'],
     },
   },
   {
     id: 'dashcore',
     title: 'DashCore',
-    segment: 'Dashboard',
-    projectType: 'Visualização de indicadores',
+    segment: 'SaaS',
+    projectType: 'Sistema em produção',
     summary:
-      'Painel administrativo demonstrativo para reunir métricas e facilitar a leitura rápida de indicadores do negócio.',
+      'Plataforma SaaS completa em produção para reunir indicadores, métricas e gestão operacional em tempo real.',
     deliverable:
-      'Interface com gráficos, filtros e organização visual para acompanhamento de dados.',
+      'Sistema ativo com gráficos, filtros avançados e leitura rápida para tomada de decisão.',
     image: '/images/dashcore.png',
-    imageFit: 'cover',
-    imageBg: 'bg-[#f7f8fa]',
+    imageFit: 'contain',
+    imageBg: 'bg-white',
     liveUrl: 'https://dashcore-pro.vercel.app/',
     caseStudy: {
       context:
-        'Projeto demonstrativo de painel gerencial criado para mostrar como indicadores podem ficar acessíveis em uma única tela.',
+        'SaaS completo em produção desenvolvido para centralizar métricas e gestão de dados em uma interface web rápida.',
       problem:
-        'Dados espalhados em relatórios longos atrasam decisões do dia a dia.',
+        'Empresas com dados espalhados em relatórios e planilhas perdem agilidade para acompanhar resultados.',
       goal:
-        'Reunir métricas essenciais em um painel visual fácil de ler.',
+        'Entregar uma plataforma SaaS estável e intuitiva para consulta e gestão de indicadores em tempo real.',
       solution:
-        'Dashboard com cards de resumo, gráficos limpos e organização modular para diferentes áreas.',
+        'Aplicação SaaS em produção com painéis visuais, filtros dinâmicos, organização modular e desempenho consistente.',
       deliverables: [
-        'Painel demonstrativo com indicadores visuais',
-        'Leitura rápida de resumos e tendências',
-        'Layout adaptável para desktop e tablet',
+        'Plataforma SaaS completa e em produção',
+        'Painéis com gráficos e indicadores em tempo real',
+        'Interface adaptada para desktop, tablet e celular',
       ],
       result:
-        'Referência visual clara para empresas que precisam transformar dados em painéis práticos.',
+        'Sistema ativo utilizado para transformar dados operacionais em decisões rápidas e visuais.',
       technologies: ['React', 'Tailwind CSS', 'Vite'],
     },
   },
@@ -242,8 +243,8 @@ const Portfolio = () => {
             Projetos recentes
           </h2>
           <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
-            Sites e sistemas criados para negócios reais — com visual profissional, navegação
-            simples e contato facilitado pelo celular.
+            Sites, lojas virtuais e sistemas criados para empresas de todos os segmentos — com
+            visual profissional, funcionamento em todas as telas e contato facilitado pelo WhatsApp.
           </p>
         </div>
 
@@ -261,7 +262,7 @@ const Portfolio = () => {
                   <span className="h-2 w-2 rounded-full bg-[#d0d5dd] dark:bg-slate-700" />
                 </div>
                 <div
-                  className={`aspect-[16/10] w-full overflow-hidden ${project.imageBg} dark:bg-slate-900`}
+                  className={`aspect-[16/10] w-full overflow-hidden flex items-center justify-center ${project.imageBg} dark:bg-slate-900`}
                 >
                   <img
                     src={project.image}
@@ -269,7 +270,7 @@ const Portfolio = () => {
                     loading="lazy"
                     className={`w-full h-full ${
                       project.imageFit === 'contain'
-                        ? 'object-contain p-6'
+                        ? 'object-contain object-center p-4'
                         : 'object-cover object-top'
                     }`}
                   />

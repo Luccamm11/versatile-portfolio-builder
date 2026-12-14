@@ -14,15 +14,17 @@ const Footer = () => {
       <div className="container-page">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
           <div className="md:col-span-5 space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#123c69] text-white text-sm font-bold">
-                LM
-              </span>
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/images/logo-nova.jpeg"
+                alt="Logo Lucca Miranda"
+                className="h-9 w-9 rounded-lg object-cover border border-slate-700"
+              />
               <span className="text-lg font-bold font-sora">Lucca Miranda</span>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed max-w-sm">
-              Sites profissionais para pequenos negócios aparecerem no Google, transmitirem
-              confiança e receberem contatos pelo WhatsApp.
+              Sites profissionais para empresas de todos os segmentos aparecerem no Google,
+              potencializarem anúncios e receberem contatos pelo WhatsApp.
             </p>
           </div>
 

@@ -1,21 +1,21 @@
-import { Briefcase, MessageCircle, Smartphone, UserCheck } from 'lucide-react';
+import { Briefcase, MessageCircle, MonitorSmartphone, UserCheck } from 'lucide-react';
 
 const items = [
   {
     icon: Briefcase,
-    text: 'Projetos para estética, engenharia, comércio e serviços',
+    text: 'Sites para todos os tipos de negócios e segmentos',
   },
   {
     icon: UserCheck,
     text: 'Atendimento direto, sem intermediários',
   },
   {
-    icon: Smartphone,
-    text: 'Site responsivo para celular, tablet e computador',
+    icon: MonitorSmartphone,
+    text: 'Adaptado para computador, tablet e celular',
   },
   {
     icon: MessageCircle,
-    text: 'Contato facilitado pelo WhatsApp',
+    text: 'Pronto para Meta Ads, Google e WhatsApp',
   },
 ];
 

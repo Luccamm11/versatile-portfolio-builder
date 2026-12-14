@@ -29,7 +29,7 @@ const faqs = [
   {
     question: 'Você faz site para o meu tipo de negócio?',
     answer:
-      'Atendo especialmente pequenos negócios, clínicas, comércios e prestadores de serviço. Se o seu caso for diferente, me conte o objetivo e eu digo com sinceridade se sou a pessoa certa.',
+      'Sim. Faço sites para todos os tipos de negócios e segmentos — de profissionais autônomos e comércios a empresas de serviços, indústrias e operações digitais. Me conte o objetivo e eu indico o melhor formato para o seu caso.',
   },
   {
     question: 'Posso pedir alterações depois?',
@@ -39,7 +39,7 @@ const faqs = [
   {
     question: 'Domínio e hospedagem estão incluídos?',
     answer:
-      'Eu te oriento na escolha e configuração. Domínio e hospedagem ficam no seu nome, para o site ser realmente seu, e os custos desses serviços são separados do meu trabalho.',
+      'A hospedagem já está incluída no projeto. Para o domínio, você tem duas opções: a gratuita, usando um endereço como suaempresa.luccam.com.br, ou um domínio próprio como suaempresa.com.br, que é pago à parte e fica registrado no seu nome.',
   },
   {
     question: 'Você também faz automação e IA?',

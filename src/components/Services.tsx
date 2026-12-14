@@ -6,16 +6,16 @@ const offers = [
     id: 'site-profissional',
     icon: Globe,
     title: 'Site profissional',
-    audience: 'Para clínicas, escritórios, comércios e prestadores de serviço',
+    audience: 'Para empresas de todos os segmentos e prestadores de serviço',
     promise:
-      'Uma página completa para apresentar seu negócio, mostrar serviços, responder dúvidas e receber contatos pelo WhatsApp.',
+      'Uma página completa para apresentar sua empresa, mostrar serviços, responder dúvidas e receber contatos pelo WhatsApp.',
     includes: [
-      'Página inicial profissional',
+      'Página inicial profissional para todas as telas',
       'Seção de serviços e sobre o negócio',
       'Fotos e depoimentos, quando houver',
       'Localização, horários e botão de WhatsApp',
-      'Estrutura básica para o Google (SEO)',
-      'Adaptação para celular e orientação de domínio',
+      'Estrutura básica para o Google (SEO) e Meta Ads',
+      'Hospedagem incluída e orientação de domínio',
     ],
     ctaLabel: 'Quero um site profissional',
     whatsappMessage: WHATSAPP_MESSAGES.siteProfissional,
@@ -25,16 +25,16 @@ const offers = [
     id: 'landing-page',
     icon: MousePointerClick,
     title: 'Landing page',
-    audience: 'Para campanha, lançamento, serviço específico ou captação de orçamento',
+    audience: 'Para campanhas de Meta Ads, Google Ads, lançamentos ou serviço específico',
     promise:
-      'Uma página focada em uma única ação: chamar no WhatsApp, pedir orçamento, agendar ou comprar.',
+      'Uma página focada em uma única ação: transformar cliques de anúncios em conversas no WhatsApp, agendamentos ou vendas.',
     includes: [
       'Mensagem principal direta e clara',
-      'Benefícios e prova do serviço',
+      'Benefícios e prova do serviço ou oferta',
       'Perguntas frequentes objetivas',
       'Chamada para WhatsApp ou formulário',
-      'Carregamento rápido no celular',
-      'Preparo para anúncios e compartilhamento',
+      'Carregamento rápido no computador e celular',
+      'Preparada para anúncios (Meta Ads e Google Ads)',
     ],
     ctaLabel: 'Quero uma landing page',
     whatsappMessage: WHATSAPP_MESSAGES.landingPage,
@@ -44,15 +44,15 @@ const offers = [
     id: 'loja-virtual',
     icon: ShoppingBag,
     title: 'Loja virtual',
-    audience: 'Para quem quer vender produtos online com mais organização',
+    audience: 'Para quem quer vender produtos online com autonomia e gestão completa',
     promise:
-      'Uma loja clara e segura para apresentar produtos, receber pedidos e facilitar a compra pelo celular.',
+      'Uma loja clara e segura para apresentar produtos, receber pedidos e gerenciar tudo em um painel completo.',
     includes: [
-      'Catálogo organizado de produtos',
-      'Páginas individuais de produto',
+      'Catálogo organizado e páginas de produto',
+      'Sistema de gestão (CRM) para produtos, fotos, clientes e métricas',
       'Carrinho e fluxo de checkout',
       'Meios de pagamento combinados',
-      'Navegação pensada para o celular',
+      'Experiência fluida em computador, tablet e celular',
       'Orientação inicial de uso',
     ],
     ctaLabel: 'Quero vender online',
@@ -70,8 +70,8 @@ const Services = () => {
             O site certo para o momento do seu negócio
           </h2>
           <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
-            Comece pelo essencial, apresente seu trabalho com profissionalismo e evolua quando
-            precisar vender, agendar ou automatizar.
+            Atendo todos os tipos de negócios. Comece pelo essencial, potencialize seus anúncios no
+            Meta Ads e Google e evolua quando precisar vender, agendar ou automatizar.
           </p>
         </div>
 

@@ -35,10 +35,11 @@ const About = () => {
               Prazer, eu sou o Lucca
             </h2>
             <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
-              Crio sites para pequenos negócios que precisam ser encontrados, passar confiança e
-              facilitar o contato com o cliente. Meu trabalho junta design, tecnologia e linguagem
-              simples: você entende cada etapa, sabe o que está incluído e recebe um site pensado
-              para o celular, para o Google e para o WhatsApp.
+              Crio sites para empresas de todos os segmentos que precisam ser encontradas, passar
+              confiança e facilitar o contato com o cliente. Meu trabalho junta design, tecnologia e
+              linguagem simples: você entende cada etapa, sabe o que está incluído e recebe um site
+              pensado para todas as plataformas (computador, tablet e celular), para o Google, para
+              anúncios e para o WhatsApp.
             </p>
             <p className="text-[17px] leading-[1.65] text-[#475467] dark:text-slate-300">
               Além dos sites, também desenvolvo automações e soluções com IA para empresas que
