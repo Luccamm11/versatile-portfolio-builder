@@ -39,19 +39,19 @@ const Footer = () => {
             </h4>
             <ul className="space-y-2 text-sm text-slate-300">
               <li>
-                <a href="/#servicos" className="hover:text-white transition-colors">
+                <Link to="/criacao-de-sites" className="hover:text-white transition-colors">
                   Site profissional
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#servicos" className="hover:text-white transition-colors">
+                <Link to="/landing-page" className="hover:text-white transition-colors">
                   Landing page
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#servicos" className="hover:text-white transition-colors">
+                <Link to="/loja-virtual" className="hover:text-white transition-colors">
                   Loja virtual
-                </a>
+                </Link>
               </li>
               <li>
                 <Link to="/automacao" className="hover:text-white transition-colors">
@@ -127,7 +127,7 @@ const Footer = () => {
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="hover:text-white transition-colors break-all"
+                  className="hover:text-white transition-colors whitespace-nowrap"
                 >
                   {CONTACT_EMAIL}
                 </a>

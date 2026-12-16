@@ -1,29 +1,30 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, MapPin, MessageCircle, Search, Smartphone } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MapPin, MessageCircle } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 import { usePageSeo } from '@/hooks/use-page-seo';
-import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
+import { trackEvent } from '@/lib/whatsapp';
 
-const benefits = [
+const WHATSAPP_SITES_URL =
+  'https://wa.me/5537998246294?text=Ol%C3%A1%2C%20Lucca!%20Quero%20um%20site%20profissional%20para%20minha%20empresa.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F';
+
+const faqs = [
   {
-    icon: Search,
-    title: 'Presença forte nas buscas locais',
-    description:
-      'Estrutura organizada para o Google entender sua empresa, seus serviços e sua atuação em Divinópolis e região.',
+    question: 'Você é de Divinópolis mesmo?',
+    answer:
+      'Sim, sou de Divinópolis/MG. O atendimento é pelo WhatsApp e online, sem você precisar sair da empresa.',
   },
   {
-    icon: Smartphone,
-    title: 'Funcionamento em todas as plataformas',
-    description:
-      'Páginas rápidas e legíveis no computador, tablet e celular — essenciais para quem chega pelo Instagram ou por anúncios.',
-  },
-  {
-    icon: MessageCircle,
-    title: 'Atendimento direto pelo WhatsApp',
-    description:
-      'Botões estratégicos com mensagem pronta para transformar visitantes em pedidos de orçamento.',
+    question: 'Minha empresa é de outra cidade. Atende?',
+    answer:
+      'Atendo todo o Brasil online. Divinópolis e região têm a vantagem do conhecimento local na hora de montar a página.',
   },
 ];
 
@@ -31,7 +32,10 @@ const LocalDivinopolisPage = () => {
   usePageSeo({
     title: 'Criação de Sites em Divinópolis, MG | Lucca Miranda',
     description:
-      'Criação de sites profissionais, landing pages e lojas virtuais em Divinópolis, MG. Sites rápidos para aparecer no Google, apoiar anúncios e gerar contatos no WhatsApp.',
+      'Criação de sites em Divinópolis/MG para empresas aparecerem no Google e receberem clientes pelo WhatsApp. Landing page por R$ 297, site a partir de R$ 645.',
+    ogTitle: 'Criação de Sites em Divinópolis, MG | Lucca Miranda',
+    ogDescription:
+      'Sites profissionais para empresas de Divinópolis e região serem encontradas no Google.',
     canonicalPath: '/criacao-de-sites-divinopolis',
   });
 
@@ -39,15 +43,11 @@ const LocalDivinopolisPage = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const whatsappHref = getWhatsAppUrl(
-    'Oi, Lucca! Sou de Divinópolis/região e quero saber mais sobre a criação de um site para minha empresa.'
-  );
-
   return (
     <div className="min-h-screen bg-[#f7f8fa] dark:bg-slate-950">
       <Navbar />
       <main>
-        <section className="pt-28 pb-16 md:pt-36 md:pb-24">
+        <section className="pt-28 pb-14 md:pt-36 md:pb-20">
           <div className="container-page">
             <Link
               to="/"
@@ -64,25 +64,25 @@ const LocalDivinopolisPage = () => {
               </div>
 
               <h1 className="text-[34px] leading-[1.12] md:text-[48px] font-extrabold text-[#101828] dark:text-white tracking-tight">
-                Criação de sites profissionais em Divinópolis, MG para sua empresa ser encontrada.
+                Criação de sites em Divinópolis, MG
               </h1>
 
               <p className="text-[17px] md:text-[18px] leading-[1.65] text-[#475467] dark:text-slate-300">
-                Desenvolvo sites institucionais, landing pages para anúncios e lojas virtuais com
-                sistema de gestão (CRM) para empresas de Divinópolis e de todo o Brasil — com
-                hospedagem incluída e atendimento direto comigo.
+                Sou o Lucca Miranda, de Divinópolis. Crio sites para empresas daqui e da região
+                aparecerem no Google, passarem confiança e receberem cliente direto no WhatsApp — e
+                atendo online todo o Brasil.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
                 <a
-                  href={whatsappHref}
+                  href={WHATSAPP_SITES_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', { location: 'divinopolis_page_hero' })}
                   className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base shadow-sm transition-colors"
                 >
                   <MessageCircle size={20} aria-hidden="true" />
-                  Pedir orçamento no WhatsApp
+                  Pedir orçamento gratuito no WhatsApp
                 </a>
                 <Link
                   to="/#portfolio"
@@ -96,47 +96,108 @@ const LocalDivinopolisPage = () => {
         </section>
 
         <section className="section-padding bg-white dark:bg-slate-900/40 border-y border-[#d0d5dd]/70 dark:border-slate-800">
-          <div className="container-page">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {benefits.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6 space-y-3"
+          <div className="container-page grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 space-y-4">
+              <h2 className="text-xl font-bold text-[#101828] dark:text-white">
+                Quanto custa um site em Divinópolis?
+              </h2>
+              <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                Landing page por R$ 297 (pagamento único, sem mensalidade, pronta em menos de 24h),
+                site profissional a partir de R$ 645 e loja virtual a partir de R$ 1.200. Valores de
+                referência, orçamento gratuito e valor final confirmado antes de começar.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-1 text-sm font-semibold text-[#123c69] dark:text-sky-400">
+                <Link to="/landing-page" className="inline-flex items-center gap-1 hover:underline">
+                  Landing page <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/criacao-de-sites"
+                  className="inline-flex items-center gap-1 hover:underline"
                 >
-                  <div className="h-11 w-11 rounded-xl bg-white dark:bg-slate-900 border border-[#d0d5dd]/70 dark:border-slate-800 text-[#123c69] dark:text-sky-400 flex items-center justify-center">
-                    <item.icon size={21} aria-hidden="true" />
-                  </div>
-                  <h2 className="text-lg font-bold text-[#101828] dark:text-white">{item.title}</h2>
-                  <p className="text-[15px] leading-[1.6] text-[#475467] dark:text-slate-300">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+                  Site profissional <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+                <Link to="/loja-virtual" className="inline-flex items-center gap-1 hover:underline">
+                  Loja virtual <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
-            <div className="mt-10 rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-3">
+              <h2 className="text-xl font-bold text-[#101828] dark:text-white">
+                Para quais empresas
+              </h2>
+              <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                Clínicas e estética, barbearias e salões, restaurantes e lanchonetes, lojas de
+                roupas e varejo, prestadores de serviço, escritórios e indústrias — empresas de
+                todos os tipos e tamanhos de Divinópolis e região (Itaúna, Nova Serrana, Pará de
+                Minas, Carmo do Cajuru e cidades vizinhas), com atendimento online.
+              </p>
+            </div>
+
+            <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-3">
+              <h2 className="text-xl font-bold text-[#101828] dark:text-white">
+                Por que ter site se já tenho Instagram?
+              </h2>
+              <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                Porque quem procura serviço no Google encontra quem tem página própria, com horário,
+                endereço e botão de WhatsApp. O Instagram continua importante — o site é o endereço
+                que você controla e que o Google mostra na busca.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-white dark:bg-slate-900/40">
+          <div className="container-page space-y-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-4 space-y-3">
+                <h2 className="text-[28px] md:text-[36px] leading-[1.15] font-bold text-[#101828] dark:text-white">
+                  Perguntas frequentes
+                </h2>
+                <p className="text-[16px] text-[#475467] dark:text-slate-300">
+                  Atendimento local em Divinópolis/MG e online para todo o Brasil.
+                </p>
+              </div>
+
+              <div className="lg:col-span-8 rounded-[20px] bg-[#f7f8fa] dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 px-6 md:px-8 py-2">
+                <Accordion type="single" collapsible className="w-full">
+                  {faqs.map((faq, idx) => (
+                    <AccordionItem
+                      key={faq.question}
+                      value={`divinopolis-faq-${idx}`}
+                      className="border-[#d0d5dd]/70 dark:border-slate-800 last:border-b-0"
+                    >
+                      <AccordionTrigger className="text-left text-base md:text-[17px] font-semibold text-[#101828] dark:text-white hover:no-underline py-5">
+                        {faq.question}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-[15.5px] leading-[1.65] text-[#475467] dark:text-slate-300 pb-5">
+                        {faq.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </div>
+
+            <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#16a34a]">
-                  <CheckCircle2 size={18} aria-hidden="true" />
-                  Hospedagem incluída e domínio flexível
-                </div>
-                <h2 className="text-xl font-bold text-[#101828] dark:text-white">
-                  Quer colocar sua empresa de Divinópolis no ar com um site profissional?
+                <h2 className="text-2xl font-bold text-[#101828] dark:text-white">
+                  Chamar o Lucca no WhatsApp
                 </h2>
                 <p className="text-[15.5px] text-[#475467] dark:text-slate-300">
-                  Escolha entre subdomínio gratuito (suaempresa.luccam.com.br) ou domínio próprio
-                  (.com.br). Converse comigo e receba uma proposta clara.
+                  Orçamento gratuito e atendimento direto pelo WhatsApp para empresas de
+                  Divinópolis, região e todo o Brasil.
                 </p>
               </div>
               <a
-                href={getWhatsAppUrl(WHATSAPP_MESSAGES.geral)}
+                href={WHATSAPP_SITES_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { location: 'divinopolis_page_cta' })}
                 className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
               >
                 <MessageCircle size={19} aria-hidden="true" />
-                Chamar no WhatsApp
+                Chamar o Lucca no WhatsApp
               </a>
             </div>
           </div>

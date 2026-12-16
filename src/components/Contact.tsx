@@ -64,8 +64,8 @@ const Contact = () => {
             </div>
 
             {/* Cards secundários: E-mail, Instagram e Localização */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div className="rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6 min-w-0">
                 <div className="h-10 w-10 rounded-xl bg-[#eef3f7] dark:bg-slate-900 text-[#123c69] dark:text-sky-400 flex items-center justify-center mb-3">
                   <Mail size={20} aria-hidden="true" />
                 </div>
@@ -73,13 +73,13 @@ const Contact = () => {
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   onClick={() => trackEvent('email_click', { location: 'contact' })}
-                  className="text-sm font-medium text-[#123c69] dark:text-sky-400 hover:underline break-all"
+                  className="text-[13.5px] sm:text-sm font-medium text-[#123c69] dark:text-sky-400 hover:underline whitespace-nowrap"
                 >
                   {CONTACT_EMAIL}
                 </a>
               </div>
 
-              <div className="rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6">
+              <div className="rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6 min-w-0">
                 <div className="h-10 w-10 rounded-xl bg-[#eef3f7] dark:bg-slate-900 text-[#123c69] dark:text-sky-400 flex items-center justify-center mb-3">
                   <Instagram size={20} aria-hidden="true" />
                 </div>
@@ -89,13 +89,13 @@ const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('instagram_click', { location: 'contact' })}
-                  className="text-sm font-medium text-[#123c69] dark:text-sky-400 hover:underline break-all"
+                  className="text-[13.5px] sm:text-sm font-medium text-[#123c69] dark:text-sky-400 hover:underline whitespace-nowrap"
                 >
                   {INSTAGRAM_HANDLE}
                 </a>
               </div>
 
-              <div className="rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6">
+              <div className="sm:col-span-2 rounded-[20px] bg-white dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6">
                 <div className="h-10 w-10 rounded-xl bg-[#eef3f7] dark:bg-slate-900 text-[#123c69] dark:text-sky-400 flex items-center justify-center mb-3">
                   <MapPin size={20} aria-hidden="true" />
                 </div>

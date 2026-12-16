@@ -17,6 +17,7 @@ interface Project {
   summary: string;
   deliverable: string;
   image: string;
+  imageAlt: string;
   imageFit: 'cover' | 'contain';
   imageBg: string;
   liveUrl: string;
@@ -42,6 +43,8 @@ const projects: Project[] = [
     deliverable:
       'Visual alinhado à marca, leitura simples no celular e estrutura preparada para busca local.',
     image: '/images/projects/jessica-miranda-beauty.png',
+    imageAlt:
+      'Landing page criada por Lucca Miranda para Jéssica Miranda Beauty, estética em Divinópolis',
     imageFit: 'cover',
     imageBg: 'bg-[#f7f8fa]',
     liveUrl: 'https://jessicammbeauty.luccam.com.br',
@@ -75,6 +78,8 @@ const projects: Project[] = [
     deliverable:
       'Áreas de atuação organizadas, navegação clara e formulário integrado para atendimento comercial.',
     image: '/images/projects/visao-projetos.png',
+    imageAlt:
+      'Site institucional criado por Lucca Miranda para Visão Projetos Estratégicos, engenharia contra incêndio',
     imageFit: 'cover',
     imageBg: 'bg-[#111827]',
     liveUrl: 'https://visaoprojetos.com',
@@ -108,6 +113,7 @@ const projects: Project[] = [
     deliverable:
       'O lojista cadastra produtos e fotos, acompanha clientes, pedidos e métricas em um só painel.',
     image: '/images/projects/excelentissimo.png',
+    imageAlt: 'Loja virtual com CRM criada por Lucca Miranda para Excelentíssimo, moda unissex',
     imageFit: 'cover',
     imageBg: 'bg-[#0f0f0f]',
     liveUrl: 'https://excelentissimo.luccam.com.br',
@@ -141,6 +147,8 @@ const projects: Project[] = [
     deliverable:
       'Estrutura enxuta com promessa principal, benefícios organizados e carregamento veloz para anúncios.',
     image: '/images/projects/produto-48h.png',
+    imageAlt:
+      'Landing page de oferta criada por Lucca Miranda para Produto 48h, infoproduto e campanhas',
     imageFit: 'cover',
     imageBg: 'bg-[#18181b]',
     liveUrl: 'https://produto48h.luccam.com.br',
@@ -173,6 +181,8 @@ const projects: Project[] = [
     deliverable:
       'Apresentação estruturada dos planos de auditoria, benefícios e captação direta de clientes.',
     image: '/images/projects/auditoriapro.png',
+    imageAlt:
+      'Site comercial criado por Lucca Miranda para Audiencify, auditoria empresarial',
     imageFit: 'cover',
     imageBg: 'bg-[#0f172a]',
     liveUrl: 'https://audiencify.luccam.com.br',
@@ -205,6 +215,8 @@ const projects: Project[] = [
     deliverable:
       'Sistema ativo com gráficos, filtros avançados e leitura rápida para tomada de decisão.',
     image: '/images/projects/dashcore.png',
+    imageAlt:
+      'Plataforma SaaS criada por Lucca Miranda para DashCore, gestão de indicadores e métricas',
     imageFit: 'cover',
     imageBg: 'bg-[#0b1120]',
     liveUrl: 'https://dashcore.luccam.com.br',
@@ -266,7 +278,7 @@ const Portfolio = () => {
                 >
                   <img
                     src={project.image}
-                    alt={`${project.title} — ${project.segment} (${project.projectType})`}
+                    alt={project.imageAlt}
                     width={1280}
                     height={800}
                     loading="lazy"

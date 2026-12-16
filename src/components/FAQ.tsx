@@ -11,12 +11,12 @@ const faqs = [
   {
     question: 'Quanto custa um site?',
     answer:
-      'O investimento depende do tamanho do site, das páginas e dos recursos. Depois de entender seu negócio, eu te passo uma proposta clara com o que está incluído, prazo e condições — sem compromisso.',
+      'Landing page sai por R$ 297, em pagamento único e sem mensalidade. Site profissional a partir de R$ 645, também sem mensalidade. Loja virtual a partir de R$ 1.200, com mensalidade conforme o projeto. São valores de referência para você ter uma noção: o orçamento é gratuito e eu confirmo o valor final com você antes de começar, sem surpresa depois.',
   },
   {
-    question: 'Quanto tempo leva?',
+    question: 'Quanto tempo leva para ficar pronto?',
     answer:
-      'Depende do tipo de site e da rapidez no envio de textos e fotos. Na proposta, eu informo o prazo estimado e o que preciso de você para cumprir esse prazo.',
+      'A landing page fica pronta em menos de 24 horas a partir da aprovação e do material em mãos (logo, fotos e informações). Site profissional e loja virtual têm prazo fechado na proposta, conforme o tamanho do projeto.',
   },
   {
     question: 'Preciso já ter textos e fotos?',

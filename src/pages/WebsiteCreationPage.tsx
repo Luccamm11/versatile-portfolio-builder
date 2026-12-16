@@ -1,0 +1,293 @@
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Check, Globe, MessageCircle } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import { usePageSeo } from '@/hooks/use-page-seo';
+import { trackEvent } from '@/lib/whatsapp';
+
+const WHATSAPP_SITES_URL =
+  'https://wa.me/5537998246294?text=Ol%C3%A1%2C%20Lucca!%20Quero%20um%20site%20profissional%20para%20minha%20empresa.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F';
+
+const highlights = [
+  'Aparece quando o cliente pesquisa seu serviço no Google, não só no Instagram',
+  'Passa confiança antes do primeiro contato: serviços, fotos, localização e horário',
+  'Transforma visita em conversa, com botão de WhatsApp em pontos estratégicos',
+  'Funciona bem no celular e no computador, rápido de abrir',
+];
+
+const steps = [
+  {
+    number: '01',
+    text: 'Conversa rápida no WhatsApp sobre o seu negócio e o que o site precisa mostrar.',
+  },
+  {
+    number: '02',
+    text: 'Proposta clara: o que está incluído, prazo e investimento, sem compromisso.',
+  },
+  {
+    number: '03',
+    text: 'Criação e revisão com você acompanhando.',
+  },
+  {
+    number: '04',
+    text: 'Site no ar, com orientação para você usar e divulgar.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Você atende só Divinópolis?',
+    answer:
+      'Sou de Divinópolis/MG e atendo empresas daqui e da região, mas o trabalho é online: atendo todo o Brasil pelo WhatsApp.',
+  },
+  {
+    question: 'O domínio fica no meu nome?',
+    answer:
+      'Você pode usar um endereço gratuito (suaempresa.luccam.com.br) ou domínio próprio (suaempresa.com.br), registrado no seu nome. Eu te oriento na escolha.',
+  },
+  {
+    question: 'E se eu precisar mudar algo depois?',
+    answer:
+      'Ajustes e evolução são combinados comigo conforme a necessidade, sem mensalidade obrigatória para manter o site no ar.',
+  },
+];
+
+const WebsiteCreationPage = () => {
+  usePageSeo({
+    title: 'Criação de Sites Profissionais para Empresas | Lucca Miranda',
+    description:
+      'Criação de sites profissionais para empresas de todos os tipos e tamanhos, a partir de R$ 645 e sem mensalidade. Divinópolis/MG e atendimento online para todo o Brasil.',
+    ogTitle: 'Criação de Sites Profissionais para Empresas | Lucca Miranda',
+    ogDescription:
+      'Site profissional para sua empresa ser encontrada no Google, passar confiança e receber pedidos de orçamento pelo WhatsApp.',
+    canonicalPath: '/criacao-de-sites',
+  });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#f7f8fa] dark:bg-slate-950">
+      <Navbar />
+      <main>
+        <section className="pt-28 pb-14 md:pt-36 md:pb-20 bg-[#f7f8fa] dark:bg-slate-950">
+          <div className="container-page">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#123c69] dark:text-sky-400 hover:underline mb-6"
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+              Voltar para a página inicial
+            </Link>
+
+            <div className="max-w-3xl space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 text-[#123c69] dark:text-sky-300 text-sm font-semibold">
+                <Globe size={15} aria-hidden="true" />
+                A partir de R$ 645 · Sem mensalidade · Divinópolis e todo o Brasil
+              </div>
+
+              <h1 className="text-[34px] leading-[1.12] md:text-[48px] font-extrabold text-[#101828] dark:text-white tracking-tight">
+                Criação de sites profissionais para empresas
+              </h1>
+
+              <p className="text-[17px] md:text-[18px] leading-[1.65] text-[#475467] dark:text-slate-300">
+                Site sob medida para sua empresa ser encontrada no Google, passar confiança e
+                receber pedidos de orçamento pelo WhatsApp. A partir de R$ 645, sem mensalidade.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
+                <a
+                  href={WHATSAPP_SITES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { location: 'sites_page_hero' })}
+                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base shadow-sm transition-colors"
+                >
+                  <MessageCircle size={20} aria-hidden="true" />
+                  Pedir orçamento gratuito no WhatsApp
+                </a>
+                <Link
+                  to="/#portfolio"
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-700 text-[#101828] dark:text-slate-100 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-base transition-colors"
+                >
+                  Ver projetos entregues
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-white dark:bg-slate-900/40 border-y border-[#d0d5dd]/70 dark:border-slate-800">
+          <div className="container-page space-y-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+              <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 md:p-8 space-y-5">
+                <h2 className="text-[24px] md:text-[28px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                  O que um site profissional faz pela sua empresa
+                </h2>
+                <ul className="space-y-3.5">
+                  {highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-[15.5px] leading-[1.6] text-[#101828] dark:text-slate-200"
+                    >
+                      <Check
+                        size={18}
+                        className="text-[#16a34a] shrink-0 mt-1"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="space-y-6">
+                <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 md:p-8 space-y-3">
+                  <h2 className="text-[24px] md:text-[28px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                    O que pode entrar no seu site
+                  </h2>
+                  <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                    Apresentação da empresa, serviços detalhados, galeria/portfólio, depoimentos de
+                    clientes, localização e mapa, perguntas frequentes, formulário de orçamento e
+                    botão de WhatsApp com mensagem pronta. O escopo é fechado na proposta, conforme
+                    o que a sua empresa precisa — nem página faltando, nem recurso pago à toa.
+                  </p>
+                </div>
+
+                <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-8 space-y-3">
+                  <h2 className="text-[24px] md:text-[28px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                    Investimento
+                  </h2>
+                  <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                    Site profissional a partir de R$ 645, sem mensalidade. É um valor de referência:
+                    o orçamento é gratuito e o valor final eu confirmo com você antes de começar,
+                    com prazo fechado na proposta. Se uma página só resolve, a{' '}
+                    <Link
+                      to="/landing-page"
+                      className="font-semibold text-[#123c69] dark:text-sky-400 underline"
+                    >
+                      landing page de R$ 297
+                    </Link>{' '}
+                    pode ser o começo certo.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-[#eef3f7] dark:bg-slate-950">
+          <div className="container-page">
+            <div className="max-w-3xl mb-10">
+              <h2 className="text-[28px] md:text-[36px] leading-[1.15] font-bold text-[#101828] dark:text-white">
+                Como funciona
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {steps.map((step) => (
+                <div
+                  key={step.number}
+                  className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-6"
+                >
+                  <span className="text-2xl font-extrabold font-sora text-[#123c69] dark:text-sky-400 block mb-3">
+                    {step.number}
+                  </span>
+                  <p className="text-[15.5px] leading-[1.6] text-[#101828] dark:text-slate-200">
+                    {step.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-white dark:bg-slate-900/40">
+          <div className="container-page space-y-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-4 space-y-3">
+                <h2 className="text-[28px] md:text-[36px] leading-[1.15] font-bold text-[#101828] dark:text-white">
+                  Perguntas frequentes
+                </h2>
+                <p className="text-[16px] text-[#475467] dark:text-slate-300">
+                  Dúvidas comuns antes de pedir o seu orçamento.
+                </p>
+              </div>
+
+              <div className="lg:col-span-8 rounded-[20px] bg-[#f7f8fa] dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 px-6 md:px-8 py-2">
+                <Accordion type="single" collapsible className="w-full">
+                  {faqs.map((faq, idx) => (
+                    <AccordionItem
+                      key={faq.question}
+                      value={`sites-faq-${idx}`}
+                      className="border-[#d0d5dd]/70 dark:border-slate-800 last:border-b-0"
+                    >
+                      <AccordionTrigger className="text-left text-base md:text-[17px] font-semibold text-[#101828] dark:text-white hover:no-underline py-5">
+                        {faq.question}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-[15.5px] leading-[1.65] text-[#475467] dark:text-slate-300 pb-5">
+                        {faq.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </div>
+
+            <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <h2 className="text-2xl font-bold text-[#101828] dark:text-white">
+                  Vamos tirar seu site do papel?
+                </h2>
+                <p className="text-[15.5px] text-[#475467] dark:text-slate-300">
+                  Me conte o que sua empresa faz e o que precisa mostrar. O orçamento é gratuito e
+                  sem compromisso.
+                </p>
+              </div>
+              <a
+                href={WHATSAPP_SITES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { location: 'sites_page_bottom' })}
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
+              >
+                <MessageCircle size={19} aria-hidden="true" />
+                Pedir orçamento no WhatsApp
+              </a>
+            </div>
+
+            <div className="pt-4 border-t border-[#d0d5dd]/70 dark:border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-[#123c69] dark:text-sky-400">
+              <span className="text-[#475467] dark:text-slate-400">Veja também:</span>
+              <Link to="/landing-page" className="inline-flex items-center gap-1 hover:underline">
+                Landing page por R$ 297 <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              <Link to="/loja-virtual" className="inline-flex items-center gap-1 hover:underline">
+                Loja virtual <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/criacao-de-sites-divinopolis"
+                className="inline-flex items-center gap-1 hover:underline"
+              >
+                Sites em Divinópolis <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              <Link to="/#portfolio" className="inline-flex items-center gap-1 hover:underline">
+                Projetos entregues <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default WebsiteCreationPage;

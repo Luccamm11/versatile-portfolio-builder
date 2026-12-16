@@ -1,4 +1,5 @@
-import { Check, Globe, MousePointerClick, ShoppingBag, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check, Globe, MousePointerClick, ShoppingBag, MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
 
 const offers = [
@@ -6,7 +7,9 @@ const offers = [
     id: 'site-profissional',
     icon: Globe,
     title: 'Site profissional',
-    audience: 'Para empresas, profissionais autônomos e prestadores de serviço',
+    price: 'a partir de R$ 645',
+    priceNote: 'sem mensalidade',
+    audience: 'Para empresas de todos os tipos e tamanhos, autônomos e prestadores de serviço',
     promise:
       'Uma página completa para apresentar sua empresa, mostrar serviços, responder dúvidas e receber contatos pelo WhatsApp.',
     includes: [
@@ -14,49 +17,53 @@ const offers = [
       'Seção de serviços e sobre o negócio',
       'Fotos e depoimentos, quando houver',
       'Localização, horários e botão de WhatsApp',
-      'Estrutura básica para o Google (SEO)',
+      'Estrutura preparada para o Google (SEO)',
       'Hospedagem incluída e orientação de domínio',
     ],
-    ctaLabel: 'Quero um site profissional',
-    whatsappMessage: WHATSAPP_MESSAGES.siteProfissional,
+    ctaLabel: 'Ver site profissional',
+    pagePath: '/criacao-de-sites',
     featured: true,
   },
   {
     id: 'landing-page',
     icon: MousePointerClick,
     title: 'Landing page',
+    price: 'R$ 297',
+    priceNote: 'pagamento único, sem mensalidade · pronta em menos de 24h',
     audience: 'Para campanhas de Meta Ads, Google Ads, lançamentos ou serviço específico',
     promise:
-      'Uma página focada em uma única ação: transformar cliques de anúncios em conversas no WhatsApp, agendamentos ou vendas.',
+      'Uma página focada em uma única ação: transformar cliques de anúncios e buscas em conversas no WhatsApp, agendamentos ou vendas.',
     includes: [
       'Mensagem principal direta e clara',
       'Benefícios e prova do serviço ou oferta',
       'Perguntas frequentes objetivas',
       'Chamada para WhatsApp ou formulário',
       'Carregamento rápido no computador e celular',
-      'Preparada para anúncios (Meta Ads e Google Ads)',
+      'Manutenção gratuita por 1 ano',
     ],
-    ctaLabel: 'Quero uma landing page',
-    whatsappMessage: WHATSAPP_MESSAGES.landingPage,
+    ctaLabel: 'Ver landing page',
+    pagePath: '/landing-page',
     featured: false,
   },
   {
     id: 'loja-virtual',
     icon: ShoppingBag,
     title: 'Loja virtual',
-    audience: 'Para quem quer vender produtos online com autonomia e gestão completa',
+    price: 'a partir de R$ 1.200',
+    priceNote: 'mensalidade conforme o projeto',
+    audience: 'Para empresas que querem vender produtos online com autonomia e gestão completa',
     promise:
       'Uma loja clara e segura para apresentar produtos, receber pedidos e gerenciar tudo em um painel completo.',
     includes: [
       'Catálogo organizado e páginas de produto',
       'Sistema de gestão (CRM) para produtos, fotos, clientes e métricas',
       'Carrinho e fluxo de checkout',
-      'Meios de pagamento combinados',
+      'Meios de pagamento combinados (Pix e cartão)',
       'Experiência fluida em computador, tablet e celular',
       'Orientação inicial de uso',
     ],
-    ctaLabel: 'Quero vender online',
-    whatsappMessage: WHATSAPP_MESSAGES.lojaVirtual,
+    ctaLabel: 'Ver loja virtual',
+    pagePath: '/loja-virtual',
     featured: false,
   },
 ];
@@ -99,6 +106,14 @@ const Services = () => {
               <h3 className="text-[22px] font-bold text-[#101828] dark:text-white mb-2">
                 {offer.title}
               </h3>
+              <div className="mb-3 rounded-xl bg-[#eef3f7] dark:bg-slate-800/80 px-3.5 py-2.5 border border-[#d0d5dd]/60 dark:border-slate-700/70">
+                <p className="text-lg font-extrabold text-[#123c69] dark:text-sky-400 leading-tight">
+                  {offer.price}
+                </p>
+                <p className="text-xs font-medium text-[#475467] dark:text-slate-300 mt-0.5">
+                  {offer.priceNote}
+                </p>
+              </div>
               <p className="text-xs font-semibold uppercase tracking-wide text-[#123c69] dark:text-sky-400 mb-3">
                 {offer.audience}
               </p>
@@ -127,20 +142,18 @@ const Services = () => {
                 </ul>
               </div>
 
-              <a
-                href={getWhatsAppUrl(offer.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('service_cta_click', { service: offer.id })}
+              <Link
+                to={offer.pagePath}
+                onClick={() => trackEvent('service_page_click', { service: offer.id })}
                 className={`inline-flex items-center justify-center gap-2 min-h-[50px] px-5 rounded-[14px] font-semibold text-sm transition-colors w-full ${
                   offer.featured
                     ? 'bg-[#16a34a] hover:bg-[#15803d] text-white shadow-sm'
                     : 'bg-[#123c69] hover:bg-[#0f2f56] text-white dark:bg-slate-800 dark:hover:bg-slate-700'
                 }`}
               >
-                <MessageCircle size={18} aria-hidden="true" />
                 {offer.ctaLabel}
-              </a>
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
             </div>
           ))}
         </div>
@@ -151,8 +164,8 @@ const Services = () => {
               Como funciona o investimento?
             </h3>
             <p className="text-[15px] text-[#475467] dark:text-slate-300 leading-relaxed">
-              O investimento depende do tamanho do site e dos recursos. Me conte o que você precisa
-              e eu te passo uma proposta clara, sem compromisso.
+              Os valores acima são referência para você ter uma noção. O orçamento é gratuito e eu
+              confirmo o valor final com você antes de começar, sem surpresa depois.
             </p>
           </div>
           <a

@@ -170,7 +170,7 @@ const AutomationPage = () => {
                   to="/automacao/exemplos"
                   className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-700 text-[#101828] dark:text-slate-100 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-base transition-colors"
                 >
-                  Ver exemplos de automações na prática
+                  Ver exemplos na prática
                 </Link>
               </div>
             </div>
