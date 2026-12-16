@@ -10,6 +10,7 @@ import LawyersLandingPage from './pages/LawyersLandingPage';
 import WebsiteCreationPage from './pages/WebsiteCreationPage';
 import EcommercePage from './pages/EcommercePage';
 import PricingPage from './pages/PricingPage';
+import CrmCreationPage from './pages/CrmCreationPage';
 import AutomationPage from './pages/AutomationPage';
 import AutomationExamplesPage from './pages/AutomationExamplesPage';
 import LocalDivinopolisPage from './pages/LocalDivinopolisPage';
@@ -31,6 +32,7 @@ export function render(url: string): string {
               <Route path="/criacao-de-sites" element={<WebsiteCreationPage />} />
               <Route path="/loja-virtual" element={<EcommercePage />} />
               <Route path="/quanto-custa-criar-um-site" element={<PricingPage />} />
+              <Route path="/criacao-de-crm" element={<CrmCreationPage />} />
               <Route path="/automacao" element={<AutomationPage />} />
               <Route path="/automacao/exemplos" element={<AutomationExamplesPage />} />
               <Route path="/criacao-de-sites-divinopolis" element={<LocalDivinopolisPage />} />

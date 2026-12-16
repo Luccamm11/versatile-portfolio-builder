@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Globe, MousePointerClick, ShoppingBag, MessageCircle } from 'lucide-react';
+import { ArrowRight, Check, Globe, Kanban, MousePointerClick, ShoppingBag, MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
 
 const offers = [
@@ -66,6 +66,27 @@ const offers = [
     pagePath: '/loja-virtual',
     featured: false,
   },
+  {
+    id: 'criacao-de-crm',
+    icon: Kanban,
+    title: 'Criação de CRM',
+    price: 'Sob consulta',
+    priceNote: 'conforme o projeto · orçamento gratuito',
+    audience: 'Para empresas que atendem pelo WhatsApp e querem organizar clientes e orçamentos',
+    promise:
+      'Sistema sob medida para acompanhar leads, funil de vendas, follow-ups e histórico em um só painel.',
+    includes: [
+      'Cadastro de clientes, leads e histórico de conversas',
+      'Funil de vendas visual e status de orçamentos',
+      'Tarefas e lembretes de follow-up',
+      'WhatsApp integrado ao processo comercial',
+      'Relatórios simples de atendimentos e vendas',
+      'Treinamento inicial de uso para a equipe',
+    ],
+    ctaLabel: 'Ver criação de CRM',
+    pagePath: '/criacao-de-crm',
+    featured: false,
+  },
 ];
 
 const Services = () => {
@@ -82,13 +103,13 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
           {offers.map((offer) => (
             <div
               key={offer.id}
               className={`rounded-[20px] p-7 flex flex-col transition-all ${
                 offer.featured
-                  ? 'bg-white dark:bg-slate-900 border-2 border-[#123c69] dark:border-sky-500 shadow-md lg:scale-[1.02]'
+                  ? 'bg-white dark:bg-slate-900 border-2 border-[#123c69] dark:border-sky-500 shadow-md'
                   : 'bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 shadow-sm'
               }`}
             >

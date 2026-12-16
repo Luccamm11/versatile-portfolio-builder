@@ -74,6 +74,11 @@ const organizationSchema = {
       priceCurrency: 'BRL',
       url: 'https://www.luccam.com.br/loja-virtual',
     },
+    {
+      '@type': 'Offer',
+      name: 'Criação de CRM sob medida',
+      url: 'https://www.luccam.com.br/criacao-de-crm',
+    },
   ],
 };
 
@@ -403,6 +408,53 @@ const advogadosFaqSchema = {
   ],
 };
 
+const crmFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'O que é um CRM?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'É um sistema para centralizar contatos, orçamentos, etapas de negociação e lembretes de retorno (follow-up), evitando que pedidos se percam em conversas soltas ou planilhas.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa criar um CRM?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'O valor é sob consulta, conforme os módulos e integrações que sua empresa precisa. O orçamento é gratuito e eu confirmo o valor final com você antes de começar.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Serve para a minha empresa?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Serve para empresas de todos os tipos e tamanhos que atendem pelo WhatsApp ou recebem pedidos de orçamento e querem organizar o acompanhamento comercial sem depender da memória.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Integra com o WhatsApp?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sim. O processo comercial é pensado junto com o WhatsApp — desde links diretos de conversa até registro e organização de atendimentos, conforme o escopo do projeto.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Em quanto tempo fica pronto?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'O prazo é definido no orçamento, antes de começar, de acordo com o tamanho e os recursos do sistema.',
+      },
+    },
+  ],
+};
+
 export const SEO_ROUTES: RouteSeoConfig[] = [
   {
     path: '/',
@@ -472,6 +524,18 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
       'Landing page por R$ 297 sem mensalidade, site profissional a partir de R$ 645 e loja virtual a partir de R$ 1.200. Orçamento gratuito, valor fechado antes de começar.',
     canonical: 'https://www.luccam.com.br/quanto-custa-criar-um-site',
     schemas: [organizationSchema, pricingFaqSchema],
+  },
+  {
+    path: '/criacao-de-crm',
+    outFile: 'criacao-de-crm/index.html',
+    title: 'Criação de CRM para Empresas | Lucca Miranda',
+    description:
+      'CRM sob medida para organizar clientes, leads, orçamentos e follow-ups da sua empresa, com WhatsApp integrado ao processo. Orçamento gratuito.',
+    ogTitle: 'Criação de CRM para Empresas | Lucca Miranda',
+    ogDescription:
+      'CRM sob medida para organizar clientes, leads, orçamentos e follow-ups da sua empresa, com WhatsApp integrado ao processo.',
+    canonical: 'https://www.luccam.com.br/criacao-de-crm',
+    schemas: [organizationSchema, crmFaqSchema],
   },
   {
     path: '/criacao-de-sites-divinopolis',
