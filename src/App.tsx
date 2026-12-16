@@ -14,6 +14,8 @@ const WebsiteCreationPage = lazy(() => import("./pages/WebsiteCreationPage"));
 const EcommercePage = lazy(() => import("./pages/EcommercePage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
 const CrmCreationPage = lazy(() => import("./pages/CrmCreationPage"));
+const NichesHubPage = lazy(() => import("./pages/NichesHubPage"));
+const NicheDetailPage = lazy(() => import("./pages/NicheDetailPage"));
 const AutomationPage = lazy(() => import("./pages/AutomationPage"));
 const AutomationExamplesPage = lazy(() => import("./pages/AutomationExamplesPage"));
 const LocalDivinopolisPage = lazy(() => import("./pages/LocalDivinopolisPage"));
@@ -37,6 +39,12 @@ const App = () => (
               <Route path="/loja-virtual" element={<EcommercePage />} />
               <Route path="/quanto-custa-criar-um-site" element={<PricingPage />} />
               <Route path="/criacao-de-crm" element={<CrmCreationPage />} />
+              <Route path="/seu-nicho-seu-site" element={<NichesHubPage />} />
+              <Route path="/seu-nicho-seu-site/restaurantes" element={<NicheDetailPage slug="restaurantes" />} />
+              <Route path="/seu-nicho-seu-site/barbearias" element={<NicheDetailPage slug="barbearias" />} />
+              <Route path="/seu-nicho-seu-site/clinicas" element={<NicheDetailPage slug="clinicas" />} />
+              <Route path="/seu-nicho-seu-site/advogados" element={<NicheDetailPage slug="advogados" />} />
+              <Route path="/seu-nicho-seu-site/lojas" element={<NicheDetailPage slug="lojas" />} />
               <Route path="/automacao" element={<AutomationPage />} />
               <Route path="/automacao/exemplos" element={<AutomationExamplesPage />} />
               <Route path="/criacao-de-sites-divinopolis" element={<LocalDivinopolisPage />} />

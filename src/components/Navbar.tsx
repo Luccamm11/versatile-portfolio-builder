@@ -6,6 +6,7 @@ import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
 
 const navLinks = [
   { name: 'Serviços', href: '/#servicos' },
+  { name: 'Nichos', href: '/seu-nicho-seu-site' },
   { name: 'Projetos', href: '/#portfolio' },
   { name: 'Como funciona', href: '/#como-funciona' },
   { name: 'Sobre', href: '/#sobre' },

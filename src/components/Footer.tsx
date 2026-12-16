@@ -88,6 +88,14 @@ const Footer = () => {
                   Quanto custa um site?
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/seu-nicho-seu-site"
+                  className="hover:text-white transition-colors"
+                >
+                  Seu nicho, seu site
+                </Link>
+              </li>
             </ul>
           </div>
 

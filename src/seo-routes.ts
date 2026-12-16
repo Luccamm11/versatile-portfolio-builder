@@ -1,3 +1,5 @@
+import { NICHES } from './data/niches';
+
 export interface RouteSeoConfig {
   path: string;
   outFile: string;
@@ -537,6 +539,40 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     canonical: 'https://www.luccam.com.br/criacao-de-crm',
     schemas: [organizationSchema, crmFaqSchema],
   },
+  {
+    path: '/seu-nicho-seu-site',
+    outFile: 'seu-nicho-seu-site/index.html',
+    title: 'Seu Nicho, Seu Site | Lucca Miranda',
+    description:
+      'Escolha seu ramo e veja o que entraria no seu site, nas opções e nos extras que agregam pro seu negócio: restaurantes, barbearias, clínicas, advogados e lojas.',
+    ogTitle: 'Seu Nicho, Seu Site | Lucca Miranda',
+    ogDescription:
+      'Escolha seu ramo e veja modelos do que entraria no seu site, CRM e automação sob medida.',
+    canonical: 'https://www.luccam.com.br/seu-nicho-seu-site',
+    schemas: [organizationSchema],
+  },
+  ...NICHES.map((niche) => ({
+    path: `/seu-nicho-seu-site/${niche.slug}`,
+    outFile: `seu-nicho-seu-site/${niche.slug}/index.html`,
+    title: niche.seoTitle,
+    description: niche.seoDescription,
+    canonical: `https://www.luccam.com.br/seu-nicho-seu-site/${niche.slug}`,
+    schemas: [
+      organizationSchema,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: niche.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  })),
   {
     path: '/criacao-de-sites-divinopolis',
     outFile: 'criacao-de-sites-divinopolis/index.html',
