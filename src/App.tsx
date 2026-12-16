@@ -14,10 +14,12 @@ const WebsiteCreationPage = lazy(() => import("./pages/WebsiteCreationPage"));
 const EcommercePage = lazy(() => import("./pages/EcommercePage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
 const CrmCreationPage = lazy(() => import("./pages/CrmCreationPage"));
+const CrmExamplePage = lazy(() => import("./pages/CrmExamplePage"));
 const NichesHubPage = lazy(() => import("./pages/NichesHubPage"));
 const NicheDetailPage = lazy(() => import("./pages/NicheDetailPage"));
 const AutomationPage = lazy(() => import("./pages/AutomationPage"));
 const AutomationExamplesPage = lazy(() => import("./pages/AutomationExamplesPage"));
+const IntegratedSystemPage = lazy(() => import("./pages/IntegratedSystemPage"));
 const LocalDivinopolisPage = lazy(() => import("./pages/LocalDivinopolisPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -39,6 +41,7 @@ const App = () => (
               <Route path="/loja-virtual" element={<EcommercePage />} />
               <Route path="/quanto-custa-criar-um-site" element={<PricingPage />} />
               <Route path="/criacao-de-crm" element={<CrmCreationPage />} />
+              <Route path="/criacao-de-crm/exemplo" element={<CrmExamplePage />} />
               <Route path="/seu-nicho-seu-site" element={<NichesHubPage />} />
               <Route path="/seu-nicho-seu-site/restaurantes" element={<NicheDetailPage slug="restaurantes" />} />
               <Route path="/seu-nicho-seu-site/barbearias" element={<NicheDetailPage slug="barbearias" />} />
@@ -47,6 +50,7 @@ const App = () => (
               <Route path="/seu-nicho-seu-site/lojas" element={<NicheDetailPage slug="lojas" />} />
               <Route path="/automacao" element={<AutomationPage />} />
               <Route path="/automacao/exemplos" element={<AutomationExamplesPage />} />
+              <Route path="/site-crm-automacao-integrado" element={<IntegratedSystemPage />} />
               <Route path="/criacao-de-sites-divinopolis" element={<LocalDivinopolisPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

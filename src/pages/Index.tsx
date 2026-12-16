@@ -7,6 +7,7 @@ import QuickProofStrip from '../components/QuickProofStrip';
 import PainPoints from '../components/PainPoints';
 import Services from '../components/Services';
 import Portfolio from '../components/Portfolio';
+import NichesSection from '../components/NichesSection';
 import Process from '../components/Process';
 import WhyChooseMe from '../components/WhyChooseMe';
 import About from '../components/About';
@@ -63,6 +64,7 @@ const Index = () => {
         <PainPoints />
         <Services />
         <Portfolio />
+        <NichesSection />
         <Process />
         <WhyChooseMe />
         <About />

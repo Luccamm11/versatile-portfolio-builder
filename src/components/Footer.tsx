@@ -74,6 +74,14 @@ const Footer = () => {
               </li>
               <li>
                 <Link
+                  to="/site-crm-automacao-integrado"
+                  className="hover:text-white transition-colors"
+                >
+                  Site + CRM + Automação
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/criacao-de-sites-divinopolis"
                   className="hover:text-white transition-colors"
                 >

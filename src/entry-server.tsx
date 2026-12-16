@@ -11,10 +11,12 @@ import WebsiteCreationPage from './pages/WebsiteCreationPage';
 import EcommercePage from './pages/EcommercePage';
 import PricingPage from './pages/PricingPage';
 import CrmCreationPage from './pages/CrmCreationPage';
+import CrmExamplePage from './pages/CrmExamplePage';
 import NichesHubPage from './pages/NichesHubPage';
 import NicheDetailPage from './pages/NicheDetailPage';
 import AutomationPage from './pages/AutomationPage';
 import AutomationExamplesPage from './pages/AutomationExamplesPage';
+import IntegratedSystemPage from './pages/IntegratedSystemPage';
 import LocalDivinopolisPage from './pages/LocalDivinopolisPage';
 import NotFound from './pages/NotFound';
 export { SEO_ROUTES } from './seo-routes';
@@ -35,6 +37,7 @@ export function render(url: string): string {
               <Route path="/loja-virtual" element={<EcommercePage />} />
               <Route path="/quanto-custa-criar-um-site" element={<PricingPage />} />
               <Route path="/criacao-de-crm" element={<CrmCreationPage />} />
+              <Route path="/criacao-de-crm/exemplo" element={<CrmExamplePage />} />
               <Route path="/seu-nicho-seu-site" element={<NichesHubPage />} />
               <Route path="/seu-nicho-seu-site/restaurantes" element={<NicheDetailPage slug="restaurantes" />} />
               <Route path="/seu-nicho-seu-site/barbearias" element={<NicheDetailPage slug="barbearias" />} />
@@ -43,6 +46,7 @@ export function render(url: string): string {
               <Route path="/seu-nicho-seu-site/lojas" element={<NicheDetailPage slug="lojas" />} />
               <Route path="/automacao" element={<AutomationPage />} />
               <Route path="/automacao/exemplos" element={<AutomationExamplesPage />} />
+              <Route path="/site-crm-automacao-integrado" element={<IntegratedSystemPage />} />
               <Route path="/criacao-de-sites-divinopolis" element={<LocalDivinopolisPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

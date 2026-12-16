@@ -81,6 +81,16 @@ const organizationSchema = {
       name: 'Criação de CRM sob medida',
       url: 'https://www.luccam.com.br/criacao-de-crm',
     },
+    {
+      '@type': 'Offer',
+      name: 'Automação para empresas',
+      url: 'https://www.luccam.com.br/automacao',
+    },
+    {
+      '@type': 'Offer',
+      name: 'Site, CRM e Automação integrados',
+      url: 'https://www.luccam.com.br/site-crm-automacao-integrado',
+    },
   ],
 };
 
@@ -457,6 +467,100 @@ const crmFaqSchema = {
   ],
 };
 
+const automationFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Para quais empresas a automação serve?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Para empresas de todos os tipos e tamanhos que atendem pelo WhatsApp, recebem orçamentos ou perdem tempo com tarefas manuais repetitivas.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa uma automação?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'O valor é sob consulta, conforme a rotina e as integrações envolvidas. O orçamento é gratuito e eu confirmo o valor final com você antes de começar.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'O assistente substitui minha equipe?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Não. O objetivo é tirar o peso das perguntas repetitivas e da triagem inicial, encaminhando o cliente pronto para você ou sua equipe fecharem o atendimento.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'E se o assistente não souber responder algo?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Todo fluxo é configurado para admitir quando não sabe e oferecer imediatamente o caminho direto para falar com uma pessoa no WhatsApp.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Em quanto tempo fica pronto?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'O prazo é definido no orçamento, antes de começar, de acordo com o número de integrações e regras do seu negócio.',
+      },
+    },
+  ],
+};
+
+const integratedFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Quanto custa o serviço integrado (Site + CRM + Automação)?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Por ser o serviço mais completo, o investimento é mais elevado que os serviços contratados separadamente e o valor é definido no orçamento gratuito, conforme o tamanho da operação da sua empresa.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Para quais empresas faz sentido contratar tudo integrado?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Para empresas de todos os tipos e tamanhos que já recebem ou querem estruturar fluxo constante de pedidos pelo WhatsApp e precisam de um único sistema conectando captação, organização comercial e acompanhamento.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Posso começar por uma parte e integrar o restante depois?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sim. Você pode começar pelo site ou landing page e evoluir para CRM e automação conforme a necessidade da sua operação.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Em quanto tempo fica pronto?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'O prazo é definido no orçamento, antes de começar, de acordo com o escopo do site, módulos do CRM e número de automações.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Vocês dão treinamento para usar o sistema?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sim. Entrego tudo funcionando e faço orientação prática para você e sua equipe usarem o painel e as automações no dia a dia.',
+      },
+    },
+  ],
+};
+
 export const SEO_ROUTES: RouteSeoConfig[] = [
   {
     path: '/',
@@ -540,6 +644,18 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     schemas: [organizationSchema, crmFaqSchema],
   },
   {
+    path: '/criacao-de-crm/exemplo',
+    outFile: 'criacao-de-crm/exemplo/index.html',
+    title: 'Exemplo de CRM | Lucca Miranda',
+    description:
+      'Demonstração interativa de CRM sob medida com indicadores, funil de vendas, gráficos por origem, lista de leads, follow-ups e orçamentos. Dados de exemplo.',
+    ogTitle: 'Exemplo de CRM | Lucca Miranda',
+    ogDescription:
+      'Veja um CRM por dentro: painel interativo com indicadores, funil, gráficos, leads, follow-ups e orçamentos com dados de exemplo.',
+    canonical: 'https://www.luccam.com.br/criacao-de-crm/exemplo',
+    schemas: [organizationSchema],
+  },
+  {
     path: '/seu-nicho-seu-site',
     outFile: 'seu-nicho-seu-site/index.html',
     title: 'Seu Nicho, Seu Site | Lucca Miranda',
@@ -588,11 +704,11 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
   {
     path: '/automacao',
     outFile: 'automacao/index.html',
-    title: 'Automação de Processos e IA para Empresas | Lucca Miranda',
+    title: 'Automação para Empresas | Lucca Miranda',
     description:
-      'Automações sob medida e assistentes com Inteligência Artificial para economizar tempo, integrar ferramentas e agilizar o atendimento da sua empresa.',
+      'Automação para empresas: resposta inicial no WhatsApp, confirmação e lembrete de horário, avaliação pós-atendimento, recuperação de clientes e organização de leads. Orçamento gratuito.',
     canonical: 'https://www.luccam.com.br/automacao',
-    schemas: [organizationSchema],
+    schemas: [organizationSchema, automationFaqSchema],
   },
   {
     path: '/automacao/exemplos',
@@ -602,6 +718,18 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
       'Veja exemplos simulados de automações e assistentes com IA para atendimento, WhatsApp, orçamentos, agendamentos e gestão do seu negócio.',
     canonical: 'https://www.luccam.com.br/automacao/exemplos',
     schemas: [organizationSchema],
+  },
+  {
+    path: '/site-crm-automacao-integrado',
+    outFile: 'site-crm-automacao-integrado/index.html',
+    title: 'Site, CRM e Automação Integrados | Lucca Miranda',
+    description:
+      'Serviço completo e sob medida: site profissional para atrair no Google, CRM para organizar leads e orçamentos e automação para cuidar do retorno. Orçamento gratuito.',
+    ogTitle: 'Site, CRM e Automação Integrados | Lucca Miranda',
+    ogDescription:
+      'O site atrai e recebe o cliente, o CRM organiza quem chegou e a automação cuida do retorno. Um sistema só para a operação da sua empresa.',
+    canonical: 'https://www.luccam.com.br/site-crm-automacao-integrado',
+    schemas: [organizationSchema, integratedFaqSchema],
   },
   {
     path: '/404',

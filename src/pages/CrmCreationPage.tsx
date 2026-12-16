@@ -127,6 +127,13 @@ const CrmCreationPage = () => {
                   Pedir orçamento gratuito no WhatsApp
                 </a>
                 <Link
+                  to="/criacao-de-crm/exemplo"
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#123c69] hover:bg-[#0f2f56] text-white font-semibold text-base shadow-sm transition-colors"
+                >
+                  Ver um CRM de exemplo
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+                <Link
                   to="/#portfolio"
                   className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-700 text-[#101828] dark:text-slate-100 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-base transition-colors"
                 >

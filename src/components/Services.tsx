@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Globe, Kanban, MousePointerClick, ShoppingBag, MessageCircle } from 'lucide-react';
+import { ArrowRight, Bot, Check, Globe, Kanban, Layers, MousePointerClick, ShoppingBag, MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
 
 const offers = [
@@ -87,6 +87,49 @@ const offers = [
     pagePath: '/criacao-de-crm',
     featured: false,
   },
+  {
+    id: 'automacao',
+    icon: Bot,
+    title: 'Automação',
+    price: 'Sob consulta',
+    priceNote: 'conforme o projeto · orçamento gratuito',
+    audience: 'Para empresas que atendem no WhatsApp e querem ganhar tempo na rotina',
+    promise:
+      'Resposta inicial no WhatsApp, confirmação e lembrete de horário, pedido de avaliação e recuperação de cliente.',
+    includes: [
+      'Resposta inicial no WhatsApp e triagem simples',
+      'Confirmação e lembrete automático de horários',
+      'Pedido de avaliação pós-atendimento no Google',
+      'Recuperação de cliente que pediu orçamento',
+      'Organização automática de leads e formulários',
+      'Exemplos interativos para ver antes de contratar',
+    ],
+    ctaLabel: 'Ver automação',
+    pagePath: '/automacao',
+    featured: false,
+  },
+  {
+    id: 'integrado',
+    icon: Layers,
+    title: 'Site + CRM + Automação — tudo integrado',
+    badge: 'Serviço completo',
+    price: 'Sob consulta',
+    priceNote: 'investimento mais elevado · conforme a operação',
+    audience: 'Para empresas que querem captação, organização e retorno em um sistema só',
+    promise:
+      'O site atrai e recebe o cliente, o CRM organiza quem chegou e a automação cuida do retorno.',
+    includes: [
+      'Site profissional ou landing page para o Google e WhatsApp',
+      'CRM sob medida com funil, orçamentos e follow-ups',
+      'Automações de confirmação, lembrete e pós-atendimento',
+      'Integração completa entre captação e atendimento',
+      'Treinamento de uso para você e sua equipe',
+      'Orçamento gratuito com valor fechado antes de começar',
+    ],
+    ctaLabel: 'Ver serviço integrado',
+    pagePath: '/site-crm-automacao-integrado',
+    featured: true,
+  },
 ];
 
 const Services = () => {
@@ -103,7 +146,7 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
           {offers.map((offer) => (
             <div
               key={offer.id}
@@ -119,7 +162,7 @@ const Services = () => {
                 </div>
                 {offer.featured && (
                   <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#123c69] text-white dark:bg-sky-500 dark:text-slate-950">
-                    Mais procurado
+                    {'badge' in offer && offer.badge ? offer.badge : 'Mais procurado'}
                   </span>
                 )}
               </div>
@@ -175,6 +218,24 @@ const Services = () => {
                 {offer.ctaLabel}
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
+              {offer.id === 'criacao-de-crm' && (
+                <Link
+                  to="/criacao-de-crm/exemplo"
+                  className="mt-2.5 inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-[12px] border border-[#d0d5dd] dark:border-slate-700 text-[#123c69] dark:text-sky-400 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-sm transition-colors w-full"
+                >
+                  Ver exemplo de CRM
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              )}
+              {offer.id === 'automacao' && (
+                <Link
+                  to="/automacao/exemplos"
+                  className="mt-2.5 inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-[12px] border border-[#d0d5dd] dark:border-slate-700 text-[#123c69] dark:text-sky-400 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-sm transition-colors w-full"
+                >
+                  Ver exemplos na prática
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              )}
             </div>
           ))}
         </div>

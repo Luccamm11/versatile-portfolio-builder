@@ -24,40 +24,40 @@ import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
 
 const automationCategories = [
   {
-    icon: FileSpreadsheet,
-    title: 'Organização automática de pedidos e orçamentos',
+    icon: Bot,
+    title: 'Resposta inicial no WhatsApp',
     description:
-      'Cada novo pedido ou formulário preenchido no seu site cai organizado em planilha, CRM ou painel, sem precisar copiar e colar dados.',
+      'Recepção imediata para tirar dúvidas frequentes, coletar informações básicas e encaminhar o cliente para o atendimento humano.',
   },
   {
     icon: BellRing,
-    title: 'Alertas instantâneos para sua equipe',
+    title: 'Confirmação e lembrete de horário',
     description:
-      'Quando uma pessoa interessada entra em contato ou solicita orçamento, você recebe aviso na hora no WhatsApp ou e-mail para responder rápido.',
+      'Mensagens automáticas de confirmação e lembrete antes de reuniões, consultas ou serviços marcados para reduzir faltas.',
   },
   {
     icon: RefreshCw,
-    title: 'Integração entre ferramentas que você já usa',
+    title: 'Pedido de avaliação pós-atendimento',
     description:
-      'Conectamos formulários, planilhas, agenda, e-mail, sistema de vendas e WhatsApp para evitar retrabalho e erros manuais.',
-  },
-  {
-    icon: Bot,
-    title: 'Assistentes virtuais com IA para atendimento',
-    description:
-      'Assistentes treinados com as informações reais da sua empresa para tirar dúvidas frequentes, qualificar pedidos e encaminhar para o atendimento humano.',
-  },
-  {
-    icon: FileText,
-    title: 'Leitura e classificação de documentos e mensagens',
-    description:
-      'Triagem automática de solicitações, resumo de informações e encaminhamento para a pessoa certa da sua equipe.',
+      'Envio automático após o atendimento concluído agradecendo o cliente e convidando para avaliar a empresa no Google.',
   },
   {
     icon: Workflow,
-    title: 'Relatórios e rotinas recorrentes',
+    title: 'Recuperação de cliente sumido',
     description:
-      'Envio automático de resumos diários ou semanais com o que entrou de pedidos, atendimentos e pendências do dia.',
+      'Lembretes leves e programados para retomar contato com quem pediu orçamento ou não retorna há semanas.',
+  },
+  {
+    icon: FileSpreadsheet,
+    title: 'Organização automática de leads',
+    description:
+      'Cada novo contato ou formulário do site entra organizado em planilha, painel ou CRM, sem copiar e colar dados.',
+  },
+  {
+    icon: FileText,
+    title: 'Triagem e rotinas internas',
+    description:
+      'Classificação de solicitações, resumos diários para a equipe e conexão entre ferramentas que você já utiliza.',
   },
 ];
 
@@ -90,32 +90,37 @@ const automationSteps = [
 
 const automationFaqs = [
   {
-    question: 'O assistente com IA substitui minha equipe?',
+    question: 'Para quais empresas a automação serve?',
+    answer:
+      'Para empresas de todos os tipos e tamanhos que atendem pelo WhatsApp, recebem orçamentos ou perdem tempo com tarefas manuais repetitivas.',
+  },
+  {
+    question: 'Quanto custa uma automação?',
+    answer:
+      'O valor é sob consulta, conforme a rotina e as integrações envolvidas. O orçamento é gratuito e eu confirmo o valor final com você antes de começar.',
+  },
+  {
+    question: 'O assistente substitui minha equipe?',
     answer:
       'Não. O objetivo é tirar o peso das perguntas repetitivas e da triagem inicial, encaminhando o cliente pronto para você ou sua equipe fecharem o atendimento.',
   },
   {
-    question: 'Preciso trocar as ferramentas que já uso?',
-    answer:
-      'Na maioria dos casos, não. A automação conecta o que você já usa no dia a dia, como formulários do site, planilhas, e-mail e WhatsApp, quando tecnicamente viável e permitido pelas plataformas.',
-  },
-  {
     question: 'E se o assistente não souber responder algo?',
     answer:
-      'Todo assistente é configurado para admitir quando não sabe e oferecer imediatamente o caminho direto para falar com uma pessoa no WhatsApp, sem prender o cliente.',
+      'Todo fluxo é configurado para admitir quando não sabe e oferecer imediatamente o caminho direto para falar com uma pessoa no WhatsApp.',
   },
   {
-    question: 'Quanto tempo leva para colocar uma automação no ar?',
+    question: 'Em quanto tempo fica pronto?',
     answer:
-      'Depende da quantidade de integrações e regras do seu negócio. Na conversa inicial eu avalio o escopo e passo prazo e proposta claros.',
+      'O prazo é definido no orçamento, antes de começar, de acordo com o número de integrações e regras do seu negócio.',
   },
 ];
 
 const AutomationPage = () => {
   usePageSeo({
-    title: 'Automação de Processos e IA para Empresas | Lucca Miranda',
+    title: 'Automação para Empresas | Lucca Miranda',
     description:
-      'Automações sob medida e assistentes com Inteligência Artificial para economizar tempo, integrar ferramentas e agilizar o atendimento da sua empresa.',
+      'Automação para empresas: resposta inicial no WhatsApp, confirmação e lembrete de horário, avaliação pós-atendimento, recuperação de clientes e organização de leads. Orçamento gratuito.',
     canonicalPath: '/automacao',
   });
 
@@ -161,7 +166,7 @@ const AutomationPage = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', { location: 'automation_page_hero' })}
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base shadow-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base shadow-sm transition-colors"
                 >
                   <MessageCircle size={20} aria-hidden="true" />
                   Quero automatizar uma tarefa
@@ -173,6 +178,21 @@ const AutomationPage = () => {
                   Ver exemplos na prática
                 </Link>
               </div>
+            </div>
+            <div className="pt-10 mt-10 border-t border-[#d0d5dd]/70 dark:border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-[#123c69] dark:text-sky-400">
+              <span className="text-[#475467] dark:text-slate-400">Veja também:</span>
+              <Link to="/criacao-de-crm" className="hover:underline">
+                Criação de CRM
+              </Link>
+              <Link to="/seu-nicho-seu-site" className="hover:underline">
+                Seu nicho, seu site
+              </Link>
+              <Link to="/site-crm-automacao-integrado" className="hover:underline">
+                Site + CRM + Automação integrados
+              </Link>
+              <Link to="/automacao/exemplos" className="hover:underline">
+                Ver exemplos na prática
+              </Link>
             </div>
           </div>
         </section>
@@ -205,6 +225,21 @@ const AutomationPage = () => {
                   </p>
                 </div>
               ))}
+            </div>
+            <div className="pt-10 mt-10 border-t border-[#d0d5dd]/70 dark:border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-[#123c69] dark:text-sky-400">
+              <span className="text-[#475467] dark:text-slate-400">Veja também:</span>
+              <Link to="/criacao-de-crm" className="hover:underline">
+                Criação de CRM
+              </Link>
+              <Link to="/seu-nicho-seu-site" className="hover:underline">
+                Seu nicho, seu site
+              </Link>
+              <Link to="/site-crm-automacao-integrado" className="hover:underline">
+                Site + CRM + Automação integrados
+              </Link>
+              <Link to="/automacao/exemplos" className="hover:underline">
+                Ver exemplos na prática
+              </Link>
             </div>
           </div>
         </section>
@@ -242,16 +277,16 @@ const AutomationPage = () => {
 
             <div className="mt-10 rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#16a34a]">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#15803d] dark:text-green-400">
                   <CheckCircle2 size={18} aria-hidden="true" />
-                  Controle humano garantido
+                  Para empresas de todos os tipos e tamanhos · Preço sob consulta
                 </div>
                 <h3 className="text-xl font-bold text-[#101828] dark:text-white">
                   Quer descobrir o que vale automatizar primeiro?
                 </h3>
                 <p className="text-[15.5px] text-[#475467] dark:text-slate-300">
-                  Me conte qual tarefa hoje toma mais tempo no seu negócio e eu te mostro o caminho
-                  mais simples.
+                  Me conte qual tarefa hoje toma mais tempo no seu negócio. O orçamento é gratuito e
+                  o valor final é fechado antes de começar.
                 </p>
               </div>
               <a
@@ -259,11 +294,26 @@ const AutomationPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { location: 'automation_page_mid_cta' })}
-                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
               >
                 <MessageCircle size={19} aria-hidden="true" />
                 Conversar no WhatsApp
               </a>
+            </div>
+            <div className="pt-10 mt-10 border-t border-[#d0d5dd]/70 dark:border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-[#123c69] dark:text-sky-400">
+              <span className="text-[#475467] dark:text-slate-400">Veja também:</span>
+              <Link to="/criacao-de-crm" className="hover:underline">
+                Criação de CRM
+              </Link>
+              <Link to="/seu-nicho-seu-site" className="hover:underline">
+                Seu nicho, seu site
+              </Link>
+              <Link to="/site-crm-automacao-integrado" className="hover:underline">
+                Site + CRM + Automação integrados
+              </Link>
+              <Link to="/automacao/exemplos" className="hover:underline">
+                Ver exemplos na prática
+              </Link>
             </div>
           </div>
         </section>
@@ -299,6 +349,21 @@ const AutomationPage = () => {
                   ))}
                 </Accordion>
               </div>
+            </div>
+            <div className="pt-10 mt-10 border-t border-[#d0d5dd]/70 dark:border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-[#123c69] dark:text-sky-400">
+              <span className="text-[#475467] dark:text-slate-400">Veja também:</span>
+              <Link to="/criacao-de-crm" className="hover:underline">
+                Criação de CRM
+              </Link>
+              <Link to="/seu-nicho-seu-site" className="hover:underline">
+                Seu nicho, seu site
+              </Link>
+              <Link to="/site-crm-automacao-integrado" className="hover:underline">
+                Site + CRM + Automação integrados
+              </Link>
+              <Link to="/automacao/exemplos" className="hover:underline">
+                Ver exemplos na prática
+              </Link>
             </div>
           </div>
         </section>
