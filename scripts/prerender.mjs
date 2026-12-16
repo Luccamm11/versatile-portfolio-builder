@@ -76,8 +76,8 @@ async function run() {
       .join('\n    ');
 
     pageHtml = pageHtml.replace(
-      /\s*<!-- JSON-LD_SCHEMA_PLACEHOLDER -->[\s\S]*?(?=\s*<\/head>)/i,
-      schemaTags ? `\n    ${schemaTags}` : ''
+      /<!-- JSON-LD_SCHEMA_PLACEHOLDER -->[\s\S]*?<!-- JSON-LD_SCHEMA_END -->/i,
+      schemaTags
     );
 
     // Inject prerendered body HTML
