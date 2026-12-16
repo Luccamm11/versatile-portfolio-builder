@@ -28,13 +28,13 @@ const NichesSection = () => {
             to="/seu-nicho-seu-site"
             className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-[14px] border border-[#d0d5dd] dark:border-slate-700 bg-[#f7f8fa] dark:bg-slate-900 text-[#123c69] dark:text-sky-400 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-sm transition-colors shrink-0 self-start md:self-auto"
           >
-            Ver todos os nichos
+            Ver todos os nichos ({NICHES.length})
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {NICHES.map((niche) => (
+          {NICHES.slice(0, 6).map((niche) => (
             <article
               key={niche.slug}
               className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-6 flex flex-col justify-between gap-5 shadow-sm"

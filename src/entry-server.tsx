@@ -19,6 +19,7 @@ import AutomationExamplesPage from './pages/AutomationExamplesPage';
 import IntegratedSystemPage from './pages/IntegratedSystemPage';
 import LocalDivinopolisPage from './pages/LocalDivinopolisPage';
 import NotFound from './pages/NotFound';
+import { NICHES } from './data/niches';
 export { SEO_ROUTES } from './seo-routes';
 
 export function render(url: string): string {
@@ -39,11 +40,13 @@ export function render(url: string): string {
               <Route path="/criacao-de-crm" element={<CrmCreationPage />} />
               <Route path="/criacao-de-crm/exemplo" element={<CrmExamplePage />} />
               <Route path="/seu-nicho-seu-site" element={<NichesHubPage />} />
-              <Route path="/seu-nicho-seu-site/restaurantes" element={<NicheDetailPage slug="restaurantes" />} />
-              <Route path="/seu-nicho-seu-site/barbearias" element={<NicheDetailPage slug="barbearias" />} />
-              <Route path="/seu-nicho-seu-site/clinicas" element={<NicheDetailPage slug="clinicas" />} />
-              <Route path="/seu-nicho-seu-site/advogados" element={<NicheDetailPage slug="advogados" />} />
-              <Route path="/seu-nicho-seu-site/lojas" element={<NicheDetailPage slug="lojas" />} />
+              {NICHES.map((niche) => (
+                <Route
+                  key={niche.slug}
+                  path={`/seu-nicho-seu-site/${niche.slug}`}
+                  element={<NicheDetailPage slug={niche.slug} />}
+                />
+              ))}
               <Route path="/automacao" element={<AutomationPage />} />
               <Route path="/automacao/exemplos" element={<AutomationExamplesPage />} />
               <Route path="/site-crm-automacao-integrado" element={<IntegratedSystemPage />} />

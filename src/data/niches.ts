@@ -1,3 +1,6 @@
+import { EXTRA_NICHES_1 } from './niches-extra-1';
+import { EXTRA_NICHES_2 } from './niches-extra-2';
+
 export interface NicheOption {
   title: string;
   price: string;
@@ -38,7 +41,7 @@ export interface NicheData {
   };
 }
 
-export const NICHES: NicheData[] = [
+export const BASE_NICHES: NicheData[] = [
   {
     slug: 'restaurantes',
     name: 'Restaurantes',
@@ -510,6 +513,12 @@ export const NICHES: NicheData[] = [
     whatsappMessage:
       'Olá, Lucca! Tenho uma loja e vi o modelo no seu site. Quero pedir um orçamento gratuito para vender melhor pela internet.',
   },
+];
+
+export const NICHES: NicheData[] = [
+  ...BASE_NICHES,
+  ...EXTRA_NICHES_1,
+  ...EXTRA_NICHES_2,
 ];
 
 export function normalizeSearchText(input: string): string {
