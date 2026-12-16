@@ -73,9 +73,9 @@ export const EXTRA_NICHES_2: NicheData[] = [
     automationDescription:
       'Triagem inicial de pedido e aviso automático quando o material fica pronto.',
     automationHighlights: [
-      'Pré-atendimento no WhatsApp perguntando material, quantidade e se já tem arte',
+      'Organização automática de pedidos do formulário (material, quantidade e arquivo) na fila de produção',
       'Aviso automático para o cliente quando o pedido está pronto para retirada',
-      'Mensagem pós-retirada pedindo avaliação da gráfica no Google',
+      'Relatório semanal de orçamentos pendentes para a equipe comercial fazer follow-up',
     ],
     faqs: [
       {
@@ -167,9 +167,9 @@ export const EXTRA_NICHES_2: NicheData[] = [
     automationDescription:
       'Agilidade no recebimento de pedidos e confirmação de entrega.',
     automationHighlights: [
-      'Mensagem inicial no WhatsApp coletando bairro e forma de pagamento para agilizar o motoboy',
+      'Registro automático de pedidos de entrega em planilha de rota para o motoboy',
       'Aviso automático quando o pedido saiu para entrega',
-      'Solicitação gentil de avaliação no Google após a entrega concluída',
+      'Programação de posts com ofertas de perfumaria e lembrete de horário da loja',
     ],
     faqs: [
       {
@@ -255,9 +255,9 @@ export const EXTRA_NICHES_2: NicheData[] = [
     automationDescription:
       'Resposta rápida para leads vindos de anúncios e confirmação de visitas.',
     automationHighlights: [
-      'Envio imediato de boas-vindas com resumo do empreendimento quando o lead preenche o formulário',
+      'Distribuição automática de leads de formulários e anúncios para o CRM por empreendimento',
       'Confirmação e lembrete de visita ao decorado com localização exata',
-      'Follow-up programado para interessados que pediram tabela e não responderam',
+      'Relatório semanal de leads recebidos, visitas e propostas por campanha',
     ],
     faqs: [
       {
@@ -343,9 +343,9 @@ export const EXTRA_NICHES_2: NicheData[] = [
     automationDescription:
       'Triagem inicial elegante e organização de reuniões de briefing.',
     automationHighlights: [
-      'Pré-briefing no WhatsApp coletando tipo de obra, cidade e prazo desejado',
+      'Organização automática de formulários de briefing (tipo de obra, cidade e metragem) no CRM',
       'Confirmação automática de reunião de briefing presencial ou por vídeo',
-      'Mensagem pós-entrega de obra ou projeto convidando para avaliar no Google',
+      'Lembretes automáticos de etapas e cobrança gentil de parcelas de projeto',
     ],
     faqs: [
       {
@@ -432,7 +432,7 @@ export const EXTRA_NICHES_2: NicheData[] = [
       'Lembretes discretos de horário e envio de link de sessão online.',
     automationHighlights: [
       'Lembrete automático e discreto antes do horário da sessão agendada',
-      'Envio organizado das orientações iniciais para atendimento por vídeo',
+      'Organização de agenda com envio automático do link da videochamada e recibos mensais',
       'Mensagem de resposta inicial quando você estiver em atendimento informando horário de retorno',
     ],
     faqs: [
@@ -518,9 +518,9 @@ export const EXTRA_NICHES_2: NicheData[] = [
     automationDescription:
       'Organização de pré-consulta, lembretes e acompanhamento de retorno.',
     automationHighlights: [
-      'Envio automático de orientações pré-consulta e questionário inicial após o agendamento',
+      'Envio automático por e-mail ou WhatsApp de orientações pré-consulta e questionário inicial',
       'Lembrete na véspera da consulta presencial ou envio do link da videochamada',
-      'Aviso automático próximo à data ideal de retorno do paciente',
+      'Controle automático de vencimento de planos com lembrete gentil de renovação e retorno',
     ],
     faqs: [
       {
@@ -605,9 +605,9 @@ export const EXTRA_NICHES_2: NicheData[] = [
     automationDescription:
       'Apoio para responder interessados enquanto você está dando aula e lembrar renovações.',
     automationHighlights: [
-      'Resposta inicial no WhatsApp explicando planos e pedindo objetivo e disponibilidade',
+      'Organização automática de questionários de avaliação inicial preenchidos em formulário',
       'Lembrete automático de aula experimental ou avaliação marcada',
-      'Aviso automático antes do vencimento de planos de consultoria online',
+      'Cobrança gentil e aviso antes do vencimento de planos de consultoria online',
     ],
     faqs: [
       {
@@ -694,9 +694,9 @@ export const EXTRA_NICHES_2: NicheData[] = [
     automationDescription:
       'Coleta automática dos dados do evento e acompanhamento de degustação.',
     automationHighlights: [
-      'Resposta inicial no WhatsApp coletando data, cidade e número estimado de convidados',
+      'Registro automático de pedidos de orçamento (data e convidados) em planilha e calendário',
       'Confirmação e lembrete de degustação agendada',
-      'Mensagem pós-evento agradecendo e pedindo avaliação no Google',
+      'Lembretes de pagamento programado antes do evento e pedido de avaliação após a festa',
     ],
     faqs: [
       {
@@ -783,9 +783,9 @@ export const EXTRA_NICHES_2: NicheData[] = [
     automationDescription:
       'Coleta automática dos dados da carga e atualização de status para o cliente.',
     automationHighlights: [
-      'Triagem no WhatsApp pedindo cidade de coleta, entrega, peso e nota fiscal',
+      'Conferência e registro automático de pedidos de cotação (origem, destino e peso) no CRM',
       'Aviso automático de coleta agendada ou saída para entrega',
-      'Follow-up programado para cotações enviadas que ainda não fecharam',
+      'Relatório semanal de rotas mais cotadas e follow-up de propostas abertas',
     ],
     faqs: [
       {
@@ -879,7 +879,7 @@ export const EXTRA_NICHES_2: NicheData[] = [
     automationDescription:
       'Agilidade no recebimento de listas, retorno de orçamento e aviso de entrega.',
     automationHighlights: [
-      'Resposta inicial no WhatsApp orientando o envio da lista de materiais e bairro de entrega',
+      'Organização automática de listas de materiais enviadas pelo site em planilha de orçamento',
       'Follow-up automático para orçamentos de obra enviados sem resposta',
       'Aviso automático quando o caminhão saiu para entregar na obra',
     ],

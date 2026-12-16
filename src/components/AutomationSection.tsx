@@ -42,9 +42,9 @@ const AutomationSection = () => {
                 Seu negócio cresceu? Automatize o que toma seu tempo.
               </h2>
               <p className="text-[16.5px] leading-[1.65] text-[#475467] dark:text-slate-300">
-                Além de sites, crio automações e assistentes com IA para reduzir tarefas
-                repetitivas, organizar informações e responder clientes com mais rapidez — sempre
-                com uma pessoa no controle do que importa.
+                Além de sites, automatizo tarefas repetitivas do trabalho em geral — posts em redes
+                sociais, conferência de formulários, organização de leads, relatórios, lembretes,
+                follow-ups, cobranças gentis e também atendimento, sempre com você no controle.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-3">

@@ -1,5 +1,8 @@
 import { EXTRA_NICHES_1 } from './niches-extra-1';
 import { EXTRA_NICHES_2 } from './niches-extra-2';
+import { EXTRA_NICHES_3 } from './niches-extra-3';
+import { EXTRA_NICHES_4 } from './niches-extra-4';
+import { EXTRA_NICHES_5 } from './niches-extra-5';
 
 export interface NicheOption {
   title: string;
@@ -121,8 +124,8 @@ export const BASE_NICHES: NicheData[] = [
       'Fluxos simples para agilizar o atendimento no horário de pico sem perder a atenção humana.',
     automationHighlights: [
       'Confirmação automática de reserva de mesa com data, horário e endereço',
-      'Mensagem pós-atendimento agradecendo e convidando o cliente a avaliar no Google',
-      'Retorno automático para clientes que não pedem há semanas avisando do cardápio atual',
+      'Resumo automático de reservas e encomendas do dia enviado para a cozinha e caixa',
+      'Programação semanal de posts do cardápio e pratos do dia nas redes sociais',
     ],
     faqs: [
       {
@@ -209,7 +212,7 @@ export const BASE_NICHES: NicheData[] = [
       'Mensagens automáticas para diminuir faltas e manter a cadeira ocupada.',
     automationHighlights: [
       'Lembrete automático horas antes do horário marcado para evitar esquecimentos',
-      'Mensagem pós-corte agradecendo e pedindo avaliação no Perfil da Empresa no Google',
+      'Relatório semanal de atendimentos, planos ativos e cobranças gentis de mensalidade',
       'Aviso automático para clientes que passaram do prazo habitual de retorno',
     ],
     faqs: [
@@ -301,7 +304,7 @@ export const BASE_NICHES: NicheData[] = [
       'Fluxos práticos para apoiar a recepção e reduzir faltas em consultas.',
     automationHighlights: [
       'Confirmação automática de consulta no dia anterior com endereço e orientações',
-      'Triagem inicial no WhatsApp direcionando para a especialidade certa',
+      'Organização automática das fichas de pré-cadastro vindas de formulários do site',
       'Mensagem pós-atendimento pedindo avaliação da experiência no Google',
     ],
     faqs: [
@@ -387,9 +390,9 @@ export const BASE_NICHES: NicheData[] = [
     automationDescription:
       'Apoio operacional discreto para triagem inicial e organização de agenda.',
     automationHighlights: [
-      'Pré-triagem simples coletando cidade e assunto antes de encaminhar ao advogado',
+      'Conferência automática de formulários do site organizando cidade e assunto no painel',
       'Confirmação e lembrete de horário para reuniões presenciais ou por vídeo',
-      'Envio automático de lista de documentos iniciais após agendamento',
+      'Envio automático por e-mail da lista de documentos iniciais após agendamento',
     ],
     faqs: [
       {
@@ -489,8 +492,8 @@ export const BASE_NICHES: NicheData[] = [
     automationDescription:
       'Rotinas simples para acompanhar pedidos e reativar clientes da base.',
     automationHighlights: [
-      'Aviso automático de status do pedido e código de rastreio ou retirada',
-      'Mensagem pós-entrega convidando para avaliar a loja no Google',
+      'Organização automática de novos pedidos em planilha ou painel de separação',
+      'Programação de posts com novidades e categorias da loja nas redes sociais',
       'Retomada de orçamentos ou pedidos parados no WhatsApp',
     ],
     faqs: [
@@ -519,6 +522,9 @@ export const NICHES: NicheData[] = [
   ...BASE_NICHES,
   ...EXTRA_NICHES_1,
   ...EXTRA_NICHES_2,
+  ...EXTRA_NICHES_3,
+  ...EXTRA_NICHES_4,
+  ...EXTRA_NICHES_5,
 ];
 
 export function normalizeSearchText(input: string): string {

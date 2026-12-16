@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Kanban, MessageCircle } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import YouTubeFacade from '@/components/YouTubeFacade';
 import {
   Accordion,
   AccordionContent,
@@ -143,6 +144,11 @@ const CrmCreationPage = () => {
             </div>
           </div>
         </section>
+
+        <YouTubeFacade
+          videoId="tz14NsmMchI"
+          title="Veja em vídeo como funciona a Criação de CRM sob medida"
+        />
 
         <section className="section-padding bg-white dark:bg-slate-900/40 border-y border-[#d0d5dd]/70 dark:border-slate-800">
           <div className="container-page space-y-12">

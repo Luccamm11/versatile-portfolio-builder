@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, MessageCircle, ShoppingBag } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import YouTubeFacade from '@/components/YouTubeFacade';
 import {
   Accordion,
   AccordionContent,
@@ -140,6 +141,11 @@ const EcommercePage = () => {
             </div>
           </div>
         </section>
+
+        <YouTubeFacade
+          videoId="uw1Aunfpg_8"
+          title="Veja em vídeo como funciona a Loja Virtual para Empresas"
+        />
 
         <section className="section-padding bg-white dark:bg-slate-900/40 border-y border-[#d0d5dd]/70 dark:border-slate-800">
           <div className="container-page space-y-12">

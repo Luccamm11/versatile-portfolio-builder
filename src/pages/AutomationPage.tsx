@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import YouTubeFacade from '@/components/YouTubeFacade';
 import {
   Accordion,
   AccordionContent,
@@ -25,39 +26,39 @@ import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
 const automationCategories = [
   {
     icon: Bot,
-    title: 'Resposta inicial no WhatsApp',
+    title: 'Atendimento e lembretes',
     description:
-      'Recepção imediata para tirar dúvidas frequentes, coletar informações básicas e encaminhar o cliente para o atendimento humano.',
-  },
-  {
-    icon: BellRing,
-    title: 'Confirmação e lembrete de horário',
-    description:
-      'Mensagens automáticas de confirmação e lembrete antes de reuniões, consultas ou serviços marcados para reduzir faltas.',
-  },
-  {
-    icon: RefreshCw,
-    title: 'Pedido de avaliação pós-atendimento',
-    description:
-      'Envio automático após o atendimento concluído agradecendo o cliente e convidando para avaliar a empresa no Google.',
-  },
-  {
-    icon: Workflow,
-    title: 'Recuperação de cliente sumido',
-    description:
-      'Lembretes leves e programados para retomar contato com quem pediu orçamento ou não retorna há semanas.',
-  },
-  {
-    icon: FileSpreadsheet,
-    title: 'Organização automática de leads',
-    description:
-      'Cada novo contato ou formulário do site entra organizado em planilha, painel ou CRM, sem copiar e colar dados.',
+      'Resposta inicial no WhatsApp, confirmação e lembrete de horários, além de suporte para a equipe responder com mais agilidade.',
   },
   {
     icon: FileText,
-    title: 'Triagem e rotinas internas',
+    title: 'Conteúdo e posts em redes sociais',
     description:
-      'Classificação de solicitações, resumos diários para a equipe e conexão entre ferramentas que você já utiliza.',
+      'Rotinas para organizar ideias, preparar legendas, programar publicações e manter presença constante sem fazer tudo na mão.',
+  },
+  {
+    icon: FileSpreadsheet,
+    title: 'Formulários, planilhas e dados',
+    description:
+      'Conferência automática de formulários e respostas, organização de informações e registro de novos leads direto no CRM ou planilha.',
+  },
+  {
+    icon: BellRing,
+    title: 'Rotina administrativa e relatórios',
+    description:
+      'Geração automática de resumos diários ou semanais, leitura e classificação de documentos e cobranças gentis com lembrete programado.',
+  },
+  {
+    icon: RefreshCw,
+    title: 'Vendas, follow-up e pós-atendimento',
+    description:
+      'Lembretes de retorno para orçamentos enviados, recuperação de cliente sumido e pedido automático de avaliação após o serviço.',
+  },
+  {
+    icon: Workflow,
+    title: 'Integração entre ferramentas',
+    description:
+      'Conexão entre site, formulários, agenda, e-mail, planilhas e CRM para eliminar o trabalho repetitivo de copiar e colar.',
   },
 ];
 
@@ -90,9 +91,14 @@ const automationSteps = [
 
 const automationFaqs = [
   {
+    question: 'Automação serve só para atendimento no WhatsApp?',
+    answer:
+      'Não. Além do atendimento, automatizamos tarefas repetitivas do trabalho em geral: posts em redes sociais, conferência de formulários e respostas, organização de informações e leads, relatórios, lembretes, follow-ups e cobranças gentis.',
+  },
+  {
     question: 'Para quais empresas a automação serve?',
     answer:
-      'Para empresas de todos os tipos e tamanhos que atendem pelo WhatsApp, recebem orçamentos ou perdem tempo com tarefas manuais repetitivas.',
+      'Para empresas de todos os tipos e tamanhos que perdem tempo com tarefas manuais repetitivas — no atendimento, no comercial, no conteúdo ou na rotina administrativa.',
   },
   {
     question: 'Quanto custa uma automação?',
@@ -100,14 +106,9 @@ const automationFaqs = [
       'O valor é sob consulta, conforme a rotina e as integrações envolvidas. O orçamento é gratuito e eu confirmo o valor final com você antes de começar.',
   },
   {
-    question: 'O assistente substitui minha equipe?',
+    question: 'Preciso trocar as ferramentas que já uso?',
     answer:
-      'Não. O objetivo é tirar o peso das perguntas repetitivas e da triagem inicial, encaminhando o cliente pronto para você ou sua equipe fecharem o atendimento.',
-  },
-  {
-    question: 'E se o assistente não souber responder algo?',
-    answer:
-      'Todo fluxo é configurado para admitir quando não sabe e oferecer imediatamente o caminho direto para falar com uma pessoa no WhatsApp.',
+      'Na maioria dos casos, não. A automação conecta o que você já usa no dia a dia — como formulários, planilhas, agenda, e-mail, CRM e WhatsApp — quando tecnicamente viável.',
   },
   {
     question: 'Em quanto tempo fica pronto?',
@@ -120,7 +121,7 @@ const AutomationPage = () => {
   usePageSeo({
     title: 'Automação para Empresas | Lucca Miranda',
     description:
-      'Automação para empresas: resposta inicial no WhatsApp, confirmação e lembrete de horário, avaliação pós-atendimento, recuperação de clientes e organização de leads. Orçamento gratuito.',
+      'Automação de tarefas repetitivas para empresas: posts em redes sociais, conferência de formulários, organização de leads, relatórios, lembretes, follow-ups, cobranças gentis e atendimento. Orçamento gratuito.',
     canonicalPath: '/automacao',
   });
 
@@ -155,9 +156,10 @@ const AutomationPage = () => {
               </h1>
 
               <p className="text-[17px] md:text-[18px] leading-[1.65] text-[#475467] dark:text-slate-300">
-                Desenvolvo automações e assistentes com IA para empresas que querem organizar
-                pedidos, integrar ferramentas que já utilizam e responder clientes com mais rapidez —
-                sempre com uma pessoa no controle do que importa.
+                Automatize tarefas repetitivas do trabalho em geral — posts em redes sociais,
+                conferência de formulários e respostas, organização de informações e leads,
+                relatórios, lembretes, follow-ups, cobranças gentis e também atendimento. Sempre
+                com uma pessoa no controle do que importa.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
@@ -196,6 +198,11 @@ const AutomationPage = () => {
             </div>
           </div>
         </section>
+
+        <YouTubeFacade
+          videoId="3WGRHBgq3wk"
+          title="Veja em vídeo como funciona a Automação para Empresas"
+        />
 
         {/* Casos de uso */}
         <section className="section-padding bg-white dark:bg-slate-900/40 border-y border-[#d0d5dd]/70 dark:border-slate-800">

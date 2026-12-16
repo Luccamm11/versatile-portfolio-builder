@@ -53,7 +53,10 @@ const organizationSchema = {
       closes: '23:59',
     },
   ],
-  sameAs: ['https://www.instagram.com/luccammiranda.dev'],
+  sameAs: [
+    'https://www.instagram.com/luccammiranda.dev',
+    'https://www.youtube.com/@luccammirandadev',
+  ],
   makesOffer: [
     {
       '@type': 'Offer',
@@ -105,7 +108,10 @@ const personAndWebsiteGraph = {
       jobTitle: 'Criador de sites profissionais para empresas',
       email: 'luccammiranda@gmail.com',
       telephone: '+55-37-99824-6294',
-      sameAs: ['https://www.instagram.com/luccammiranda.dev/'],
+      sameAs: [
+        'https://www.instagram.com/luccammiranda.dev/',
+        'https://www.youtube.com/@luccammirandadev',
+      ],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Divinópolis',
@@ -473,10 +479,18 @@ const automationFaqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
+      name: 'Automação serve só para atendimento no WhatsApp?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Não. Além do atendimento, automatizamos tarefas repetitivas do trabalho em geral: posts em redes sociais, conferência de formulários e respostas, organização de informações e leads, relatórios, lembretes, follow-ups e cobranças gentis.',
+      },
+    },
+    {
+      '@type': 'Question',
       name: 'Para quais empresas a automação serve?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Para empresas de todos os tipos e tamanhos que atendem pelo WhatsApp, recebem orçamentos ou perdem tempo com tarefas manuais repetitivas.',
+        text: 'Para empresas de todos os tipos e tamanhos que perdem tempo com tarefas manuais repetitivas — no atendimento, no comercial, no conteúdo ou na rotina administrativa.',
       },
     },
     {
@@ -489,18 +503,10 @@ const automationFaqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'O assistente substitui minha equipe?',
+      name: 'Preciso trocar as ferramentas que já uso?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Não. O objetivo é tirar o peso das perguntas repetitivas e da triagem inicial, encaminhando o cliente pronto para você ou sua equipe fecharem o atendimento.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'E se o assistente não souber responder algo?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Todo fluxo é configurado para admitir quando não sabe e oferecer imediatamente o caminho direto para falar com uma pessoa no WhatsApp.',
+        text: 'Na maioria dos casos, não. A automação conecta o que você já usa no dia a dia — como formulários, planilhas, agenda, e-mail, CRM e WhatsApp — quando tecnicamente viável.',
       },
     },
     {
@@ -706,7 +712,7 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     outFile: 'automacao/index.html',
     title: 'Automação para Empresas | Lucca Miranda',
     description:
-      'Automação para empresas: resposta inicial no WhatsApp, confirmação e lembrete de horário, avaliação pós-atendimento, recuperação de clientes e organização de leads. Orçamento gratuito.',
+      'Automação de tarefas repetitivas para empresas: posts em redes sociais, conferência de formulários, organização de leads, relatórios, lembretes, follow-ups, cobranças gentis e atendimento. Orçamento gratuito.',
     canonical: 'https://www.luccam.com.br/automacao',
     schemas: [organizationSchema, automationFaqSchema],
   },

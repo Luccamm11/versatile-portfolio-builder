@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import YouTubeFacade from '@/components/YouTubeFacade';
 import {
   Accordion,
   AccordionContent,
@@ -40,16 +41,16 @@ const journeySteps = [
   },
   {
     icon: Bot,
-    step: '3. A automação cuida do retorno',
+    step: '3. A automação cuida das rotinas e do retorno',
     description:
-      'O fluxo envia resposta inicial, confirmação ou lembrete de horário, lembra follow-ups pendentes, pede avaliação após o atendimento e ajuda a retomar contatos parados.',
+      'Fluxos automatizam tarefas repetitivas: conferência de formulários, organização de dados, relatórios, lembretes, follow-ups, cobranças gentis, posts e atendimento.',
   },
 ];
 
 const includedItems = [
   'Site profissional ou landing page estruturada para buscas no Google e conversão no WhatsApp',
   'CRM sob medida com funil de vendas, cadastro de leads, orçamentos e tarefas de follow-up',
-  'Automações integradas de resposta inicial, confirmação, lembretes, pós-atendimento e recuperação',
+  'Automações integradas para rotinas repetitivas, formulários, relatórios, lembretes, follow-ups, cobranças gentis e atendimento',
   'Conexão entre o site, o WhatsApp e o painel comercial em um sistema só',
   'Treinamento simples para você e sua equipe operarem tudo no dia a dia',
 ];
@@ -141,9 +142,10 @@ const IntegratedSystemPage = () => {
               </h1>
 
               <p className="text-[17px] md:text-[18px] leading-[1.65] text-[#475467] dark:text-slate-300">
-                O site atrai e recebe o cliente, o CRM organiza quem chegou e a automação cuida do
-                retorno (confirmação, lembrete, follow-up e avaliação). Um sistema só, feito sob
-                medida para a operação da sua empresa.
+                O site atrai e recebe o cliente, o CRM organiza quem chegou e a automação cuida das
+                tarefas repetitivas do dia a dia (formulários, relatórios, lembretes, follow-ups,
+                cobranças gentis, posts e atendimento). Um sistema só, feito sob medida para a
+                operação da sua empresa.
               </p>
 
               <div className="rounded-[16px] bg-[#eef3f7] dark:bg-slate-900 border border-[#123c69]/25 dark:border-slate-700 px-4 py-3.5 flex items-start gap-2.5 text-sm text-[#101828] dark:text-slate-200">
@@ -182,6 +184,11 @@ const IntegratedSystemPage = () => {
             </div>
           </div>
         </section>
+
+        <YouTubeFacade
+          videoId="mh0hJVbHQg8"
+          title="Veja em vídeo como funciona o Site, CRM e Automação Integrados"
+        />
 
         <section className="section-padding bg-white dark:bg-slate-900/40 border-y border-[#d0d5dd]/70 dark:border-slate-800">
           <div className="container-page space-y-12">

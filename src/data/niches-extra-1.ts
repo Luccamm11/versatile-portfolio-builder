@@ -67,9 +67,9 @@ export const EXTRA_NICHES_1: NicheData[] = [
     automationDescription:
       'Fluxos práticos para agilizar o primeiro contato e não perder visitas marcadas.',
     automationHighlights: [
-      'Pré-atendimento no WhatsApp perguntando finalidade, bairro e faixa de valor',
+      'Conferência automática de formulários do site registrando bairro e faixa de valor no CRM',
       'Confirmação e lembrete automático de visita com endereço e nome do corretor',
-      'Retorno programado para leads que visitaram imóvel e ainda estão decidindo',
+      'Publicação organizada de novos imóveis para divulgação nas redes sociais',
     ],
     faqs: [
       {
@@ -156,7 +156,7 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'Apoio para a recepção reduzir faltas e organizar o atendimento inicial.',
     automationHighlights: [
       'Confirmação automática de consulta no dia anterior com endereço e horário',
-      'Mensagem pós-consulta agradecendo a visita e pedindo avaliação no Google',
+      'Registro automático de formulários de avaliação na agenda e painel da recepção',
       'Lembrete programado para pacientes que ainda não concluíram orçamento de avaliação',
     ],
     faqs: [
@@ -245,7 +245,7 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'Rotinas para diminuir faltas e lembrar retornos periódicos.',
     automationHighlights: [
       'Lembrete automático na véspera do horário marcado',
-      'Mensagem pós-atendimento convidando para avaliar o salão no Google',
+      'Organização de agenda e posts semanais de trabalhos e horários disponíveis',
       'Lembrete amigável quando chega a época habitual de retoque ou manutenção',
     ],
     faqs: [
@@ -333,8 +333,8 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'Mensagens automáticas para garantir comparecimento na aula experimental.',
     automationHighlights: [
       'Confirmação e lembrete de aula experimental com o que levar no dia',
+      'Cobrança gentil de mensalidades próximas do vencimento e relatório de renovações',
       'Follow-up após a aula experimental perguntando como foi a experiência',
-      'Mensagem automática pedindo avaliação de alunos ativos no Google',
     ],
     faqs: [
       {
@@ -428,7 +428,7 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'Mensagens automáticas para facilitar a rotina do banho e tosa e a entrega.',
     automationHighlights: [
       'Lembrete de horário de banho e tosa no dia anterior',
-      'Aviso automático quando o pet está pronto para retirada ou saída do táxi dog',
+      'Controle automático de recorrência de pacotes mensais e cobrança gentil de renovação',
       'Mensagem lembrando a reposição de ração perto da data prevista de término',
     ],
     faqs: [
@@ -517,7 +517,7 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'Comunicação clara com o cliente do agendamento até a próxima revisão.',
     automationHighlights: [
       'Confirmação e lembrete de horário da revisão agendada',
-      'Aviso automático quando o carro está pronto para retirada',
+      'Geração automática de resumo semanal de orçamentos abertos e veículos entregues',
       'Lembrete semestral ou por tempo de retorno para troca de óleo e revisão preventiva',
     ],
     faqs: [
@@ -604,9 +604,9 @@ export const EXTRA_NICHES_1: NicheData[] = [
     automationDescription:
       'Triagem inicial e lembretes para reduzir trabalho repetitivo da equipe.',
     automationHighlights: [
-      'Triagem automática no WhatsApp identificando se é MEI, empresa ativa ou abertura de CNPJ',
+      'Conferência automática de formulários e documentos enviados por clientes no painel',
       'Envio automático de checklist de documentos necessários após agendar reunião',
-      'Lembretes periódicos internos ou de reunião para a equipe contábil',
+      'Lembretes periódicos internos e cobrança gentil de envio de notas fiscais do mês',
     ],
     faqs: [
       {
@@ -694,9 +694,9 @@ export const EXTRA_NICHES_1: NicheData[] = [
     automationDescription:
       'Atendimento ágil para dúvidas de matrícula e avisos de turma.',
     automationHighlights: [
-      'Envio automático de informações básicas (duração, turnos e endereço) quando o aluno chama',
+      'Organização automática de pré-inscrições de formulários direto em planilha ou CRM por turma',
       'Lembrete de confirmação para aula experimental ou visita à escola',
-      'Aviso para interessados de turmas anteriores quando abrem novas vagas',
+      'Cobrança gentil de parcelas e aviso automático quando abrem novas vagas',
     ],
     faqs: [
       {
@@ -783,7 +783,7 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'Comunicação organizada antes da chegada e após o check-out.',
     automationHighlights: [
       'Envio automático de confirmação da reserva com localização no mapa e horário de check-in',
-      'Mensagem no dia anterior dando boas-vindas e instruções de chegada',
+      'Planilha e relatório semanal de ocupação, entradas e saídas atualizado automaticamente',
       'Mensagem pós-estadia agradecendo e convidando o hóspede a avaliar no Google',
     ],
     faqs: [
@@ -870,9 +870,9 @@ export const EXTRA_NICHES_1: NicheData[] = [
     automationDescription:
       'Organização de contato inicial, confirmação de ensaio e pós-entrega.',
     automationHighlights: [
-      'Resposta inicial no WhatsApp coletando data, cidade e tipo de ensaio automaticamente',
+      'Registro automático de pedidos de orçamento do site (data e tipo de ensaio) na agenda e CRM',
       'Lembrete na véspera do ensaio com local, horário e orientações de figurino',
-      'Mensagem após entrega das fotos convidando o cliente a deixar avaliação no Google',
+      'Programação de posts com prévias de ensaios para manter o portfólio ativo nas redes',
     ],
     faqs: [
       {

@@ -164,6 +164,17 @@ const Footer = () => {
               </li>
               <li>
                 <a
+                  href="https://www.youtube.com/@luccammirandadev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('youtube_click', { location: 'footer' })}
+                  className="hover:text-white transition-colors"
+                >
+                  YouTube: @luccammirandadev
+                </a>
+              </li>
+              <li>
+                <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="hover:text-white transition-colors whitespace-nowrap"
                 >
