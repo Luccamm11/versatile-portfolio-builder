@@ -46,19 +46,82 @@ const steps = [
   },
 ];
 
+const exampleElements = [
+  'Chamada clara do que a empresa faz, logo na primeira tela',
+  'Botão de WhatsApp visível, com mensagem já pronta pro cliente só enviar',
+  'Serviços e preços (quando fizer sentido mostrar)',
+  'Fotos reais do trabalho, do espaço ou dos produtos',
+  'Horário de funcionamento e localização, com link pro mapa',
+  'Perguntas frequentes que o cliente sempre faz antes de chamar',
+];
+
+const faqs = [
+  {
+    question: 'O que é uma landing page?',
+    answer:
+      'É uma página única focada num objetivo: apresentar sua empresa ou oferta e fazer o visitante chamar no WhatsApp, sem menu cheio de páginas.',
+  },
+  {
+    question: 'Qual a diferença entre landing page e site?',
+    answer:
+      'A landing page divulga uma oferta ou a empresa de forma direta, numa página só. O site completo apresenta a empresa inteira, com várias páginas de serviços e projetos.',
+  },
+  {
+    question: 'Quanto custa uma landing page?',
+    answer:
+      'Aqui, R$ 297 em pagamento único, sem mensalidade, com domínio e hospedagem por minha conta e manutenção gratuita por 1 ano.',
+  },
+  {
+    question: 'Em quanto tempo fica pronta?',
+    answer:
+      'Em menos de 24 horas após a aprovação e o envio do material (logo, fotos e informações da empresa).',
+  },
+  {
+    question: 'Preciso já ter logo e fotos?',
+    answer:
+      'Se você já tem, adianta. Se não tem, a gente organiza os textos curtos juntos; logo do zero e produção de fotos são combinados à parte, antes de começar.',
+  },
+  {
+    question: 'A landing page aparece no Google?',
+    answer:
+      'Ela é construída pronta pra aparecer nas buscas da sua cidade e serviço, com título, descrição e estrutura corretos. Ninguém pode prometer posição no Google — o que dá pra garantir é a página bem feita e o Perfil da Empresa organizado.',
+  },
+];
+
 const LandingPage = () => {
   usePageSeo({
     title: 'Landing Page Profissional por R$ 297 | Lucca Miranda',
     description:
-      'Landing page profissional por R$ 297, pagamento único e sem mensalidade. Pronta em menos de 24h, com botão de WhatsApp e estrutura para aparecer no Google.',
+      'O que é uma landing page, exemplos do que entra nela e quanto custa: R$ 297, pagamento único, sem mensalidade, pronta em menos de 24 horas após aprovação e material.',
     ogTitle: 'Landing Page Profissional por R$ 297 | Lucca Miranda',
     ogDescription:
-      'Sua empresa no Google com página profissional, sem mensalidade e manutenção gratuita por 1 ano.',
+      'O que é uma landing page, exemplos do que entra nela e quanto custa: R$ 297, pagamento único, sem mensalidade e manutenção gratuita por 1 ano.',
     canonicalPath: '/landing-page',
   });
 
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'faq-schema-landing';
+    script.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+    document.head.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
   }, []);
 
   return (
@@ -114,18 +177,6 @@ const LandingPage = () => {
 
         <section className="section-padding bg-white dark:bg-slate-900/40 border-y border-[#d0d5dd]/70 dark:border-slate-800">
           <div className="container-page space-y-12">
-            <div className="max-w-3xl">
-              <h2 className="text-[28px] md:text-[36px] leading-[1.15] font-bold text-[#101828] dark:text-white mb-4">
-                Para quem é
-              </h2>
-              <p className="text-[16.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
-                Para empresas de todos os tipos e tamanhos que hoje só têm Instagram e WhatsApp e
-                querem uma página própria para aparecer quando o cliente procura o serviço no Google:
-                clínicas, barbearias, restaurantes, lojas, prestadores de serviço e profissionais
-                liberais, de Divinópolis e região ou de qualquer lugar do Brasil.
-              </p>
-            </div>
-
             <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 md:p-9">
               <div className="flex items-center gap-2.5 text-sm font-semibold text-[#15803d] dark:text-green-400 mb-3">
                 <ShieldCheck size={18} aria-hidden="true" />
@@ -142,7 +193,7 @@ const LandingPage = () => {
                   >
                     <Check
                       size={18}
-                      className="text-[#16a34a] shrink-0 mt-1"
+                      className="text-[#15803d] dark:text-green-400 shrink-0 mt-1"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -150,31 +201,148 @@ const LandingPage = () => {
                 ))}
               </ul>
             </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+              <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 md:p-8 space-y-4">
+                <h2 className="text-[24px] md:text-[30px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                  O que é uma landing page?
+                </h2>
+                <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                  Uma landing page é uma página única, feita pra um objetivo só: apresentar sua
+                  empresa ou uma oferta e fazer o visitante chamar no WhatsApp. Diferente de um site
+                  completo, ela não tem menu cheio de páginas — tem o essencial bem organizado: o
+                  que você faz, fotos do trabalho, serviços, horário, localização e o botão de
+                  contato sempre à mão. É a página que você manda no Instagram, no anúncio e no
+                  Google pra pessoa entender rápido e chamar.
+                </p>
+              </div>
+
+              <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-8 space-y-4">
+                <h2 className="text-[24px] md:text-[30px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                  Landing page ou site completo: qual é o seu caso?
+                </h2>
+                <ul className="space-y-3 text-[15.5px] leading-[1.65] text-[#475467] dark:text-slate-300">
+                  <li>
+                    <strong className="text-[#101828] dark:text-white">Landing page:</strong> você
+                    quer divulgar a empresa ou uma oferta e receber pedidos pelo WhatsApp, com página
+                    pronta rápido e pagamento único.
+                  </li>
+                  <li>
+                    <strong className="text-[#101828] dark:text-white">Site profissional:</strong>{' '}
+                    você quer apresentar a empresa inteira, com várias páginas de serviços, projetos
+                    e conteúdo pra aparecer em mais buscas no Google.
+                  </li>
+                  <li>
+                    <strong className="text-[#101828] dark:text-white">Na dúvida:</strong> chama no
+                    WhatsApp — o orçamento é gratuito e eu te digo qual faz sentido pro seu caso, sem
+                    empurrar o mais caro.
+                  </li>
+                </ul>
+                <div className="pt-1">
+                  <Link
+                    to="/criacao-de-sites"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#123c69] dark:text-sky-400 hover:underline"
+                  >
+                    Ver site profissional
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
         <section className="section-padding bg-[#eef3f7] dark:bg-slate-950">
-          <div className="container-page">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-[28px] md:text-[36px] leading-[1.15] font-bold text-[#101828] dark:text-white">
-                Como funciona
-              </h2>
+          <div className="container-page space-y-12">
+            <div className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-7 md:p-9 space-y-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <h2 className="text-[24px] md:text-[30px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                  Exemplos do que entra numa landing page profissional
+                </h2>
+                <Link
+                  to="/#portfolio"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#123c69] dark:text-sky-400 hover:underline shrink-0"
+                >
+                  Ver projetos reais no ar
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {exampleElements.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-[15.5px] leading-[1.55] text-[#101828] dark:text-slate-200"
+                  >
+                    <Check
+                      size={18}
+                      className="text-[#15803d] dark:text-green-400 shrink-0 mt-1"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {steps.map((step) => (
-                <div
-                  key={step.number}
-                  className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-6"
-                >
-                  <span className="text-2xl font-extrabold font-sora text-[#123c69] dark:text-sky-400 block mb-3">
-                    {step.number}
-                  </span>
-                  <p className="text-[15.5px] leading-[1.6] text-[#101828] dark:text-slate-200">
-                    {step.text}
-                  </p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+              <div className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-7 md:p-8 space-y-3">
+                <h2 className="text-[24px] md:text-[30px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                  Pra quem serve
+                </h2>
+                <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                  Serve pra empresas de todos os tipos e tamanhos que recebem cliente pelo WhatsApp:
+                  advogados, dentistas e clínicas, barbearias, lojas, restaurantes, prestadores de
+                  serviço e quem anuncia no Instagram ou no Google e precisa de uma página que
+                  converta o clique em conversa. Atendimento online pra Divinópolis, região e todo o
+                  Brasil.
+                </p>
+              </div>
+
+              <div className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-7 md:p-8 space-y-4">
+                <h2 className="text-[24px] md:text-[30px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                  Quanto custa uma landing page?
+                </h2>
+                <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                  Aqui, R$ 297 em pagamento único, sem mensalidade: domínio e hospedagem por minha
+                  conta, manutenção gratuita por 1 ano (ajustes de texto, foto e horário) e entrega
+                  em menos de 24 horas após a aprovação e o envio do material. Página gratuita de
+                  construtor online costuma vir com endereço emprestado e pouca chance de aparecer
+                  no Google — pra empresa, o custo de não ser encontrada sai mais caro.
+                </p>
+                <div className="pt-1">
+                  <Link
+                    to="/quanto-custa-criar-um-site"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#123c69] dark:text-sky-400 hover:underline"
+                  >
+                    Ver todos os preços
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
                 </div>
-              ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="max-w-3xl mb-8">
+                <h2 className="text-[28px] md:text-[36px] leading-[1.15] font-bold text-[#101828] dark:text-white">
+                  Como funciona
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {steps.map((step) => (
+                  <div
+                    key={step.number}
+                    className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-6"
+                  >
+                    <span className="text-2xl font-extrabold font-sora text-[#123c69] dark:text-sky-400 block mb-3">
+                      {step.number}
+                    </span>
+                    <p className="text-[15.5px] leading-[1.6] text-[#101828] dark:text-slate-200">
+                      {step.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -193,71 +361,20 @@ const LandingPage = () => {
 
               <div className="lg:col-span-8 rounded-[20px] bg-[#f7f8fa] dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 px-6 md:px-8 py-2">
                 <Accordion type="single" collapsible className="w-full">
-                  <AccordionItem
-                    value="lp-faq-0"
-                    className="border-[#d0d5dd]/70 dark:border-slate-800"
-                  >
-                    <AccordionTrigger className="text-left text-base md:text-[17px] font-semibold text-[#101828] dark:text-white hover:no-underline py-5">
-                      Tem mensalidade escondida?
-                    </AccordionTrigger>
-                    <AccordionContent className="text-[15.5px] leading-[1.65] text-[#475467] dark:text-slate-300 pb-5">
-                      Não. Pagamento único de R$ 297, domínio e hospedagem por minha conta e
-                      manutenção gratuita por 1 ano. Depois disso, nenhuma mensalidade obrigatória.
-                    </AccordionContent>
-                  </AccordionItem>
-
-                  <AccordionItem
-                    value="lp-faq-1"
-                    className="border-[#d0d5dd]/70 dark:border-slate-800"
-                  >
-                    <AccordionTrigger className="text-left text-base md:text-[17px] font-semibold text-[#101828] dark:text-white hover:no-underline py-5">
-                      O que não está incluído?
-                    </AccordionTrigger>
-                    <AccordionContent className="text-[15.5px] leading-[1.65] text-[#475467] dark:text-slate-300 pb-5">
-                      Loja virtual, várias páginas, agendamento online, logo do zero e produção de
-                      fotos. Tudo isso pode ser feito à parte, com orçamento combinado antes.
-                    </AccordionContent>
-                  </AccordionItem>
-
-                  <AccordionItem
-                    value="lp-faq-2"
-                    className="border-[#d0d5dd]/70 dark:border-slate-800"
-                  >
-                    <AccordionTrigger className="text-left text-base md:text-[17px] font-semibold text-[#101828] dark:text-white hover:no-underline py-5">
-                      Você garante que vou aparecer em primeiro no Google?
-                    </AccordionTrigger>
-                    <AccordionContent className="text-[15.5px] leading-[1.65] text-[#475467] dark:text-slate-300 pb-5">
-                      Não prometo posição — ninguém honesto promete. A página é estruturada para
-                      ser encontrada e passar confiança; o resultado também depende das suas
-                      avaliações e da divulgação da empresa.
-                    </AccordionContent>
-                  </AccordionItem>
-
-                  <AccordionItem
-                    value="lp-faq-3"
-                    className="border-[#d0d5dd]/70 dark:border-slate-800 border-b-0"
-                  >
-                    <AccordionTrigger className="text-left text-base md:text-[17px] font-semibold text-[#101828] dark:text-white hover:no-underline py-5">
-                      Preciso de mais que uma página. E aí?
-                    </AccordionTrigger>
-                    <AccordionContent className="text-[15.5px] leading-[1.65] text-[#475467] dark:text-slate-300 pb-5">
-                      Aí o caminho é o{' '}
-                      <Link
-                        to="/criacao-de-sites"
-                        className="font-semibold text-[#123c69] dark:text-sky-400 underline"
-                      >
-                        site profissional, a partir de R$ 645
-                      </Link>
-                      , ou a{' '}
-                      <Link
-                        to="/loja-virtual"
-                        className="font-semibold text-[#123c69] dark:text-sky-400 underline"
-                      >
-                        loja virtual, a partir de R$ 1.200
-                      </Link>
-                      .
-                    </AccordionContent>
-                  </AccordionItem>
+                  {faqs.map((faq, idx) => (
+                    <AccordionItem
+                      key={faq.question}
+                      value={`lp-faq-${idx}`}
+                      className="border-[#d0d5dd]/70 dark:border-slate-800 last:border-b-0"
+                    >
+                      <AccordionTrigger className="text-left text-base md:text-[17px] font-semibold text-[#101828] dark:text-white hover:no-underline py-5">
+                        {faq.question}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-[15.5px] leading-[1.65] text-[#475467] dark:text-slate-300 pb-5">
+                        {faq.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
                 </Accordion>
               </div>
             </div>
@@ -265,11 +382,10 @@ const LandingPage = () => {
             <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
                 <h2 className="text-2xl font-bold text-[#101828] dark:text-white">
-                  Quero minha página por R$ 297
+                  Quer sua landing page no ar?
                 </h2>
                 <p className="text-[15.5px] text-[#475467] dark:text-slate-300">
-                  Orçamento gratuito e valor final confirmado antes de começar. Envie uma mensagem
-                  no WhatsApp e tire seu projeto do papel em menos de 24 horas.
+                  Chama no WhatsApp e pede o orçamento gratuito.
                 </p>
               </div>
               <a
@@ -291,6 +407,12 @@ const LandingPage = () => {
               </Link>
               <Link to="/loja-virtual" className="inline-flex items-center gap-1 hover:underline">
                 Loja virtual <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/quanto-custa-criar-um-site"
+                className="inline-flex items-center gap-1 hover:underline"
+              >
+                Quanto custa criar um site? <ArrowRight size={14} aria-hidden="true" />
               </Link>
               <Link
                 to="/criacao-de-sites-divinopolis"

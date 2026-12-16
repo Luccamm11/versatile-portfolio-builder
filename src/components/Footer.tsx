@@ -84,24 +84,24 @@ const Footer = () => {
             </h2>
             <ul className="space-y-2 text-sm text-slate-300">
               <li>
-                <a href="/#portfolio" className="hover:text-white transition-colors">
+                <Link to="/#portfolio" className="hover:text-white transition-colors">
                   Projetos
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#como-funciona" className="hover:text-white transition-colors">
+                <Link to="/#como-funciona" className="hover:text-white transition-colors">
                   Como funciona
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#sobre" className="hover:text-white transition-colors">
+                <Link to="/#sobre" className="hover:text-white transition-colors">
                   Sobre
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#faq" className="hover:text-white transition-colors">
+                <Link to="/#faq" className="hover:text-white transition-colors">
                   FAQ
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

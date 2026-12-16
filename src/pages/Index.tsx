@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { usePageSeo } from '@/hooks/use-page-seo';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
@@ -16,6 +17,8 @@ import Footer from '../components/Footer';
 import { Toaster } from '@/components/ui/toaster';
 
 const Index = () => {
+  const { hash } = useLocation();
+
   usePageSeo({
     title: 'Lucca Miranda | Criação de Sites em Divinópolis e Brasil',
     description:
@@ -27,8 +30,29 @@ const Index = () => {
   });
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const targetId = hash.replace('#', '');
+    let attempts = 0;
+
+    const scrollToTarget = () => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (attempts < 10) {
+        attempts += 1;
+        window.setTimeout(scrollToTarget, 60);
+      }
+    };
+
+    const timer = window.setTimeout(scrollToTarget, 40);
+    return () => window.clearTimeout(timer);
+  }, [hash]);
 
   return (
     <div className="min-h-screen bg-[#f7f8fa] dark:bg-slate-950">

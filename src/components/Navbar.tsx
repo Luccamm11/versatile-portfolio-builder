@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import { ModeToggle } from './ModeToggle';
 import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
@@ -15,6 +16,15 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const { pathname } = useLocation();
+
+  const handleHashClick = (href: string) => {
+    setIsOpen(false);
+    const id = href.replace('/#', '');
+    if (pathname === '/') {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -70,9 +80,10 @@ const Navbar = () => {
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.replace('/#', '');
             return (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.href}
+                onClick={() => handleHashClick(link.href)}
                 className={`text-sm font-medium transition-colors ${
                   isActive
                     ? 'text-[#123c69] dark:text-sky-400 font-semibold'
@@ -80,7 +91,7 @@ const Navbar = () => {
                 }`}
               >
                 {link.name}
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -129,14 +140,14 @@ const Navbar = () => {
         <div className="lg:hidden absolute top-full left-0 right-0 bg-white dark:bg-slate-950 border-b border-[#d0d5dd] dark:border-slate-800 shadow-lg py-4 px-5 animate-fade-in">
           <nav className="flex flex-col space-y-1" aria-label="Menu mobile">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
+                to={link.href}
+                onClick={() => handleHashClick(link.href)}
                 className="py-3 px-3 rounded-xl text-base font-medium text-[#101828] dark:text-slate-200 hover:bg-[#eef3f7] dark:hover:bg-slate-900 transition-colors"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
             <a
               href={whatsappHref}
