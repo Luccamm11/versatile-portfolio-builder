@@ -96,7 +96,7 @@ const LandingPage = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', { location: 'landing_page_hero' })}
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base shadow-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base shadow-sm transition-colors"
                 >
                   <MessageCircle size={20} aria-hidden="true" />
                   Pedir minha landing page no WhatsApp
@@ -127,7 +127,7 @@ const LandingPage = () => {
             </div>
 
             <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 md:p-9">
-              <div className="flex items-center gap-2.5 text-sm font-semibold text-[#16a34a] mb-3">
+              <div className="flex items-center gap-2.5 text-sm font-semibold text-[#15803d] dark:text-green-400 mb-3">
                 <ShieldCheck size={18} aria-hidden="true" />
                 Tudo incluso no valor de R$ 297
               </div>
@@ -277,7 +277,7 @@ const LandingPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { location: 'landing_page_bottom' })}
-                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
               >
                 <MessageCircle size={19} aria-hidden="true" />
                 Quero minha página por R$ 297

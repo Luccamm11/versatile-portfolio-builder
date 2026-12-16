@@ -83,7 +83,7 @@ const FAQ = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { location: 'faq_card' })}
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-sm transition-colors w-full"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-sm transition-colors w-full"
               >
                 <MessageCircle size={17} aria-hidden="true" />
                 Perguntar no WhatsApp

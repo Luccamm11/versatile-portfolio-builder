@@ -73,7 +73,7 @@ const WhyChooseMe = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('whatsapp_click', { location: 'differentials_banner' })}
-            className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto shadow-sm"
+            className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto shadow-sm"
           >
             <MessageCircle size={19} aria-hidden="true" />
             Conversar no WhatsApp

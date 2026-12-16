@@ -149,7 +149,7 @@ const ChatBot = () => {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent('whatsapp_click', { location: 'chatbot_header' })}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16a34a] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803d] dark:text-green-400 hover:underline"
         >
           <MessageCircle size={14} aria-hidden="true" />
           Ir para WhatsApp
@@ -205,7 +205,7 @@ const ChatBot = () => {
               href={getWhatsAppUrl(WHATSAPP_MESSAGES.geral)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#16a34a] text-white text-xs font-semibold hover:bg-[#15803d] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#15803d] text-white text-xs font-semibold hover:bg-[#166534] transition-colors"
             >
               <MessageCircle size={14} aria-hidden="true" />
               Falar com o Lucca no WhatsApp

@@ -34,7 +34,7 @@ const Hero = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { location: 'hero' })}
-                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base shadow-sm transition-colors w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base shadow-sm transition-colors w-full sm:w-auto"
               >
                 <MessageCircle size={20} aria-hidden="true" />
                 Pedir orçamento no WhatsApp
@@ -53,7 +53,7 @@ const Hero = () => {
               <p className="text-sm font-medium text-[#475467] dark:text-slate-400">
                 Atendimento direto comigo · Responsivo para computador e celular · Preparado para o Google
               </p>
-              <p className="text-sm text-[#475467]/90 dark:text-slate-500">
+              <p className="text-sm text-[#475467] dark:text-slate-400">
                 Por Lucca Miranda — Divinópolis, MG e atendimento online para todo o Brasil.
               </p>
             </div>
@@ -64,11 +64,12 @@ const Hero = () => {
             <div className="w-full max-w-[360px] flex flex-col items-center">
               <div className="w-64 h-64 sm:w-72 sm:h-72 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-xl bg-white dark:bg-slate-900 flex items-center justify-center">
                 <img
-                  src="/images/logo-nova.jpeg"
+                  src="/images/logo-nova.webp"
                   alt="Logo Lucca Miranda"
                   width={288}
                   height={288}
                   loading="eager"
+                  fetchPriority="high"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -79,7 +80,7 @@ const Hero = () => {
                   Computador e celular
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 text-xs font-medium text-[#101828] dark:text-slate-200 shadow-sm">
-                  <Megaphone size={14} className="text-[#16a34a]" aria-hidden="true" />
+                  <Megaphone size={14} className="text-[#15803d] dark:text-green-400" aria-hidden="true" />
                   Pronto para Meta Ads
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 text-xs font-medium text-[#101828] dark:text-slate-200 shadow-sm">

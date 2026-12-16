@@ -147,7 +147,7 @@ const Services = () => {
                 onClick={() => trackEvent('service_page_click', { service: offer.id })}
                 className={`inline-flex items-center justify-center gap-2 min-h-[50px] px-5 rounded-[14px] font-semibold text-sm transition-colors w-full ${
                   offer.featured
-                    ? 'bg-[#16a34a] hover:bg-[#15803d] text-white shadow-sm'
+                    ? 'bg-[#15803d] hover:bg-[#166534] text-white shadow-sm'
                     : 'bg-[#123c69] hover:bg-[#0f2f56] text-white dark:bg-slate-800 dark:hover:bg-slate-700'
                 }`}
               >
@@ -173,7 +173,7 @@ const Services = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('whatsapp_click', { location: 'services_investment' })}
-            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-sm transition-colors shrink-0"
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-sm transition-colors shrink-0"
           >
             <MessageCircle size={18} aria-hidden="true" />
             Pedir proposta

@@ -42,7 +42,7 @@ const projects: Project[] = [
       'Página criada para apresentar os serviços de estética e facilitar o agendamento direto pelo WhatsApp.',
     deliverable:
       'Visual alinhado à marca, leitura simples no celular e estrutura preparada para busca local.',
-    image: '/images/projects/jessica-miranda-beauty.png',
+    image: '/images/projects/jessica-miranda-beauty.webp',
     imageAlt:
       'Landing page criada por Lucca Miranda para Jéssica Miranda Beauty, estética em Divinópolis',
     imageFit: 'cover',
@@ -77,7 +77,7 @@ const projects: Project[] = [
       'Site corporativo para empresa de engenharia contra incêndio e pânico transmitir solidez e receber pedidos de orçamento.',
     deliverable:
       'Áreas de atuação organizadas, navegação clara e formulário integrado para atendimento comercial.',
-    image: '/images/projects/visao-projetos.png',
+    image: '/images/projects/visao-projetos.webp',
     imageAlt:
       'Site institucional criado por Lucca Miranda para Visão Projetos Estratégicos, engenharia contra incêndio',
     imageFit: 'cover',
@@ -112,7 +112,7 @@ const projects: Project[] = [
       'Loja virtual voltada para moda unissex com vitrine organizada e sistema (CRM) completo para o lojista gerenciar o negócio.',
     deliverable:
       'O lojista cadastra produtos e fotos, acompanha clientes, pedidos e métricas em um só painel.',
-    image: '/images/projects/excelentissimo.png',
+    image: '/images/projects/excelentissimo.webp',
     imageAlt: 'Loja virtual com CRM criada por Lucca Miranda para Excelentíssimo, moda unissex',
     imageFit: 'cover',
     imageBg: 'bg-[#0f0f0f]',
@@ -146,7 +146,7 @@ const projects: Project[] = [
       'Página focada em apresentar uma oferta de forma direta, com leitura rápida e chamada clara para ação.',
     deliverable:
       'Estrutura enxuta com promessa principal, benefícios organizados e carregamento veloz para anúncios.',
-    image: '/images/projects/produto-48h.png',
+    image: '/images/projects/produto-48h.webp',
     imageAlt:
       'Landing page de oferta criada por Lucca Miranda para Produto 48h, infoproduto e campanhas',
     imageFit: 'cover',
@@ -180,7 +180,7 @@ const projects: Project[] = [
       'Site comercial desenvolvido para apresentar e vender serviços de auditoria empresarial com clareza e autoridade.',
     deliverable:
       'Apresentação estruturada dos planos de auditoria, benefícios e captação direta de clientes.',
-    image: '/images/projects/auditoriapro.png',
+    image: '/images/projects/auditoriapro.webp',
     imageAlt:
       'Site comercial criado por Lucca Miranda para Audiencify, auditoria empresarial',
     imageFit: 'cover',
@@ -214,7 +214,7 @@ const projects: Project[] = [
       'Plataforma SaaS completa em produção para reunir indicadores, métricas e gestão operacional em tempo real.',
     deliverable:
       'Sistema ativo com gráficos, filtros avançados e leitura rápida para tomada de decisão.',
-    image: '/images/projects/dashcore.png',
+    image: '/images/projects/dashcore.webp',
     imageAlt:
       'Plataforma SaaS criada por Lucca Miranda para DashCore, gestão de indicadores e métricas',
     imageFit: 'cover',
@@ -279,9 +279,10 @@ const Portfolio = () => {
                   <img
                     src={project.image}
                     alt={project.imageAlt}
-                    width={1280}
-                    height={800}
+                    width={960}
+                    height={600}
                     loading="lazy"
+                    decoding="async"
                     className={`w-full h-full ${
                       project.imageFit === 'contain'
                         ? 'object-contain object-center p-4'
@@ -302,7 +303,7 @@ const Portfolio = () => {
                 <p className="text-[15px] leading-[1.6] text-[#475467] dark:text-slate-300 mb-2">
                   {project.summary}
                 </p>
-                <p className="text-sm leading-[1.55] text-[#475467]/90 dark:text-slate-400 mb-5 flex-1">
+                <p className="text-sm leading-[1.55] text-[#475467] dark:text-slate-400 mb-5 flex-1">
                   {project.deliverable}
                 </p>
 
@@ -336,7 +337,7 @@ const Portfolio = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent('project_similar_click', { project: project.id })}
-                    className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-[12px] border border-[#16a34a]/40 text-[#16a34a] dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-950/30 text-sm font-semibold transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-[12px] border border-[#15803d]/40 text-[#15803d] dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-950/30 text-sm font-semibold transition-colors"
                   >
                     <MessageCircle size={15} aria-hidden="true" />
                     Quero algo parecido
@@ -362,7 +363,7 @@ const Portfolio = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('whatsapp_click', { location: 'portfolio_cta' })}
-            className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
+            className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
           >
             <MessageCircle size={19} aria-hidden="true" />
             Conversar no WhatsApp
@@ -423,7 +424,7 @@ const Portfolio = () => {
                   <h4 className="font-bold text-[#101828] dark:text-white mb-1">Resultado</h4>
                   <p>{selectedProject.caseStudy.result}</p>
                 </div>
-                <p className="text-xs text-[#475467]/80 dark:text-slate-400 pt-1">
+                <p className="text-xs text-[#475467] dark:text-slate-400 pt-1">
                   Tecnologias utilizadas: {selectedProject.caseStudy.technologies.join(' · ')}
                 </p>
 
@@ -440,7 +441,7 @@ const Portfolio = () => {
                         source: 'modal',
                       })
                     }
-                    className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-sm transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-sm transition-colors"
                   >
                     <MessageCircle size={17} aria-hidden="true" />
                     Quero um projeto parecido

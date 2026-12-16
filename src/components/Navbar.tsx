@@ -56,8 +56,10 @@ const Navbar = () => {
           className="text-lg md:text-xl font-bold text-[#123c69] dark:text-white font-sora tracking-tight flex items-center gap-2.5 shrink-0"
         >
           <img
-            src="/images/logo-nova.jpeg"
+            src="/images/logo-nova.webp"
             alt="Logo Lucca Miranda"
+            width={36}
+            height={36}
             className="h-9 w-9 rounded-lg object-cover border border-[#d0d5dd]/70 dark:border-slate-700"
           />
           <span>Lucca Miranda</span>
@@ -90,7 +92,7 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('whatsapp_click', { location: 'header' })}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors shadow-sm"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white text-sm font-semibold transition-colors shadow-sm"
           >
             <MessageCircle size={18} aria-hidden="true" />
             Pedir orçamento
@@ -104,7 +106,7 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('whatsapp_click', { location: 'header_mobile' })}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-[12px] bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-[12px] bg-[#15803d] hover:bg-[#166534] text-white text-sm font-semibold transition-colors"
           >
             <MessageCircle size={16} aria-hidden="true" />
             <span>WhatsApp</span>
@@ -144,7 +146,7 @@ const Navbar = () => {
                 setIsOpen(false);
                 trackEvent('whatsapp_click', { location: 'header_mobile_menu' });
               }}
-              className="mt-2 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white text-base font-semibold transition-colors"
+              className="mt-2 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white text-base font-semibold transition-colors"
             >
               <MessageCircle size={18} aria-hidden="true" />
               Pedir orçamento no WhatsApp

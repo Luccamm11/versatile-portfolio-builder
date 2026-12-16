@@ -19,10 +19,11 @@ const Footer = () => {
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-2.5">
               <img
-                src="/images/logo-nova.jpeg"
+                src="/images/logo-nova.webp"
                 alt="Logo Lucca Miranda"
                 width={36}
                 height={36}
+                loading="lazy"
                 className="h-9 w-9 rounded-lg object-cover border border-slate-700"
               />
               <span className="text-lg font-bold font-sora">Lucca Miranda</span>
@@ -34,9 +35,9 @@ const Footer = () => {
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
               Serviços
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-slate-300">
               <li>
                 <Link to="/criacao-de-sites" className="hover:text-white transition-colors">
@@ -70,9 +71,9 @@ const Footer = () => {
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
               Navegação
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-slate-300">
               <li>
                 <a href="/#portfolio" className="hover:text-white transition-colors">
@@ -98,9 +99,9 @@ const Footer = () => {
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">
               Contato
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-slate-300">
               <li>
                 <a

@@ -36,7 +36,7 @@ const Contact = () => {
             <div className="rounded-[20px] bg-white dark:bg-slate-950 border-2 border-[#16a34a]/40 dark:border-green-800 p-7 md:p-8 shadow-sm">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
-                  <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-green-50 dark:bg-green-950/60 text-[#16a34a] dark:text-green-400 border border-green-200 dark:border-green-900 mb-3">
+                  <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-green-50 dark:bg-green-950/60 text-[#15803d] dark:text-green-400 border border-green-200 dark:border-green-900 mb-3">
                     Canal principal
                   </span>
                   <h3 className="text-2xl font-bold text-[#101828] dark:text-white">
@@ -56,7 +56,7 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { location: 'contact_main' })}
-                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors w-full sm:w-auto shadow-sm"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base transition-colors w-full sm:w-auto shadow-sm"
               >
                 <MessageCircle size={20} aria-hidden="true" />
                 Chamar agora no WhatsApp
