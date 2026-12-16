@@ -1,0 +1,42 @@
+import { renderToString } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom/server';
+import { Routes, Route } from 'react-router-dom';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ThemeProvider } from './components/ThemeProvider';
+import Index from './pages/Index';
+import LandingPage from './pages/LandingPage';
+import WebsiteCreationPage from './pages/WebsiteCreationPage';
+import EcommercePage from './pages/EcommercePage';
+import PricingPage from './pages/PricingPage';
+import AutomationPage from './pages/AutomationPage';
+import AutomationExamplesPage from './pages/AutomationExamplesPage';
+import LocalDivinopolisPage from './pages/LocalDivinopolisPage';
+import NotFound from './pages/NotFound';
+export { SEO_ROUTES } from './seo-routes';
+
+export function render(url: string): string {
+  const queryClient = new QueryClient();
+
+  return renderToString(
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider defaultTheme="light" storageKey="portfolio-theme">
+        <TooltipProvider>
+          <StaticRouter location={url}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/landing-page" element={<LandingPage />} />
+              <Route path="/criacao-de-sites" element={<WebsiteCreationPage />} />
+              <Route path="/loja-virtual" element={<EcommercePage />} />
+              <Route path="/quanto-custa-criar-um-site" element={<PricingPage />} />
+              <Route path="/automacao" element={<AutomationPage />} />
+              <Route path="/automacao/exemplos" element={<AutomationExamplesPage />} />
+              <Route path="/criacao-de-sites-divinopolis" element={<LocalDivinopolisPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </StaticRouter>
+        </TooltipProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
+  );
+}

@@ -33,7 +33,7 @@ const NotFound = () => {
             href={getWhatsAppUrl(WHATSAPP_MESSAGES.geral)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-sm transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-sm transition-colors"
           >
             <MessageCircle size={16} aria-hidden="true" />
             WhatsApp

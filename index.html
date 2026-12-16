@@ -53,12 +53,16 @@
     />
     <meta name="twitter:image" content="https://www.luccam.com.br/og-image.jpg" />
 
+    <!-- JSON-LD_SCHEMA_PLACEHOLDER -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
+        "@id": "https://www.luccam.com.br/#organization",
         "name": "Lucca Miranda — Criação de Sites Profissionais",
         "url": "https://www.luccam.com.br/",
+        "logo": "https://www.luccam.com.br/images/logo-nova.webp",
+        "image": "https://www.luccam.com.br/images/logo-nova.webp",
         "telephone": "+55-37-99824-6294",
         "email": "luccammiranda@gmail.com",
         "address": {
@@ -67,7 +71,31 @@
           "addressRegion": "MG",
           "addressCountry": "BR"
         },
-        "areaServed": ["Divinópolis", "Minas Gerais", "Brasil"],
+        "areaServed": [
+          "Divinópolis",
+          "Itaúna",
+          "Nova Serrana",
+          "Pará de Minas",
+          "Carmo do Cajuru",
+          "Minas Gerais",
+          "Brasil"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
         "sameAs": ["https://www.instagram.com/luccammiranda.dev"],
         "makesOffer": [
           {
@@ -103,7 +131,7 @@
             "@type": "Person",
             "name": "Lucca Miranda",
             "url": "https://www.luccam.com.br/",
-            "image": "https://www.luccam.com.br/images/logo-nova.jpeg",
+            "image": "https://www.luccam.com.br/images/logo-nova.webp",
             "jobTitle": "Criador de sites profissionais para empresas",
             "email": "luccammiranda@gmail.com",
             "telephone": "+55-37-99824-6294",
@@ -207,8 +235,6 @@
 
   <body>
     <div id="root"></div>
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
