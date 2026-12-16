@@ -165,7 +165,14 @@ const Services = () => {
             </h3>
             <p className="text-[15px] text-[#475467] dark:text-slate-300 leading-relaxed">
               Os valores acima são referência para você ter uma noção. O orçamento é gratuito e eu
-              confirmo o valor final com você antes de começar, sem surpresa depois.
+              confirmo o valor final com você antes de começar, sem surpresa depois.{' '}
+              <Link
+                to="/quanto-custa-criar-um-site"
+                className="font-semibold text-[#123c69] dark:text-sky-400 hover:underline inline-flex items-center gap-1"
+              >
+                Quanto custa criar um site?
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
             </p>
           </div>
           <a

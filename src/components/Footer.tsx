@@ -67,6 +67,14 @@ const Footer = () => {
                   Sites em Divinópolis
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/quanto-custa-criar-um-site"
+                  className="hover:text-white transition-colors"
+                >
+                  Quanto custa um site?
+                </Link>
+              </li>
             </ul>
           </div>
 

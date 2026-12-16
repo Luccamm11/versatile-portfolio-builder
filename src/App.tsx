@@ -11,6 +11,7 @@ const Index = lazy(() => import("./pages/Index"));
 const LandingPage = lazy(() => import("./pages/LandingPage"));
 const WebsiteCreationPage = lazy(() => import("./pages/WebsiteCreationPage"));
 const EcommercePage = lazy(() => import("./pages/EcommercePage"));
+const PricingPage = lazy(() => import("./pages/PricingPage"));
 const AutomationPage = lazy(() => import("./pages/AutomationPage"));
 const AutomationExamplesPage = lazy(() => import("./pages/AutomationExamplesPage"));
 const LocalDivinopolisPage = lazy(() => import("./pages/LocalDivinopolisPage"));
@@ -31,6 +32,7 @@ const App = () => (
               <Route path="/landing-page" element={<LandingPage />} />
               <Route path="/criacao-de-sites" element={<WebsiteCreationPage />} />
               <Route path="/loja-virtual" element={<EcommercePage />} />
+              <Route path="/quanto-custa-criar-um-site" element={<PricingPage />} />
               <Route path="/automacao" element={<AutomationPage />} />
               <Route path="/automacao/exemplos" element={<AutomationExamplesPage />} />
               <Route path="/criacao-de-sites-divinopolis" element={<LocalDivinopolisPage />} />
