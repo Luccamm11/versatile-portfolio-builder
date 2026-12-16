@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import {
   Accordion,
@@ -9,49 +10,25 @@ import { getWhatsAppUrl, WHATSAPP_MESSAGES, trackEvent } from '@/lib/whatsapp';
 
 const faqs = [
   {
-    question: 'Quanto custa um site?',
+    question: 'Quanto custa criar um site?',
     answer:
-      'Landing page sai por R$ 297, em pagamento único e sem mensalidade. Site profissional a partir de R$ 645, também sem mensalidade. Loja virtual a partir de R$ 1.200, com mensalidade conforme o projeto. São valores de referência para você ter uma noção: o orçamento é gratuito e eu confirmo o valor final com você antes de começar, sem surpresa depois.',
+      'Landing page R$ 297, site a partir de R$ 645, loja a partir de R$ 1.200; orçamento gratuito e valor fechado antes de começar.',
+    link: { to: '/quanto-custa-criar-um-site', label: 'Ver comparativo de preços' },
   },
   {
-    question: 'Quanto tempo leva para ficar pronto?',
+    question: 'Em quanto tempo fica pronto?',
     answer:
-      'A landing page fica pronta em menos de 24 horas a partir da aprovação e do material em mãos (logo, fotos e informações). Site profissional e loja virtual têm prazo fechado na proposta, conforme o tamanho do projeto.',
+      'Landing em menos de 24h após aprovação e material; site/loja com prazo no orçamento.',
   },
   {
-    question: 'Preciso já ter textos e fotos?',
+    question: 'Preciso já ter logo e fotos?',
     answer:
-      'Não precisa ter tudo pronto. Eu te ajudo a organizar o essencial: serviços, diferenciais, fotos, localização e formas de contato. Se faltar algo, indicamos o caminho mais simples para completar.',
+      'Se tiver, adianta; textos curtos organizo com você; logo do zero/foto à parte, combinado antes.',
   },
   {
-    question: 'O site aparece no Google?',
+    question: 'Você atende só Divinópolis?',
     answer:
-      'Eu entrego a estrutura preparada para o Google entender seu negócio, seus serviços e sua região. Aparecer nas buscas também depende de concorrência, avaliações, conteúdo e tempo de indexação, então não prometo posição garantida.',
-  },
-  {
-    question: 'Você faz site para o meu tipo de negócio?',
-    answer:
-      'Sim. Desenvolvo sites para qualquer tipo de negócio — de profissionais autônomos e comércios a empresas de serviços, indústrias e operações digitais. Me conte o objetivo e eu indico o melhor formato.',
-  },
-  {
-    question: 'Posso pedir alterações depois?',
-    answer:
-      'Sim. A proposta define as revisões durante a criação e como funcionam ajustes depois da publicação. Também posso oferecer manutenção para atualizações recorrentes.',
-  },
-  {
-    question: 'Domínio e hospedagem estão incluídos?',
-    answer:
-      'A hospedagem já está incluída no projeto. Para o domínio, você tem duas opções: a gratuita, usando um endereço como suaempresa.luccam.com.br, ou um domínio próprio como suaempresa.com.br, que é pago à parte e fica registrado no seu nome.',
-  },
-  {
-    question: 'Você também faz automação e IA?',
-    answer:
-      'Sim. Depois que a presença online está organizada, posso automatizar tarefas repetitivas e criar assistentes para atendimento, organização e relatórios. A gente começa pelo problema que mais toma seu tempo.',
-  },
-  {
-    question: 'Como começo?',
-    answer:
-      'Chama no WhatsApp e me conta o que você vende, para quem e o que espera do site. Eu respondo com os próximos passos e, se fizer sentido, uma proposta sem compromisso.',
+      'Atendo Divinópolis, região e online todo o Brasil, todos os dias pelo WhatsApp.',
   },
 ];
 
@@ -104,6 +81,17 @@ const FAQ = () => {
                   </AccordionTrigger>
                   <AccordionContent className="text-[15.5px] leading-[1.65] text-[#475467] dark:text-slate-300 pb-5">
                     {faq.answer}
+                    {faq.link && (
+                      <>
+                        {' '}
+                        <Link
+                          to={faq.link.to}
+                          className="font-semibold text-[#123c69] dark:text-sky-400 underline"
+                        >
+                          {faq.link.label}
+                        </Link>
+                      </>
+                    )}
                   </AccordionContent>
                 </AccordionItem>
               ))}

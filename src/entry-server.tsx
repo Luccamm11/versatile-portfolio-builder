@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from './components/ThemeProvider';
 import Index from './pages/Index';
 import LandingPage from './pages/LandingPage';
+import LawyersLandingPage from './pages/LawyersLandingPage';
 import WebsiteCreationPage from './pages/WebsiteCreationPage';
 import EcommercePage from './pages/EcommercePage';
 import PricingPage from './pages/PricingPage';
@@ -26,6 +27,7 @@ export function render(url: string): string {
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/landing-page" element={<LandingPage />} />
+              <Route path="/landing-page-para-advogados" element={<LawyersLandingPage />} />
               <Route path="/criacao-de-sites" element={<WebsiteCreationPage />} />
               <Route path="/loja-virtual" element={<EcommercePage />} />
               <Route path="/quanto-custa-criar-um-site" element={<PricingPage />} />

@@ -15,20 +15,63 @@ import { trackEvent } from '@/lib/whatsapp';
 const WHATSAPP_LOJA_URL =
   'https://wa.me/5537998246294?text=Ol%C3%A1%2C%20Lucca!%20Quero%20uma%20loja%20virtual%20para%20minha%20empresa.%20Pode%20me%20explicar%20como%20funciona%3F';
 
+const lojaSteps = [
+  {
+    number: '01',
+    title: 'Escolher produtos e fotos',
+    description:
+      'Você separa os produtos principais, fotos, nomes e preços para montar a vitrine inicial.',
+  },
+  {
+    number: '02',
+    title: 'Catálogo organizado',
+    description:
+      'Eu monto a loja com categorias, páginas de produto e busca clara — pronta pra vender.',
+  },
+  {
+    number: '03',
+    title: 'Forma de pedido e pagamento',
+    description:
+      'Configuramos carrinho, cálculo de entrega ou retirada e pagamento online ou pedido pelo WhatsApp.',
+  },
+  {
+    number: '04',
+    title: 'WhatsApp e divulgação',
+    description:
+      'Botão de WhatsApp integrado e estrutura preparada para divulgar no Google e no Instagram.',
+  },
+];
+
 const faqs = [
   {
-    question: 'Preciso ter muitos produtos para começar?',
-    answer: 'Não. Dá para começar com os produtos principais e crescer o catálogo depois.',
+    question: 'Quanto custa abrir uma loja virtual?',
+    answer:
+      'A partir de R$ 1.200, com mensalidade conforme o projeto. É um valor de referência: o orçamento é gratuito e o valor final é fechado antes de começar.',
   },
   {
-    question: 'Você cadastra os produtos?',
+    question: 'Tem mensalidade?',
     answer:
-      'O cadastro inicial entra conforme a proposta, a partir do material que você envia (fotos, nomes e preços). Eu te ensino a operar a loja no dia a dia.',
+      'Sim, conforme o projeto (plataforma, recursos e suporte). Tudo é combinado de forma clara no orçamento antes de começar.',
   },
   {
-    question: 'A loja aparece no Google?',
+    question: 'O que preciso pra começar?',
     answer:
-      'A estrutura é preparada para buscas, com título e descrição por página. Posição no Google ninguém garante; ela cresce com catálogo, avaliações e divulgação.',
+      'Os produtos principais com fotos, nomes, preços e formas de entrega e pagamento. Não precisa ter tudo perfeito: a gente organiza o essencial junto.',
+  },
+  {
+    question: 'Dá pra vender sem estoque?',
+    answer:
+      'Sim. Dá pra começar vendendo sob encomenda ou com fornecedor, combinando o prazo de envio com clareza para o cliente. A loja organiza o catálogo e o pedido pelo WhatsApp.',
+  },
+  {
+    question: 'Como recebo os pedidos?',
+    answer:
+      'Conforme o projeto, você acompanha no painel da loja e também pode receber o pedido organizado direto no WhatsApp.',
+  },
+  {
+    question: 'Em quanto tempo fica pronta?',
+    answer:
+      'O prazo é definido no orçamento, antes de começar, conforme o tamanho do catálogo e os recursos escolhidos.',
   },
 ];
 
@@ -36,9 +79,10 @@ const EcommercePage = () => {
   usePageSeo({
     title: 'Loja Virtual para Empresas a partir de R$ 1.200 | Lucca Miranda',
     description:
-      'Criação de loja virtual para sua empresa vender online com catálogo organizado, pagamento e contato pelo WhatsApp. A partir de R$ 1.200, orçamento gratuito.',
+      'Como montar uma loja virtual passo a passo e quanto custa: a partir de R$ 1.200, mensalidade conforme o projeto. Catálogo organizado, pagamento e WhatsApp; orçamento gratuito.',
     ogTitle: 'Loja Virtual para Empresas a partir de R$ 1.200 | Lucca Miranda',
-    ogDescription: 'Loja virtual profissional para vender online sem depender só do Instagram.',
+    ogDescription:
+      'Como montar uma loja virtual passo a passo, a partir de R$ 1.200. Catálogo organizado, pagamento e contato pelo WhatsApp.',
     canonicalPath: '/loja-virtual',
   });
 
@@ -81,7 +125,7 @@ const EcommercePage = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', { location: 'loja_page_hero' })}
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base shadow-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base shadow-sm transition-colors"
                 >
                   <MessageCircle size={20} aria-hidden="true" />
                   Pedir orçamento de loja virtual
@@ -98,47 +142,121 @@ const EcommercePage = () => {
         </section>
 
         <section className="section-padding bg-white dark:bg-slate-900/40 border-y border-[#d0d5dd]/70 dark:border-slate-800">
-          <div className="container-page grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-3">
-              <h2 className="text-xl font-bold text-[#101828] dark:text-white">Para quem é</h2>
-              <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
-                Para empresas que querem vender pela internet com vitrine própria: o cliente encontra
-                o produto no Google ou pelo link que você divulga, vê foto, preço e descrição, e
-                compra ou chama no WhatsApp sem você precisar responder tudo na mão.
-              </p>
+          <div className="container-page space-y-12">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-3">
+                <h2 className="text-xl font-bold text-[#101828] dark:text-white">Para quem é</h2>
+                <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                  Para empresas que querem vender pela internet com vitrine própria: o cliente
+                  encontra o produto no Google ou pelo link que você divulga, vê foto, preço e
+                  descrição, e compra ou chama no WhatsApp sem você precisar responder tudo na mão.
+                </p>
+              </div>
+
+              <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-3">
+                <h2 className="text-xl font-bold text-[#101828] dark:text-white">
+                  O que pode entrar na sua loja
+                </h2>
+                <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                  Catálogo com categorias, página de produto, carrinho, pagamento online (Pix e
+                  cartão), cálculo de entrega ou retirada, botão de WhatsApp e painel para você
+                  acompanhar pedidos. O escopo exato é fechado na proposta, conforme o tamanho da
+                  loja.
+                </p>
+              </div>
+
+              <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 space-y-3">
+                <h2 className="text-xl font-bold text-[#101828] dark:text-white">Investimento</h2>
+                <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                  Loja virtual a partir de R$ 1.200, com mensalidade conforme o projeto (plataforma e
+                  suporte). Valor de referência: orçamento gratuito e valor final confirmado antes
+                  de começar. Se hoje você vende só pela conversa, um{' '}
+                  <Link
+                    to="/criacao-de-sites"
+                    className="font-semibold text-[#123c69] dark:text-sky-400 underline"
+                  >
+                    site profissional
+                  </Link>{' '}
+                  ou{' '}
+                  <Link
+                    to="/landing-page"
+                    className="font-semibold text-[#123c69] dark:text-sky-400 underline"
+                  >
+                    landing page
+                  </Link>{' '}
+                  pode ser o primeiro passo.
+                </p>
+              </div>
             </div>
 
-            <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-3">
+            <div>
+              <div className="max-w-3xl mb-8">
+                <h2 className="text-[28px] md:text-[36px] leading-[1.15] font-bold text-[#101828] dark:text-white mb-3">
+                  Como montar uma loja virtual, passo a passo
+                </h2>
+                <p className="text-[16px] text-[#475467] dark:text-slate-300">
+                  Eu monto a loja e deixo pronta pra vender, sem você precisar lidar com a parte
+                  técnica.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {lojaSteps.map((step) => (
+                  <div
+                    key={step.number}
+                    className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-6"
+                  >
+                    <span className="text-2xl font-extrabold font-sora text-[#123c69] dark:text-sky-400 block mb-3">
+                      {step.number}
+                    </span>
+                    <h3 className="text-lg font-bold text-[#101828] dark:text-white mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-[15px] leading-[1.6] text-[#475467] dark:text-slate-300">
+                      {step.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-[#eef3f7] dark:bg-slate-950">
+          <div className="container-page grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-4">
               <h2 className="text-xl font-bold text-[#101828] dark:text-white">
-                O que pode entrar na sua loja
+                Quanto custa abrir uma loja virtual?
               </h2>
               <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
-                Catálogo com categorias, página de produto, carrinho, pagamento online (Pix e
-                cartão), cálculo de entrega ou retirada, botão de WhatsApp e painel para você
-                acompanhar pedidos. O escopo exato é fechado na proposta, conforme o tamanho da loja.
+                Aqui, a partir de R$ 1.200, com mensalidade conforme o projeto. O orçamento é
+                gratuito e o valor final é fechado antes de começar.
+              </p>
+              <Link
+                to="/quanto-custa-criar-um-site"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#123c69] dark:text-sky-400 hover:underline"
+              >
+                Ver todos os preços
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-3">
+              <h2 className="text-xl font-bold text-[#101828] dark:text-white">
+                Loja virtual sem estoque
+              </h2>
+              <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                Dá pra começar vendendo sob encomenda ou com fornecedor, combinando prazo claro com
+                o cliente. A loja organiza o catálogo e o pedido pelo WhatsApp.
               </p>
             </div>
 
-            <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 space-y-3">
-              <h2 className="text-xl font-bold text-[#101828] dark:text-white">Investimento</h2>
+            <div className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-3">
+              <h2 className="text-xl font-bold text-[#101828] dark:text-white">Pra quem serve</h2>
               <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
-                Loja virtual a partir de R$ 1.200, com mensalidade conforme o projeto (plataforma e
-                suporte). Valor de referência: orçamento gratuito e valor final confirmado antes de
-                começar. Se hoje você vende só pela conversa, um{' '}
-                <Link
-                  to="/criacao-de-sites"
-                  className="font-semibold text-[#123c69] dark:text-sky-400 underline"
-                >
-                  site profissional
-                </Link>{' '}
-                ou{' '}
-                <Link
-                  to="/landing-page"
-                  className="font-semibold text-[#123c69] dark:text-sky-400 underline"
-                >
-                  landing page
-                </Link>{' '}
-                pode ser o primeiro passo.
+                Lojas e empresas de todos os tipos e tamanhos que vendem produto e recebem pedido
+                pelo WhatsApp — de quem está começando a quem já vende no Instagram e quer vitrine
+                própria.
               </p>
             </div>
           </div>
@@ -152,7 +270,7 @@ const EcommercePage = () => {
                   Perguntas frequentes
                 </h2>
                 <p className="text-[16px] text-[#475467] dark:text-slate-300">
-                  Dúvidas comuns sobre como funciona a loja virtual.
+                  Dúvidas comuns sobre como montar e quanto custa uma loja virtual.
                 </p>
               </div>
 
@@ -191,7 +309,7 @@ const EcommercePage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { location: 'loja_page_bottom' })}
-                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
               >
                 <MessageCircle size={19} aria-hidden="true" />
                 Quero vender online
@@ -205,6 +323,12 @@ const EcommercePage = () => {
               </Link>
               <Link to="/landing-page" className="inline-flex items-center gap-1 hover:underline">
                 Landing page por R$ 297 <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/quanto-custa-criar-um-site"
+                className="inline-flex items-center gap-1 hover:underline"
+              >
+                Quanto custa criar um site? <ArrowRight size={14} aria-hidden="true" />
               </Link>
               <Link to="/#portfolio" className="inline-flex items-center gap-1 hover:underline">
                 Projetos entregues <ArrowRight size={14} aria-hidden="true" />

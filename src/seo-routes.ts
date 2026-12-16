@@ -111,74 +111,81 @@ const homeFaqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Quanto custa um site?',
+      name: 'Quanto custa criar um site?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Landing page sai por R$ 297, em pagamento único e sem mensalidade. Site profissional a partir de R$ 645, também sem mensalidade. Loja virtual a partir de R$ 1.200, com mensalidade conforme o projeto. São valores de referência para você ter uma noção: o orçamento é gratuito e eu confirmo o valor final com você antes de começar, sem surpresa depois.',
+        text: 'Landing page R$ 297, site a partir de R$ 645, loja a partir de R$ 1.200; orçamento gratuito e valor fechado antes de começar.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Quanto tempo leva para ficar pronto?',
+      name: 'Em quanto tempo fica pronto?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'A landing page fica pronta em menos de 24 horas a partir da aprovação e do material em mãos (logo, fotos e informações). Site profissional e loja virtual têm prazo fechado na proposta, conforme o tamanho do projeto.',
+        text: 'Landing em menos de 24h após aprovação e material; site/loja com prazo no orçamento.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Preciso já ter textos e fotos?',
+      name: 'Preciso já ter logo e fotos?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Não precisa ter tudo pronto. Eu te ajudo a organizar o essencial: serviços, diferenciais, fotos, localização e formas de contato. Se faltar algo, indicamos o caminho mais simples para completar.',
+        text: 'Se tiver, adianta; textos curtos organizo com você; logo do zero/foto à parte, combinado antes.',
       },
     },
     {
       '@type': 'Question',
-      name: 'O site aparece no Google?',
+      name: 'Você atende só Divinópolis?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Eu entrego a estrutura preparada para o Google entender seu negócio, seus serviços e sua região. Aparecer nas buscas também depende de concorrência, avaliações, conteúdo e tempo de indexação, então não prometo posição garantida.',
+        text: 'Atendo Divinópolis, região e online todo o Brasil, todos os dias pelo WhatsApp.',
+      },
+    },
+  ],
+};
+
+const sitesFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Você atende só Divinópolis?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sou de Divinópolis/MG e atendo empresas daqui e da região, mas o trabalho é online: atendo todo o Brasil pelo WhatsApp.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Você faz site para o meu tipo de negócio?',
+      name: 'O que é necessário para montar um site?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sim. Desenvolvo sites para qualquer tipo de negócio — de profissionais autônomos e comércios a empresas de serviços, indústrias e operações digitais. Me conte o objetivo e eu indico o melhor formato.',
+        text: 'Logo, fotos, serviços, horário, localização e WhatsApp. O que faltar a gente organiza junto antes de começar.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Posso pedir alterações depois?',
+      name: 'Site feito com IA presta?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sim. A proposta define as revisões durante a criação e como funcionam ajustes depois da publicação. Também posso oferecer manutenção para atualizações recorrentes.',
+        text: 'Site genérico feito só com IA ou construtor automático costuma ter visual igual ao de todo mundo, texto genérico que não fala da empresa, estrutura que o Google não entende, endereço emprestado, ninguém pra ajustar quando quebra e zero estratégia pra gerar WhatsApp. IA é ferramenta; site profissional é o que aparece no Google, passa confiança e converte.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Domínio e hospedagem estão incluídos?',
+      name: 'O domínio fica no meu nome?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'A hospedagem já está incluída no projeto. Para o domínio, você tem duas opções: a gratuita, usando um endereço como suaempresa.luccam.com.br, ou um domínio próprio como suaempresa.com.br, que é pago à parte e fica registrado no seu nome.',
+        text: 'Você pode usar um endereço gratuito (suaempresa.luccam.com.br) ou domínio próprio (suaempresa.com.br), registrado no seu nome. Eu te oriento na escolha.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Você também faz automação e IA?',
+      name: 'E se eu precisar mudar algo depois?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sim. Depois que a presença online está organizada, posso automatizar tarefas repetitivas e criar assistentes para atendimento, organização e relatórios. A gente começa pelo problema que mais toma seu tempo.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Como começo?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Chama no WhatsApp e me conta o que você vende, para quem e o que espera do site. Eu respondo com os próximos passos e, se fizer sentido, uma proposta sem compromisso.',
+        text: 'Ajustes e evolução são combinados comigo conforme a necessidade, sem mensalidade obrigatória para manter o site no ar.',
       },
     },
   ],
@@ -286,6 +293,116 @@ const pricingFaqSchema = {
   ],
 };
 
+const lojaFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Quanto custa abrir uma loja virtual?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A partir de R$ 1.200, com mensalidade conforme o projeto. É um valor de referência: o orçamento é gratuito e o valor final é fechado antes de começar.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Tem mensalidade?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sim, conforme o projeto (plataforma, recursos e suporte). Tudo é combinado de forma clara no orçamento antes de começar.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'O que preciso pra começar?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Os produtos principais com fotos, nomes, preços e formas de entrega e pagamento. Não precisa ter tudo perfeito: a gente organiza o essencial junto.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Dá pra vender sem estoque?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sim. Dá pra começar vendendo sob encomenda ou com fornecedor, combinando o prazo de envio com clareza para o cliente. A loja organiza o catálogo e o pedido pelo WhatsApp.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Como recebo os pedidos?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Conforme o projeto, você acompanha no painel da loja e também pode receber o pedido organizado direto no WhatsApp.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Em quanto tempo fica pronta?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'O prazo é definido no orçamento, antes de começar, conforme o tamanho do catálogo e os recursos escolhidos.',
+      },
+    },
+  ],
+};
+
+const advogadosFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'O que é uma landing page para advogados?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'É uma página única e profissional para apresentar o advogado ou escritório, as áreas de atuação, o horário de atendimento e facilitar o contato pelo WhatsApp, com discrição e tom informativo.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'R$ 297 em pagamento único, sem mensalidade. Inclui domínio e hospedagem por minha conta e manutenção gratuita por 1 ano.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Qual o prazo de entrega?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Fica pronta em menos de 24 horas após a aprovação e o envio do material (logo, fotos e informações do escritório).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Preciso já ter logo e fotos?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Se você já tiver, adianta. Os textos curtos são organizados por mim a partir das informações que você enviar; criação de logo do zero e produção de fotos são combinadas à parte, antes de começar.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Atende minha cidade?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Atendo Divinópolis, região e todo o Brasil de forma online, todos os dias pelo WhatsApp.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'A página promete clientes ou resultado?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Não: ela organiza a apresentação e o contato do escritório de forma clara e profissional. Nenhum profissional sério promete resultado ou posição garantida.',
+      },
+    },
+  ],
+};
+
 export const SEO_ROUTES: RouteSeoConfig[] = [
   {
     path: '/',
@@ -312,6 +429,18 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     schemas: [organizationSchema, landingFaqSchema],
   },
   {
+    path: '/landing-page-para-advogados',
+    outFile: 'landing-page-para-advogados/index.html',
+    title: 'Landing Page para Advogados por R$ 297 | Lucca Miranda',
+    description:
+      'Landing page para advogados por R$ 297, pagamento único e sem mensalidade. Pronta em menos de 24h após aprovação e material, com tom sóbrio, áreas de atuação e WhatsApp.',
+    ogTitle: 'Landing Page para Advogados por R$ 297 | Lucca Miranda',
+    ogDescription:
+      'Página única, sóbria e informativa para apresentar seu escritório e facilitar o contato pelo WhatsApp. R$ 297 sem mensalidade.',
+    canonical: 'https://www.luccam.com.br/landing-page-para-advogados',
+    schemas: [organizationSchema, advogadosFaqSchema],
+  },
+  {
     path: '/criacao-de-sites',
     outFile: 'criacao-de-sites/index.html',
     title: 'Criação de Sites Profissionais para Empresas | Lucca Miranda',
@@ -321,18 +450,19 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     ogDescription:
       'Site profissional para sua empresa ser encontrada no Google, passar confiança e receber pedidos de orçamento pelo WhatsApp.',
     canonical: 'https://www.luccam.com.br/criacao-de-sites',
-    schemas: [organizationSchema],
+    schemas: [organizationSchema, sitesFaqSchema],
   },
   {
     path: '/loja-virtual',
     outFile: 'loja-virtual/index.html',
     title: 'Loja Virtual para Empresas a partir de R$ 1.200 | Lucca Miranda',
     description:
-      'Criação de loja virtual para sua empresa vender online com catálogo organizado, pagamento e contato pelo WhatsApp. A partir de R$ 1.200, orçamento gratuito.',
+      'Como montar uma loja virtual passo a passo e quanto custa: a partir de R$ 1.200, mensalidade conforme o projeto. Catálogo organizado, pagamento e WhatsApp; orçamento gratuito.',
     ogTitle: 'Loja Virtual para Empresas a partir de R$ 1.200 | Lucca Miranda',
-    ogDescription: 'Loja virtual profissional para vender online sem depender só do Instagram.',
+    ogDescription:
+      'Como montar uma loja virtual passo a passo, a partir de R$ 1.200. Catálogo organizado, pagamento e contato pelo WhatsApp.',
     canonical: 'https://www.luccam.com.br/loja-virtual',
-    schemas: [organizationSchema],
+    schemas: [organizationSchema, lojaFaqSchema],
   },
   {
     path: '/quanto-custa-criar-um-site',

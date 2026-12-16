@@ -9,6 +9,7 @@ import { ThemeProvider } from "./components/ThemeProvider";
 
 const Index = lazy(() => import("./pages/Index"));
 const LandingPage = lazy(() => import("./pages/LandingPage"));
+const LawyersLandingPage = lazy(() => import("./pages/LawyersLandingPage"));
 const WebsiteCreationPage = lazy(() => import("./pages/WebsiteCreationPage"));
 const EcommercePage = lazy(() => import("./pages/EcommercePage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
@@ -30,6 +31,7 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/landing-page" element={<LandingPage />} />
+              <Route path="/landing-page-para-advogados" element={<LawyersLandingPage />} />
               <Route path="/criacao-de-sites" element={<WebsiteCreationPage />} />
               <Route path="/loja-virtual" element={<EcommercePage />} />
               <Route path="/quanto-custa-criar-um-site" element={<PricingPage />} />

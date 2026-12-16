@@ -25,19 +25,19 @@ const highlights = [
 const steps = [
   {
     number: '01',
-    text: 'Conversa rápida no WhatsApp sobre o seu negócio e o que o site precisa mostrar.',
+    text: 'Conversa no WhatsApp sobre o seu negócio e o que o site precisa mostrar.',
   },
   {
     number: '02',
-    text: 'Proposta clara: o que está incluído, prazo e investimento, sem compromisso.',
+    text: 'Orçamento gratuito: proposta clara com o que está incluído, prazo e valor fechado.',
   },
   {
     number: '03',
-    text: 'Criação e revisão com você acompanhando.',
+    text: 'Envio do material (logo, fotos, serviços, horário, localização e WhatsApp).',
   },
   {
     number: '04',
-    text: 'Site no ar, com orientação para você usar e divulgar.',
+    text: 'Criação, revisão com você acompanhando e site no ar pronto para divulgar.',
   },
 ];
 
@@ -46,6 +46,16 @@ const faqs = [
     question: 'Você atende só Divinópolis?',
     answer:
       'Sou de Divinópolis/MG e atendo empresas daqui e da região, mas o trabalho é online: atendo todo o Brasil pelo WhatsApp.',
+  },
+  {
+    question: 'O que é necessário para montar um site?',
+    answer:
+      'Logo, fotos, serviços, horário, localização e WhatsApp. O que faltar a gente organiza junto antes de começar.',
+  },
+  {
+    question: 'Site feito com IA presta?',
+    answer:
+      'Site genérico feito só com IA ou construtor automático costuma ter visual igual ao de todo mundo, texto genérico que não fala da empresa, estrutura que o Google não entende, endereço emprestado, ninguém pra ajustar quando quebra e zero estratégia pra gerar WhatsApp. IA é ferramenta; site profissional é o que aparece no Google, passa confiança e converte.',
   },
   {
     question: 'O domínio fica no meu nome?',
@@ -109,7 +119,7 @@ const WebsiteCreationPage = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', { location: 'sites_page_hero' })}
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base shadow-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base shadow-sm transition-colors"
                 >
                   <MessageCircle size={20} aria-hidden="true" />
                   Pedir orçamento gratuito no WhatsApp
@@ -140,7 +150,7 @@ const WebsiteCreationPage = () => {
                     >
                       <Check
                         size={18}
-                        className="text-[#16a34a] shrink-0 mt-1"
+                        className="text-[#15803d] dark:text-green-400 shrink-0 mt-1"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -181,6 +191,42 @@ const WebsiteCreationPage = () => {
                 </div>
               </div>
             </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-3">
+                <h2 className="text-xl font-bold text-[#101828] dark:text-white">
+                  O que é necessário para montar um site
+                </h2>
+                <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                  Logo, fotos, serviços, horário, localização e WhatsApp. O que faltar a gente
+                  organiza junto — sem travar o projeto.
+                </p>
+              </div>
+
+              <div className="rounded-[20px] bg-[#f7f8fa] dark:bg-slate-950 border border-[#d0d5dd] dark:border-slate-800 p-7 space-y-3">
+                <h2 className="text-xl font-bold text-[#101828] dark:text-white">
+                  Site feito com IA presta?
+                </h2>
+                <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                  Site genérico feito só com IA ou construtor automático entrega visual igual ao de
+                  todo mundo, texto que não fala da sua empresa, estrutura que o Google não entende,
+                  endereço emprestado, ninguém pra ajustar quando quebra e zero estratégia pra gerar
+                  WhatsApp. IA é ferramenta; site profissional é o que aparece no Google, passa
+                  confiança e converte.
+                </p>
+              </div>
+
+              <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 space-y-3">
+                <h2 className="text-xl font-bold text-[#101828] dark:text-white">
+                  Por que ter um site se já tenho Instagram?
+                </h2>
+                <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
+                  Instagram é vitrine alugada; o site é endereço próprio que aparece no Google quando
+                  o cliente procura o serviço na cidade, com suas informações organizadas e contato
+                  direto no WhatsApp.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -188,7 +234,7 @@ const WebsiteCreationPage = () => {
           <div className="container-page">
             <div className="max-w-3xl mb-10">
               <h2 className="text-[28px] md:text-[36px] leading-[1.15] font-bold text-[#101828] dark:text-white">
-                Como funciona
+                Como funciona a criação do site
               </h2>
             </div>
 
@@ -257,7 +303,7 @@ const WebsiteCreationPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { location: 'sites_page_bottom' })}
-                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base transition-colors shrink-0 w-full md:w-auto"
               >
                 <MessageCircle size={19} aria-hidden="true" />
                 Pedir orçamento no WhatsApp
@@ -271,6 +317,12 @@ const WebsiteCreationPage = () => {
               </Link>
               <Link to="/loja-virtual" className="inline-flex items-center gap-1 hover:underline">
                 Loja virtual <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/quanto-custa-criar-um-site"
+                className="inline-flex items-center gap-1 hover:underline"
+              >
+                Quanto custa criar um site? <ArrowRight size={14} aria-hidden="true" />
               </Link>
               <Link
                 to="/criacao-de-sites-divinopolis"

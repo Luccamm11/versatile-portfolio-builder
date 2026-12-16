@@ -50,6 +50,14 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link
+                  to="/landing-page-para-advogados"
+                  className="hover:text-white transition-colors"
+                >
+                  Landing page para advogados
+                </Link>
+              </li>
+              <li>
                 <Link to="/loja-virtual" className="hover:text-white transition-colors">
                   Loja virtual
                 </Link>

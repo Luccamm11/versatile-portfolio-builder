@@ -402,6 +402,12 @@ const LandingPage = () => {
 
             <div className="pt-4 border-t border-[#d0d5dd]/70 dark:border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-[#123c69] dark:text-sky-400">
               <span className="text-[#475467] dark:text-slate-400">Veja também:</span>
+              <Link
+                to="/landing-page-para-advogados"
+                className="inline-flex items-center gap-1 hover:underline"
+              >
+                Landing page para advogados <ArrowRight size={14} aria-hidden="true" />
+              </Link>
               <Link to="/criacao-de-sites" className="inline-flex items-center gap-1 hover:underline">
                 Criação de sites profissionais <ArrowRight size={14} aria-hidden="true" />
               </Link>
