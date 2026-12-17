@@ -33,7 +33,11 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <Suspense fallback={<div className="min-h-screen bg-[#f7f8fa] dark:bg-slate-950" />}>
+          <Suspense
+            fallback={
+              <div className="min-h-screen bg-[#f7f8fa] dark:bg-slate-950 transition-colors duration-150" />
+            }
+          >
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/landing-page" element={<LandingPage />} />

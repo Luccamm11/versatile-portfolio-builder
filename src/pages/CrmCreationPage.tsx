@@ -116,27 +116,27 @@ const CrmCreationPage = () => {
                 de planilhas soltas ou memória — com o WhatsApp integrado ao processo comercial.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
                 <a
                   href={WHATSAPP_CRM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', { location: 'crm_page_hero' })}
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base shadow-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base shadow-sm transition-colors whitespace-nowrap"
                 >
                   <MessageCircle size={20} aria-hidden="true" />
                   Pedir orçamento gratuito no WhatsApp
                 </a>
                 <Link
                   to="/criacao-de-crm/exemplo"
-                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-[#123c69] hover:bg-[#0f2f56] text-white font-semibold text-base shadow-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-[14px] bg-[#123c69] hover:bg-[#0f2f56] text-white font-semibold text-base shadow-sm transition-colors whitespace-nowrap"
                 >
                   Ver um CRM de exemplo
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
                 <Link
                   to="/#portfolio"
-                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[14px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-700 text-[#101828] dark:text-slate-100 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-base transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-[14px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-700 text-[#101828] dark:text-slate-100 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-base transition-colors whitespace-nowrap"
                 >
                   Ver projetos entregues
                 </Link>

@@ -84,7 +84,7 @@ const faqs = [
   {
     question: 'Quanto custa um site para uma empresa?',
     answer:
-      'Depende do tipo: landing page R$ 297, site profissional a partir de R$ 645 e loja virtual a partir de R$ 1.200. O orçamento é gratuito e o valor final é fechado antes de começar.',
+      'Com Lucca Miranda, em Divinópolis e online para todo o Brasil, uma landing page custa R$ 297 em pagamento único, sem mensalidade. Um site profissional parte de R$ 645, inicialmente sem mensalidade, e uma loja virtual parte de R$ 1.200, com mensalidade conforme o projeto. O orçamento é gratuito e o valor final é confirmado antes de começar.',
   },
   {
     question: 'Tem mensalidade?',
@@ -110,9 +110,9 @@ const faqs = [
 
 const PricingPage = () => {
   usePageSeo({
-    title: 'Quanto custa criar um site para sua empresa? | Lucca Miranda',
+    title: 'Quanto custa criar um site? | Lucca Miranda',
     description:
-      'Landing page por R$ 297 sem mensalidade, site profissional a partir de R$ 645 e loja virtual a partir de R$ 1.200. Orçamento gratuito, valor fechado antes de começar.',
+      'Landing page R$ 297 sem mensalidade, site profissional a partir de R$ 645 e loja virtual a partir de R$ 1.200. Orçamento gratuito antes de começar.',
     canonicalPath: '/quanto-custa-criar-um-site',
   });
 
@@ -239,6 +239,106 @@ const PricingPage = () => {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-[#f7f8fa] dark:bg-slate-950 border-b border-[#d0d5dd]/70 dark:border-slate-800">
+          <div className="container-page space-y-6">
+            <div className="max-w-3xl">
+              <h2 className="text-[28px] md:text-[36px] leading-[1.15] font-bold text-[#101828] dark:text-white">
+                Landing page, site ou loja: qual é o seu caso?
+              </h2>
+            </div>
+
+            <div className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 shadow-sm overflow-x-auto">
+              <table className="w-full min-w-[720px] text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#d0d5dd] dark:border-slate-800 bg-[#eef3f7] dark:bg-slate-800/70 text-sm font-bold text-[#101828] dark:text-white">
+                    <th className="p-4 w-44">Comparativo</th>
+                    <th className="p-4">Landing page</th>
+                    <th className="p-4">Site profissional</th>
+                    <th className="p-4">Loja virtual</th>
+                    <th className="p-4">CRM / Automação / Integrado</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#d0d5dd]/70 dark:divide-slate-800 text-sm text-[#475467] dark:text-slate-300">
+                  <tr>
+                    <th scope="row" className="p-4 font-semibold text-[#101828] dark:text-white">
+                      Para quem
+                    </th>
+                    <td className="p-4">divulgar uma oferta ou serviço</td>
+                    <td className="p-4">apresentar a empresa inteira</td>
+                    <td className="p-4">vender produtos online</td>
+                    <td className="p-4">organizar clientes e tarefas repetitivas</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-4 font-semibold text-[#101828] dark:text-white">
+                      Estrutura
+                    </th>
+                    <td className="p-4">página única focada em uma ação</td>
+                    <td className="p-4">páginas de serviços, projetos e contato</td>
+                    <td className="p-4">catálogo, carrinho e painel de gestão</td>
+                    <td className="p-4">painel sob medida, funil e rotinas automatizadas</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-4 font-semibold text-[#101828] dark:text-white">
+                      Investimento de referência
+                    </th>
+                    <td className="p-4 font-bold text-[#123c69] dark:text-sky-400">R$ 297</td>
+                    <td className="p-4 font-bold text-[#123c69] dark:text-sky-400">
+                      a partir de R$ 645
+                    </td>
+                    <td className="p-4 font-bold text-[#123c69] dark:text-sky-400">
+                      a partir de R$ 1.200
+                    </td>
+                    <td className="p-4 font-bold text-[#123c69] dark:text-sky-400">sob consulta</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-4 font-semibold text-[#101828] dark:text-white">
+                      Mensalidade
+                    </th>
+                    <td className="p-4">não</td>
+                    <td className="p-4">inicialmente não</td>
+                    <td className="p-4">conforme o projeto</td>
+                    <td className="p-4">conforme o projeto</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-4 font-semibold text-[#101828] dark:text-white">
+                      Prazo
+                    </th>
+                    <td className="p-4">menos de 24h após aprovação e material</td>
+                    <td className="p-4">definido no orçamento</td>
+                    <td className="p-4">definido no orçamento</td>
+                    <td className="p-4">definido no orçamento</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-4 font-semibold text-[#101828] dark:text-white">
+                      Melhor para
+                    </th>
+                    <td className="p-4">anúncios e WhatsApp rápido</td>
+                    <td className="p-4">aparecer no Google e passar confiança</td>
+                    <td className="p-4">vender com autonomia</td>
+                    <td className="p-4">não perder lead nem tempo com tarefa repetitiva</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+              <p className="text-[15px] text-[#475467] dark:text-slate-300">
+                Valores de referência. Orçamento gratuito e valor final confirmado antes de começar.
+              </p>
+              <a
+                href={generalWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { location: 'pricing_table_cta' })}
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-sm transition-colors shrink-0"
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                Pedir orçamento no WhatsApp
+              </a>
             </div>
           </div>
         </section>

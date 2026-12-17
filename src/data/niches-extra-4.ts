@@ -502,7 +502,7 @@ export const EXTRA_NICHES_4: NicheData[] = [
     shortDescription:
       'Portfólio de portões, grades e estruturas metálicas com orçamento por medida no WhatsApp.',
     keywords: ['serralheria', 'serralherias', 'serralheiro', 'portao', 'grade', 'estrutura metalica', 'corrimao', 'solda'],
-    seoTitle: 'Site para Serralherias e Estruturas Metálicas | Lucca Miranda',
+    seoTitle: 'Site para Serralherias | Lucca Miranda',
     seoDescription:
       'Modelo de site para serralherias: portfólio de portões, grades e estruturas metálicas, orçamento por medida no WhatsApp, CRM e automação. Orçamento gratuito.',
     h1: 'Site para serralherias',
@@ -660,7 +660,7 @@ export const EXTRA_NICHES_4: NicheData[] = [
     shortDescription:
       'Atendimento claro para orçamento residencial/comercial, emergências e agendamento rápido.',
     keywords: ['eletricista', 'eletricistas', 'eletrica', 'instalacao eletrica', 'chuveiro', 'disjuntor', 'quadro eletrico'],
-    seoTitle: 'Site para Eletricistas Residenciais e Comerciais | Lucca Miranda',
+    seoTitle: 'Site para Eletricistas | Lucca Miranda',
     seoDescription:
       'Modelo de site para eletricistas: orçamento, atendimento de emergência e agendamento pelo WhatsApp, CRM e automação. Orçamento gratuito.',
     h1: 'Site para eletricistas',

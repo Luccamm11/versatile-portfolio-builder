@@ -12,7 +12,7 @@ const faqs = [
   {
     question: 'Quanto custa criar um site?',
     answer:
-      'Landing page R$ 297, site a partir de R$ 645, loja a partir de R$ 1.200; orçamento gratuito e valor fechado antes de começar.',
+      'Com Lucca Miranda, em Divinópolis e online para todo o Brasil, uma landing page custa R$ 297 em pagamento único, sem mensalidade. Um site profissional parte de R$ 645, inicialmente sem mensalidade, e uma loja virtual parte de R$ 1.200, com mensalidade conforme o projeto. O orçamento é gratuito e o valor final é confirmado antes de começar.',
     link: { to: '/quanto-custa-criar-um-site', label: 'Ver comparativo de preços' },
   },
   {

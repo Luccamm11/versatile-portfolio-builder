@@ -411,7 +411,7 @@ const CrmExamplePage = () => {
                             />
                             {item.name}
                           </span>
-                          <span className="text-xs font-bold text-[#475467] dark:text-slate-400">
+                          <span className="text-xs font-bold text-[#475467] dark:text-slate-400 whitespace-nowrap shrink-0">
                             {item.value} ({item.percent}%)
                           </span>
                         </li>
@@ -529,7 +529,11 @@ const CrmExamplePage = () => {
             )}
 
             {/* Tarefas e Orçamentos */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div
+              className={`grid grid-cols-1 gap-6 ${
+                activeTab === 'visao-geral' ? 'lg:grid-cols-2' : ''
+              }`}
+            >
               {(activeTab === 'visao-geral' || activeTab === 'follow-ups') && (
                 <div className="rounded-[20px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-6 md:p-7 shadow-sm space-y-4">
                   <div>

@@ -18,7 +18,7 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'venda',
       'lote',
     ],
-    seoTitle: 'Site para Imobiliárias com Vitrine de Imóveis | Lucca Miranda',
+    seoTitle: 'Site para Imobiliárias e Corretores | Lucca Miranda',
     seoDescription:
       'Modelo de site para imobiliárias e corretores: vitrine de imóveis com filtro, agendamento de visita no WhatsApp, CRM e automação. Orçamento gratuito.',
     h1: 'Site para imobiliárias',
@@ -106,7 +106,7 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'clareamento',
       'consultorio odontologico',
     ],
-    seoTitle: 'Site para Dentistas e Consultórios Odontológicos | Lucca Miranda',
+    seoTitle: 'Site para Dentistas e Consultórios | Lucca Miranda',
     seoDescription:
       'Modelo de site para dentistas: agendamento de avaliação, apresentação de tratamentos, CRM e automação sem promessa de resultado. Orçamento gratuito.',
     h1: 'Site para dentistas',
@@ -733,7 +733,7 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'reserva',
       'turismo',
     ],
-    seoTitle: 'Site para Hotéis e Pousadas com Reserva Direta | Lucca Miranda',
+    seoTitle: 'Site para Hotéis e Pousadas | Lucca Miranda',
     seoDescription:
       'Modelo de site para hotéis e pousadas: quartos, comodidades e reserva direta no WhatsApp sem comissão de plataforma, CRM e automação. Orçamento gratuito.',
     h1: 'Site para hotéis e pousadas',

@@ -44,6 +44,11 @@ const steps = [
 
 const faqs = [
   {
+    question: 'Já tenho Instagram, preciso de site?',
+    answer:
+      'Não é obrigatório, mas ajuda muito: o Instagram mostra o dia a dia, enquanto o cliente costuma pesquisar no Google antes de chamar e compara quem parece mais profissional. Um site próprio organiza serviços, preços de referência, localização e WhatsApp em um endereço só, sem depender do alcance de uma rede social.',
+  },
+  {
     question: 'Você atende só Divinópolis?',
     answer:
       'Sou de Divinópolis/MG e atendo empresas daqui e da região, mas o trabalho é online: atendo todo o Brasil pelo WhatsApp.',
@@ -72,10 +77,10 @@ const faqs = [
 
 const WebsiteCreationPage = () => {
   usePageSeo({
-    title: 'Criação de Sites Profissionais para Empresas | Lucca Miranda',
+    title: 'Criação de Sites Profissionais | Lucca Miranda',
     description:
-      'Criação de sites profissionais para empresas de todos os tipos e tamanhos, a partir de R$ 645 e sem mensalidade. Divinópolis/MG e atendimento online para todo o Brasil.',
-    ogTitle: 'Criação de Sites Profissionais para Empresas | Lucca Miranda',
+      'Criação de sites profissionais para empresas a partir de R$ 645 e sem mensalidade. Divinópolis/MG e atendimento online para todo o Brasil.',
+    ogTitle: 'Criação de Sites Profissionais | Lucca Miranda',
     ogDescription:
       'Site profissional para sua empresa ser encontrada no Google, passar confiança e receber pedidos de orçamento pelo WhatsApp.',
     canonicalPath: '/criacao-de-sites',
@@ -224,12 +229,13 @@ const WebsiteCreationPage = () => {
 
               <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 space-y-3">
                 <h2 className="text-xl font-bold text-[#101828] dark:text-white">
-                  Por que ter um site se já tenho Instagram?
+                  Já tenho Instagram, preciso de site?
                 </h2>
                 <p className="text-[15.5px] leading-[1.7] text-[#475467] dark:text-slate-300">
-                  Instagram é vitrine alugada; o site é endereço próprio que aparece no Google quando
-                  o cliente procura o serviço na cidade, com suas informações organizadas e contato
-                  direto no WhatsApp.
+                  Não é obrigatório, mas ajuda muito: o Instagram mostra o dia a dia, enquanto o
+                  cliente costuma pesquisar no Google antes de chamar e compara quem parece mais
+                  profissional. Um site próprio organiza serviços, preços de referência, localização
+                  e WhatsApp em um endereço só, sem depender do alcance de uma rede social.
                 </p>
               </div>
             </div>

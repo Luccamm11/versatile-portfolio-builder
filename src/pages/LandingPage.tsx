@@ -65,7 +65,7 @@ const faqs = [
   {
     question: 'Qual a diferença entre landing page e site?',
     answer:
-      'A landing page divulga uma oferta ou a empresa de forma direta, numa página só. O site completo apresenta a empresa inteira, com várias páginas de serviços e projetos.',
+      'Landing page é uma página única, focada em uma oferta e em gerar conversa no WhatsApp, ideal para anúncios e serviços específicos. Site profissional apresenta a empresa inteira, com serviços, projetos, dúvidas e contato, e trabalha para ser encontrado no Google. Quem está começando pode iniciar pela landing page e evoluir depois.',
   },
   {
     question: 'Quanto custa uma landing page?',
@@ -93,10 +93,10 @@ const LandingPage = () => {
   usePageSeo({
     title: 'Landing Page Profissional por R$ 297 | Lucca Miranda',
     description:
-      'O que é uma landing page, exemplos do que entra nela e quanto custa: R$ 297, pagamento único, sem mensalidade, pronta em menos de 24 horas após aprovação e material.',
+      'O que é landing page, exemplos do que entra nela e quanto custa: R$ 297, pagamento único, sem mensalidade, pronta em menos de 24h após aprovação.',
     ogTitle: 'Landing Page Profissional por R$ 297 | Lucca Miranda',
     ogDescription:
-      'O que é uma landing page, exemplos do que entra nela e quanto custa: R$ 297, pagamento único, sem mensalidade e manutenção gratuita por 1 ano.',
+      'O que é uma landing page, exemplos e quanto custa: R$ 297, pagamento único, sem mensalidade e manutenção gratuita por 1 ano.',
     canonicalPath: '/landing-page',
   });
 

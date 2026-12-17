@@ -137,7 +137,7 @@ const homeFaqSchema = {
       name: 'Quanto custa criar um site?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Landing page R$ 297, site a partir de R$ 645, loja a partir de R$ 1.200; orçamento gratuito e valor fechado antes de começar.',
+        text: 'Com Lucca Miranda, em Divinópolis e online para todo o Brasil, uma landing page custa R$ 297 em pagamento único, sem mensalidade. Um site profissional parte de R$ 645, inicialmente sem mensalidade, e uma loja virtual parte de R$ 1.200, com mensalidade conforme o projeto. O orçamento é gratuito e o valor final é confirmado antes de começar.',
       },
     },
     {
@@ -171,6 +171,14 @@ const sitesFaqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Já tenho Instagram, preciso de site?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Não é obrigatório, mas ajuda muito: o Instagram mostra o dia a dia, enquanto o cliente costuma pesquisar no Google antes de chamar e compara quem parece mais profissional. Um site próprio organiza serviços, preços de referência, localização e WhatsApp em um endereço só, sem depender do alcance de uma rede social.',
+      },
+    },
     {
       '@type': 'Question',
       name: 'Você atende só Divinópolis?',
@@ -231,7 +239,7 @@ const landingFaqSchema = {
       name: 'Qual a diferença entre landing page e site?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'A landing page divulga uma oferta ou a empresa de forma direta, numa página só. O site completo apresenta a empresa inteira, com várias páginas de serviços e projetos.',
+        text: 'Landing page é uma página única, focada em uma oferta e em gerar conversa no WhatsApp, ideal para anúncios e serviços específicos. Site profissional apresenta a empresa inteira, com serviços, projetos, dúvidas e contato, e trabalha para ser encontrado no Google. Quem está começando pode iniciar pela landing page e evoluir depois.',
       },
     },
     {
@@ -278,7 +286,7 @@ const pricingFaqSchema = {
       name: 'Quanto custa um site para uma empresa?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Depende do tipo: landing page R$ 297, site profissional a partir de R$ 645 e loja virtual a partir de R$ 1.200. O orçamento é gratuito e o valor final é fechado antes de começar.',
+        text: 'Com Lucca Miranda, em Divinópolis e online para todo o Brasil, uma landing page custa R$ 297 em pagamento único, sem mensalidade. Um site profissional parte de R$ 645, inicialmente sem mensalidade, e uma loja virtual parte de R$ 1.200, com mensalidade conforme o projeto. O orçamento é gratuito e o valor final é confirmado antes de começar.',
       },
     },
     {
@@ -320,6 +328,14 @@ const lojaFaqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Quanto custa uma loja virtual?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Uma loja virtual com Lucca Miranda parte de R$ 1.200, com mensalidade conforme o projeto, definida no orçamento gratuito antes de começar. O valor muda conforme catálogo, pagamento online, cadastro de produtos e integrações. A loja inclui vitrine organizada, pedido pelo WhatsApp ou pagamento online e painel para gerenciar produtos e clientes.',
+      },
+    },
     {
       '@type': 'Question',
       name: 'Quanto custa abrir uma loja virtual?',
@@ -573,7 +589,7 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     outFile: 'index.html',
     title: 'Lucca Miranda | Criação de Sites em Divinópolis e Brasil',
     description:
-      'Criação de sites profissionais, landing pages e lojas virtuais para empresas aparecerem no Google e receberem pedidos pelo WhatsApp. Divinópolis/MG e online para todo o Brasil.',
+      'Criação de sites profissionais, landing pages e lojas virtuais para aparecer no Google e receber pedidos no WhatsApp. Divinópolis/MG e todo o Brasil.',
     ogTitle: 'Lucca Miranda | Criação de Sites em Divinópolis e Brasil',
     ogDescription:
       'Sites profissionais para sua empresa ser encontrada no Google, passar confiança e receber contato pelo WhatsApp. Landing page por R$ 297.',
@@ -585,10 +601,10 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     outFile: 'landing-page/index.html',
     title: 'Landing Page Profissional por R$ 297 | Lucca Miranda',
     description:
-      'O que é uma landing page, exemplos do que entra nela e quanto custa: R$ 297, pagamento único, sem mensalidade, pronta em menos de 24 horas após aprovação e material.',
+      'O que é landing page, exemplos do que entra nela e quanto custa: R$ 297, pagamento único, sem mensalidade, pronta em menos de 24h após aprovação.',
     ogTitle: 'Landing Page Profissional por R$ 297 | Lucca Miranda',
     ogDescription:
-      'O que é uma landing page, exemplos do que entra nela e quanto custa: R$ 297, pagamento único, sem mensalidade e manutenção gratuita por 1 ano.',
+      'O que é uma landing page, exemplos e quanto custa: R$ 297, pagamento único, sem mensalidade e manutenção gratuita por 1 ano.',
     canonical: 'https://www.luccam.com.br/landing-page',
     schemas: [organizationSchema, landingFaqSchema],
   },
@@ -597,7 +613,7 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     outFile: 'landing-page-para-advogados/index.html',
     title: 'Landing Page para Advogados por R$ 297 | Lucca Miranda',
     description:
-      'Landing page para advogados por R$ 297, pagamento único e sem mensalidade. Pronta em menos de 24h após aprovação e material, com tom sóbrio, áreas de atuação e WhatsApp.',
+      'Landing page para advogados por R$ 297, pagamento único e sem mensalidade. Pronta em menos de 24h após aprovação, com tom sóbrio e WhatsApp.',
     ogTitle: 'Landing Page para Advogados por R$ 297 | Lucca Miranda',
     ogDescription:
       'Página única, sóbria e informativa para apresentar seu escritório e facilitar o contato pelo WhatsApp. R$ 297 sem mensalidade.',
@@ -607,10 +623,10 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
   {
     path: '/criacao-de-sites',
     outFile: 'criacao-de-sites/index.html',
-    title: 'Criação de Sites Profissionais para Empresas | Lucca Miranda',
+    title: 'Criação de Sites Profissionais | Lucca Miranda',
     description:
-      'Criação de sites profissionais para empresas de todos os tipos e tamanhos, a partir de R$ 645 e sem mensalidade. Divinópolis/MG e atendimento online para todo o Brasil.',
-    ogTitle: 'Criação de Sites Profissionais para Empresas | Lucca Miranda',
+      'Criação de sites profissionais para empresas a partir de R$ 645 e sem mensalidade. Divinópolis/MG e atendimento online para todo o Brasil.',
+    ogTitle: 'Criação de Sites Profissionais | Lucca Miranda',
     ogDescription:
       'Site profissional para sua empresa ser encontrada no Google, passar confiança e receber pedidos de orçamento pelo WhatsApp.',
     canonical: 'https://www.luccam.com.br/criacao-de-sites',
@@ -619,10 +635,10 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
   {
     path: '/loja-virtual',
     outFile: 'loja-virtual/index.html',
-    title: 'Loja Virtual para Empresas a partir de R$ 1.200 | Lucca Miranda',
+    title: 'Loja Virtual a partir de R$ 1.200 | Lucca Miranda',
     description:
-      'Como montar uma loja virtual passo a passo e quanto custa: a partir de R$ 1.200, mensalidade conforme o projeto. Catálogo organizado, pagamento e WhatsApp; orçamento gratuito.',
-    ogTitle: 'Loja Virtual para Empresas a partir de R$ 1.200 | Lucca Miranda',
+      'Como montar loja virtual passo a passo e quanto custa: a partir de R$ 1.200, catálogo organizado, pagamento e WhatsApp; orçamento gratuito.',
+    ogTitle: 'Loja Virtual a partir de R$ 1.200 | Lucca Miranda',
     ogDescription:
       'Como montar uma loja virtual passo a passo, a partir de R$ 1.200. Catálogo organizado, pagamento e contato pelo WhatsApp.',
     canonical: 'https://www.luccam.com.br/loja-virtual',
@@ -631,9 +647,9 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
   {
     path: '/quanto-custa-criar-um-site',
     outFile: 'quanto-custa-criar-um-site/index.html',
-    title: 'Quanto custa criar um site para sua empresa? | Lucca Miranda',
+    title: 'Quanto custa criar um site? | Lucca Miranda',
     description:
-      'Landing page por R$ 297 sem mensalidade, site profissional a partir de R$ 645 e loja virtual a partir de R$ 1.200. Orçamento gratuito, valor fechado antes de começar.',
+      'Landing page R$ 297 sem mensalidade, site profissional a partir de R$ 645 e loja virtual a partir de R$ 1.200. Orçamento gratuito antes de começar.',
     canonical: 'https://www.luccam.com.br/quanto-custa-criar-um-site',
     schemas: [organizationSchema, pricingFaqSchema],
   },
@@ -712,7 +728,7 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     outFile: 'automacao/index.html',
     title: 'Automação para Empresas | Lucca Miranda',
     description:
-      'Automação de tarefas repetitivas para empresas: posts em redes sociais, conferência de formulários, organização de leads, relatórios, lembretes, follow-ups, cobranças gentis e atendimento. Orçamento gratuito.',
+      'Automação de tarefas repetitivas: posts, conferência de formulários, leads, relatórios, lembretes, follow-ups, cobranças gentis e atendimento.',
     canonical: 'https://www.luccam.com.br/automacao',
     schemas: [organizationSchema, automationFaqSchema],
   },
@@ -730,7 +746,7 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     outFile: 'site-crm-automacao-integrado/index.html',
     title: 'Site, CRM e Automação Integrados | Lucca Miranda',
     description:
-      'Serviço completo e sob medida: site profissional para atrair no Google, CRM para organizar leads e orçamentos e automação para cuidar do retorno. Orçamento gratuito.',
+      'Serviço completo sob medida: site para atrair no Google, CRM para organizar leads e orçamentos e automação para cuidar do retorno. Orçamento gratuito.',
     ogTitle: 'Site, CRM e Automação Integrados | Lucca Miranda',
     ogDescription:
       'O site atrai e recebe o cliente, o CRM organiza quem chegou e a automação cuida do retorno. Um sistema só para a operação da sua empresa.',

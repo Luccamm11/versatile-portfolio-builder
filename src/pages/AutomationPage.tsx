@@ -121,7 +121,7 @@ const AutomationPage = () => {
   usePageSeo({
     title: 'Automação para Empresas | Lucca Miranda',
     description:
-      'Automação de tarefas repetitivas para empresas: posts em redes sociais, conferência de formulários, organização de leads, relatórios, lembretes, follow-ups, cobranças gentis e atendimento. Orçamento gratuito.',
+      'Automação de tarefas repetitivas: posts, conferência de formulários, leads, relatórios, lembretes, follow-ups, cobranças gentis e atendimento.',
     canonicalPath: '/automacao',
   });
 

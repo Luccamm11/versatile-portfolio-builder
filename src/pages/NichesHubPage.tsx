@@ -114,9 +114,11 @@ const NichesHubPage = () => {
                 ))}
               </div>
             ) : (
-              <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-8 max-w-2xl space-y-4">
+              <div className="rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-800 p-8 max-w-2xl mx-auto text-center flex flex-col items-center space-y-4">
                 <h2 className="text-2xl font-bold text-[#101828] dark:text-white">
-                  Não encontrou seu ramo listado?
+                  {query.trim()
+                    ? `Nenhum nicho encontrado para "${query.trim()}"`
+                    : 'Não encontrou seu ramo listado?'}
                 </h2>
                 <p className="text-[15.5px] leading-[1.65] text-[#475467] dark:text-slate-300">
                   Eu crio sites, landing pages, lojas virtuais, CRM e automações para empresas de

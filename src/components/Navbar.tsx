@@ -61,20 +61,21 @@ const Navbar = () => {
           : 'py-4 bg-white/85 dark:bg-slate-950/85 backdrop-blur-sm border-b border-transparent'
       }`}
     >
-      <div className="container-page flex justify-between items-center gap-4">
-        <a
-          href="/#home"
-          className="text-lg md:text-xl font-bold text-[#123c69] dark:text-white font-sora tracking-tight flex items-center gap-2.5 shrink-0"
+      <div className="container-page flex justify-between items-center gap-2 sm:gap-4">
+        <Link
+          to="/#home"
+          onClick={() => handleHashClick('/#home')}
+          className="text-[15px] min-[400px]:text-lg md:text-xl font-bold text-[#123c69] dark:text-white font-sora tracking-tight flex items-center gap-2 sm:gap-2.5 min-w-0 shrink"
         >
           <img
             src="/images/logo-nova.webp"
             alt="Logo Lucca Miranda"
             width={36}
             height={36}
-            className="h-9 w-9 rounded-lg object-cover border border-[#d0d5dd]/70 dark:border-slate-700"
+            className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg object-cover border border-[#d0d5dd]/70 dark:border-slate-700 shrink-0"
           />
-          <span>Lucca Miranda</span>
-        </a>
+          <span className="truncate">Lucca Miranda</span>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
@@ -112,16 +113,17 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Actions */}
-        <div className="flex lg:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Pedir orçamento no WhatsApp"
             onClick={() => trackEvent('whatsapp_click', { location: 'header_mobile' })}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-[12px] bg-[#15803d] hover:bg-[#166534] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-11 min-[431px]:w-auto min-[431px]:px-3.5 rounded-[12px] bg-[#15803d] hover:bg-[#166534] text-white text-sm font-semibold transition-colors"
           >
-            <MessageCircle size={16} aria-hidden="true" />
-            <span>WhatsApp</span>
+            <MessageCircle size={18} aria-hidden="true" />
+            <span className="hidden min-[431px]:inline">WhatsApp</span>
           </a>
           <ModeToggle />
           <button
@@ -129,7 +131,7 @@ const Navbar = () => {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={isOpen}
-            className="inline-flex items-center justify-center h-11 w-11 rounded-xl text-[#101828] dark:text-slate-200 hover:bg-[#eef3f7] dark:hover:bg-slate-800 transition-colors"
+            className="inline-flex items-center justify-center h-11 w-11 rounded-xl text-[#101828] dark:text-slate-200 hover:bg-[#eef3f7] dark:hover:bg-slate-800 transition-colors shrink-0"
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>

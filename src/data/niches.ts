@@ -552,30 +552,69 @@ function levenshtein(a: string, b: string): number {
   return dp[m][n];
 }
 
+export const ALPHABETICAL_NICHES: NicheData[] = [...NICHES].sort((a, b) =>
+  a.name.localeCompare(b.name, 'pt-BR')
+);
+
+function scoreTokenMatch(token: string, niche: NicheData): number {
+  const name = normalizeSearchText(niche.name);
+  const slug = normalizeSearchText(niche.slug);
+  const keywords = niche.keywords.map(normalizeSearchText);
+
+  let best = 0;
+
+  // Name / slug exact or prefix match
+  if (name === token || slug === token) return 100;
+  if (name.startsWith(token) || slug.startsWith(token)) best = Math.max(best, 90);
+  else if (name.includes(token) || token.includes(name)) best = Math.max(best, 75);
+
+  // Fuzzy match on name words (e.g. "pizaria" -> "pizzarias")
+  if (token.length >= 4) {
+    const maxDist = token.length >= 7 ? 2 : 1;
+    for (const word of name.split(' ')) {
+      const dist = levenshtein(token, word);
+      if (dist <= maxDist) {
+        best = Math.max(best, 85 - dist * 10);
+      }
+      if (word.length >= 4 && Math.abs(word.length - token.length) <= 2) {
+        const prefixDist = levenshtein(token, word.slice(0, token.length + 1));
+        if (prefixDist <= 1) best = Math.max(best, 80);
+      }
+    }
+  }
+
+  // Keyword match (lower priority than primary name/slug match)
+  for (const kw of keywords) {
+    if (kw === token) best = Math.max(best, 50);
+    else if (kw.includes(token) || token.includes(kw)) best = Math.max(best, 35);
+    else if (token.length >= 4) {
+      const maxDist = token.length >= 7 ? 2 : 1;
+      const dist = levenshtein(token, kw);
+      if (dist <= maxDist) best = Math.max(best, 30 - dist * 5);
+    }
+  }
+
+  return best;
+}
+
 export function searchNiches(query: string): NicheData[] {
   const normalizedQuery = normalizeSearchText(query);
-  if (!normalizedQuery) return NICHES;
+  if (!normalizedQuery) return ALPHABETICAL_NICHES;
 
   const tokens = normalizedQuery.split(' ').filter(Boolean);
 
-  return NICHES.filter((niche) => {
-    const searchableTerms = [
-      normalizeSearchText(niche.name),
-      normalizeSearchText(niche.slug),
-      ...niche.keywords.map(normalizeSearchText),
-    ];
-
-    return tokens.every((token) =>
-      searchableTerms.some((term) => {
-        if (term.includes(token) || token.includes(term)) return true;
-        if (token.length >= 4) {
-          const maxDistance = token.length >= 7 ? 2 : 1;
-          return levenshtein(token, term) <= maxDistance;
-        }
-        return false;
-      })
-    );
-  });
+  return ALPHABETICAL_NICHES.map((niche) => {
+    const scores = tokens.map((t) => scoreTokenMatch(t, niche));
+    const matchedAll = scores.every((s) => s > 0);
+    const totalScore = matchedAll ? scores.reduce((acc, s) => acc + s, 0) : 0;
+    return { niche, totalScore };
+  })
+    .filter((item) => item.totalScore > 0)
+    .sort((a, b) => {
+      if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+      return a.niche.name.localeCompare(b.niche.name, 'pt-BR');
+    })
+    .map((item) => item.niche);
 }
 
 export function getNicheBySlug(slug: string): NicheData | undefined {

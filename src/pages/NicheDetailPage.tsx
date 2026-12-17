@@ -87,7 +87,7 @@ const NicheDetailPage = ({ slug }: NicheDetailPageProps) => {
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
                 <a
                   href={whatsappUrl}
                   target="_blank"
@@ -95,7 +95,7 @@ const NicheDetailPage = ({ slug }: NicheDetailPageProps) => {
                   onClick={() =>
                     trackEvent('whatsapp_click', { location: `niche_${niche.slug}_hero` })
                   }
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base shadow-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 rounded-[14px] bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-base shadow-sm transition-colors whitespace-nowrap"
                 >
                   <MessageCircle size={20} aria-hidden="true" />
                   Pedir orçamento gratuito no WhatsApp
@@ -103,7 +103,7 @@ const NicheDetailPage = ({ slug }: NicheDetailPageProps) => {
                 {niche.extraLink && (
                   <Link
                     to={niche.extraLink.to}
-                    className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-[14px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-700 text-[#123c69] dark:text-sky-400 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-sm transition-colors"
+                    className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-[14px] bg-white dark:bg-slate-900 border border-[#d0d5dd] dark:border-slate-700 text-[#123c69] dark:text-sky-400 hover:bg-[#eef3f7] dark:hover:bg-slate-800 font-semibold text-sm transition-colors whitespace-nowrap"
                   >
                     {niche.extraLink.label}
                     <ArrowRight size={15} aria-hidden="true" />

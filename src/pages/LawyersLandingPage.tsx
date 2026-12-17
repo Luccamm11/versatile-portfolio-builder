@@ -61,7 +61,7 @@ const LawyersLandingPage = () => {
   usePageSeo({
     title: 'Landing Page para Advogados por R$ 297 | Lucca Miranda',
     description:
-      'Landing page para advogados por R$ 297, pagamento único e sem mensalidade. Pronta em menos de 24h após aprovação e material, com tom sóbrio, áreas de atuação e WhatsApp.',
+      'Landing page para advogados por R$ 297, pagamento único e sem mensalidade. Pronta em menos de 24h após aprovação, com tom sóbrio e WhatsApp.',
     ogTitle: 'Landing Page para Advogados por R$ 297 | Lucca Miranda',
     ogDescription:
       'Página única, sóbria e informativa para apresentar seu escritório e facilitar o contato pelo WhatsApp. R$ 297 sem mensalidade.',

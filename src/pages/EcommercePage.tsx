@@ -45,6 +45,11 @@ const lojaSteps = [
 
 const faqs = [
   {
+    question: 'Quanto custa uma loja virtual?',
+    answer:
+      'Uma loja virtual com Lucca Miranda parte de R$ 1.200, com mensalidade conforme o projeto, definida no orçamento gratuito antes de começar. O valor muda conforme catálogo, pagamento online, cadastro de produtos e integrações. A loja inclui vitrine organizada, pedido pelo WhatsApp ou pagamento online e painel para gerenciar produtos e clientes.',
+  },
+  {
     question: 'Quanto custa abrir uma loja virtual?',
     answer:
       'A partir de R$ 1.200, com mensalidade conforme o projeto. É um valor de referência: o orçamento é gratuito e o valor final é fechado antes de começar.',
@@ -78,10 +83,10 @@ const faqs = [
 
 const EcommercePage = () => {
   usePageSeo({
-    title: 'Loja Virtual para Empresas a partir de R$ 1.200 | Lucca Miranda',
+    title: 'Loja Virtual a partir de R$ 1.200 | Lucca Miranda',
     description:
-      'Como montar uma loja virtual passo a passo e quanto custa: a partir de R$ 1.200, mensalidade conforme o projeto. Catálogo organizado, pagamento e WhatsApp; orçamento gratuito.',
-    ogTitle: 'Loja Virtual para Empresas a partir de R$ 1.200 | Lucca Miranda',
+      'Como montar loja virtual passo a passo e quanto custa: a partir de R$ 1.200, catálogo organizado, pagamento e WhatsApp; orçamento gratuito.',
+    ogTitle: 'Loja Virtual a partir de R$ 1.200 | Lucca Miranda',
     ogDescription:
       'Como montar uma loja virtual passo a passo, a partir de R$ 1.200. Catálogo organizado, pagamento e contato pelo WhatsApp.',
     canonicalPath: '/loja-virtual',

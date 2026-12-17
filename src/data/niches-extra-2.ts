@@ -384,7 +384,7 @@ export const EXTRA_NICHES_2: NicheData[] = [
     ],
     seoTitle: 'Site para Psicólogos e Psicoterapia | Lucca Miranda',
     seoDescription:
-      'Modelo de site para psicólogos: agendamento sigiloso, atendimento online e presencial, apresentação ética sem promessa de cura, CRM e automação. Orçamento gratuito.',
+      'Modelo de site para psicólogos: agendamento sigiloso, atendimento online e presencial, tom ético sem promessa de cura, CRM e automação.',
     h1: 'Site para psicólogos',
     subtitle:
       'Modelo acolhedor e ético para psicólogos apresentarem sua formação, abordagem e facilitarem o agendamento de sessão online ou presencial.',
@@ -471,7 +471,7 @@ export const EXTRA_NICHES_2: NicheData[] = [
     ],
     seoTitle: 'Site para Nutricionistas | Lucca Miranda',
     seoDescription:
-      'Modelo de site para nutricionistas: agendamento de consulta e acompanhamento online ou presencial, CRM e automação sem promessa de resultado. Orçamento gratuito.',
+      'Modelo de site para nutricionistas: agendamento e acompanhamento online ou presencial, CRM e automação sem promessa de resultado.',
     h1: 'Site para nutricionistas',
     subtitle:
       'Modelo para nutricionistas apresentarem áreas de atuação, como funciona o acompanhamento e agendarem consultas online ou presenciais pelo WhatsApp.',
@@ -556,7 +556,7 @@ export const EXTRA_NICHES_2: NicheData[] = [
       'treino personalizado',
       'cref',
     ],
-    seoTitle: 'Site para Personal Trainers e Consultoria Online | Lucca Miranda',
+    seoTitle: 'Site para Personal Trainers | Lucca Miranda',
     seoDescription:
       'Modelo de site para personal trainers: planos de treino presencial e consultoria online, aula experimental no WhatsApp, CRM e automação. Orçamento gratuito.',
     h1: 'Site para personal trainers',

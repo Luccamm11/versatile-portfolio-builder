@@ -23,7 +23,7 @@ const Index = () => {
   usePageSeo({
     title: 'Lucca Miranda | Criação de Sites em Divinópolis e Brasil',
     description:
-      'Criação de sites profissionais, landing pages e lojas virtuais para empresas aparecerem no Google e receberem pedidos pelo WhatsApp. Divinópolis/MG e online para todo o Brasil.',
+      'Criação de sites profissionais, landing pages e lojas virtuais para aparecer no Google e receber pedidos no WhatsApp. Divinópolis/MG e todo o Brasil.',
     ogTitle: 'Lucca Miranda | Criação de Sites em Divinópolis e Brasil',
     ogDescription:
       'Sites profissionais para sua empresa ser encontrada no Google, passar confiança e receber contato pelo WhatsApp. Landing page por R$ 297.',

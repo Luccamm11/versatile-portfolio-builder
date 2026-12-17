@@ -560,7 +560,7 @@ export const EXTRA_NICHES_5: NicheData[] = [
     shortDescription:
       'Repertório organizado por estilo, vídeos de apresentações reais e orçamento por data do evento.',
     keywords: ['musico', 'musicos', 'banda', 'bandas', 'cantor', 'casamento musica', 'som ao vivo', 'dj'],
-    seoTitle: 'Site para Músicos, Cantores e Bandas para Eventos | Lucca Miranda',
+    seoTitle: 'Site para Músicos e Bandas | Lucca Miranda',
     seoDescription:
       'Modelo de site para músicos e bandas para eventos: repertório, vídeos e orçamento por data no WhatsApp, CRM e automação. Orçamento gratuito.',
     h1: 'Site para músicos e bandas para eventos',
@@ -639,7 +639,7 @@ export const EXTRA_NICHES_5: NicheData[] = [
     shortDescription:
       'Fotos dos ambientes, capacidade de convidados, consulta de disponibilidade e agendamento de visita.',
     keywords: ['salao de festas', 'espaco para eventos', 'sitio para eventos', 'chacara eventos', 'casa de festas'],
-    seoTitle: 'Site para Salões de Festas e Espaços para Eventos | Lucca Miranda',
+    seoTitle: 'Site para Salões de Festas e Eventos | Lucca Miranda',
     seoDescription:
       'Modelo de site para salões de festas e espaços para eventos: fotos, capacidade, disponibilidade e visita no WhatsApp, CRM e automação. Orçamento gratuito.',
     h1: 'Site para salões de festas e espaços para eventos',

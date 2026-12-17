@@ -106,7 +106,7 @@ const IntegratedSystemPage = () => {
   usePageSeo({
     title: 'Site, CRM e Automação Integrados | Lucca Miranda',
     description:
-      'Serviço completo e sob medida: site profissional para atrair no Google, CRM para organizar leads e orçamentos e automação para cuidar do retorno. Orçamento gratuito.',
+      'Serviço completo sob medida: site para atrair no Google, CRM para organizar leads e orçamentos e automação para cuidar do retorno. Orçamento gratuito.',
     ogTitle: 'Site, CRM e Automação Integrados | Lucca Miranda',
     ogDescription:
       'O site atrai e recebe o cliente, o CRM organiza quem chegou e a automação cuida do retorno. Um sistema só para a operação da sua empresa.',
