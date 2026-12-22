@@ -22,6 +22,7 @@ const AutomationPage = lazy(() => import("./pages/AutomationPage"));
 const AutomationExamplesPage = lazy(() => import("./pages/AutomationExamplesPage"));
 const IntegratedSystemPage = lazy(() => import("./pages/IntegratedSystemPage"));
 const LocalDivinopolisPage = lazy(() => import("./pages/LocalDivinopolisPage"));
+const Sites2027Page = lazy(() => import("./pages/Sites2027Page"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -59,6 +60,7 @@ const App = () => (
               <Route path="/automacao/exemplos" element={<AutomationExamplesPage />} />
               <Route path="/site-crm-automacao-integrado" element={<IntegratedSystemPage />} />
               <Route path="/criacao-de-sites-divinopolis" element={<LocalDivinopolisPage />} />
+              <Route path="/criacao-de-sites-2027" element={<Sites2027Page />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

@@ -18,6 +18,7 @@ import AutomationPage from './pages/AutomationPage';
 import AutomationExamplesPage from './pages/AutomationExamplesPage';
 import IntegratedSystemPage from './pages/IntegratedSystemPage';
 import LocalDivinopolisPage from './pages/LocalDivinopolisPage';
+import Sites2027Page from './pages/Sites2027Page';
 import NotFound from './pages/NotFound';
 import { NICHES } from './data/niches';
 export { SEO_ROUTES } from './seo-routes';
@@ -51,6 +52,7 @@ export function render(url: string): string {
               <Route path="/automacao/exemplos" element={<AutomationExamplesPage />} />
               <Route path="/site-crm-automacao-integrado" element={<IntegratedSystemPage />} />
               <Route path="/criacao-de-sites-divinopolis" element={<LocalDivinopolisPage />} />
+              <Route path="/criacao-de-sites-2027" element={<Sites2027Page />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </StaticRouter>

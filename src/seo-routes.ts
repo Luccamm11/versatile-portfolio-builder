@@ -583,6 +583,53 @@ const integratedFaqSchema = {
   ],
 };
 
+const sites2027FaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Quanto custa um site em 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Os valores de referência aqui são: landing page profissional por R$ 297 (pagamento único, sem mensalidade), site profissional a partir de R$ 645 (inicialmente sem mensalidade), loja virtual a partir de R$ 1.200 (mensalidade conforme o projeto) e CRM ou automação sob consulta. O orçamento é gratuito e o valor final é fechado antes de começar.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Vale a pena fazer site em 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sim. Redes sociais ajudam na vitrine do dia a dia, mas o site é o endereço próprio da empresa: organiza serviços, preços de referência, localização e contato no WhatsApp para quem pesquisa no Google ou em ferramentas de busca com IA.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'O que um site precisa ter em 2027 para funcionar bem?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Carregamento rápido no celular, textos claros que respondam o que o cliente procura, estrutura correta de títulos e metadados, informações reais de atendimento e botão de WhatsApp sempre acessível.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Tem mensalidade para manter o site no ar?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Na landing page de R$ 297, não há mensalidade (domínio e hospedagem ficam por minha conta, com manutenção gratuita por 1 ano). No site profissional, inicialmente não há mensalidade. Na loja virtual, no CRM e na automação, a mensalidade depende do projeto e é combinada antes de começar.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Como pedir um orçamento para o meu projeto?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Basta chamar no WhatsApp, contar o que sua empresa faz e qual objetivo você busca. O orçamento é gratuito e sem compromisso.',
+      },
+    },
+  ],
+};
+
 export const SEO_ROUTES: RouteSeoConfig[] = [
   {
     path: '/',
@@ -722,6 +769,18 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
       'Sites profissionais para empresas de Divinópolis e região serem encontradas no Google.',
     canonical: 'https://www.luccam.com.br/criacao-de-sites-divinopolis',
     schemas: [organizationSchema],
+  },
+  {
+    path: '/criacao-de-sites-2027',
+    outFile: 'criacao-de-sites-2027/index.html',
+    title: 'Criação de Sites em 2027 | Quanto Custa e o Que Muda | Lucca Miranda',
+    description:
+      'O que muda na criação de sites em 2027 (busca com IA, celular, velocidade) e quanto custa: landing page R$ 297, site a partir de R$ 645 e loja R$ 1.200.',
+    ogTitle: 'Criação de Sites em 2027 | Quanto Custa e o Que Muda | Lucca Miranda',
+    ogDescription:
+      'O que muda na criação de sites em 2027 e valores de referência: landing page R$ 297, site a partir de R$ 645 e loja virtual a partir de R$ 1.200.',
+    canonical: 'https://www.luccam.com.br/criacao-de-sites-2027',
+    schemas: [organizationSchema, sites2027FaqSchema],
   },
   {
     path: '/automacao',
