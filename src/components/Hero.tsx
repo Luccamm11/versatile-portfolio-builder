@@ -22,9 +22,9 @@ const Hero = () => {
             </h1>
 
             <p className="text-[17px] md:text-[18px] leading-[1.6] text-[#475467] dark:text-slate-300 max-w-[60ch]">
-              Eu crio sites sob medida para empresas apresentarem seu trabalho, aparecerem nas
-              buscas, converterem melhor quem vem de anúncios e receberem pedidos de orçamento pelo
-              WhatsApp — sem complicação.
+              Crio sites em Divinópolis e para empresas de todo o Brasil apresentarem seu trabalho,
+              aparecerem nas buscas, converterem melhor quem vem de anúncios e receberem pedidos de
+              orçamento pelo WhatsApp — sem complicação.
             </p>
 
             {/* Botões de ação */}

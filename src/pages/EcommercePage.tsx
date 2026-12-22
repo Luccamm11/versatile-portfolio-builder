@@ -121,8 +121,8 @@ const EcommercePage = () => {
               </h1>
 
               <p className="text-[17px] md:text-[18px] leading-[1.65] text-[#475467] dark:text-slate-300">
-                Catálogo organizado, pagamento online e contato pelo WhatsApp, sem depender só do
-                Instagram. A partir de R$ 1.200.
+                Sua loja virtual completa a partir de R$ 1.200, com catálogo organizado, pagamento
+                online e pedidos pelo WhatsApp, sem depender só do Instagram.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5 pt-1">

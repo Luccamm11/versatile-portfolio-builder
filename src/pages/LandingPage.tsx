@@ -150,8 +150,9 @@ const LandingPage = () => {
               </h1>
 
               <p className="text-[17px] md:text-[18px] leading-[1.65] text-[#475467] dark:text-slate-300">
-                Sua empresa no Google, com página profissional, botão direto de WhatsApp e sem
-                mensalidade. Pronta em menos de 24 horas.
+                Sua landing page profissional por R$ 297, em pagamento único e sem mensalidade, com
+                botão direto de WhatsApp e pronta em menos de 24 horas após a aprovação e o envio do
+                material.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
