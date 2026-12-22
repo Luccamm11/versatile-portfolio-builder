@@ -68,9 +68,9 @@ const LocalDivinopolisPage = () => {
               </h1>
 
               <p className="text-[17px] md:text-[18px] leading-[1.65] text-[#475467] dark:text-slate-300">
-                Sou o Lucca Miranda, de Divinópolis. Crio sites para empresas daqui e da região
-                aparecerem no Google, passarem confiança e receberem cliente direto no WhatsApp — e
-                atendo online todo o Brasil.
+                Sou o Lucca Miranda, criador de sites em Divinópolis. Desenvolvo páginas para
+                empresas daqui e da região aparecerem no Google, passarem confiança e receberem
+                contatos pelo WhatsApp — com atendimento online para todo o Brasil.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
@@ -143,6 +143,39 @@ const LocalDivinopolisPage = () => {
                 endereço e botão de WhatsApp. O Instagram continua importante — o site é o endereço
                 que você controla e que o Google mostra na busca.
               </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-white dark:bg-slate-900/40 border-t border-[#d0d5dd]/70 dark:border-slate-800">
+          <div className="container-page">
+            <div className="max-w-4xl rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-9 space-y-4">
+              <h2 className="text-2xl md:text-[28px] font-bold text-[#101828] dark:text-white">
+                Criador de sites em Divinópolis
+              </h2>
+              <p className="text-[16px] leading-[1.7] text-[#344054] dark:text-slate-200">
+                Lucca Miranda é criador de sites em Divinópolis/MG para empresas de todos os tipos
+                e tamanhos, na região e online em todo o Brasil. Desenvolve landing page por R$ 297
+                sem mensalidade, site profissional a partir de R$ 645, loja virtual a partir de R$
+                1.200 e CRM ou automação sob consulta. Peça seu orçamento gratuito pelo WhatsApp.
+              </p>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-sm font-semibold text-[#123c69] dark:text-sky-400">
+                <Link to="/landing-page" className="inline-flex items-center gap-1 hover:underline">
+                  Conhecer landing page por R$ 297 <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/criacao-de-sites"
+                  className="inline-flex items-center gap-1 hover:underline"
+                >
+                  Ver criação de sites profissionais <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/quanto-custa-criar-um-site"
+                  className="inline-flex items-center gap-1 hover:underline"
+                >
+                  Consultar tabela de preços <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
