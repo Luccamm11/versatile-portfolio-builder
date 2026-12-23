@@ -150,10 +150,10 @@ const homeFaqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Preciso já ter logo e fotos?',
+      name: 'Em 2027, minha empresa precisa de site ou só Instagram basta?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Se tiver, adianta; textos curtos organizo com você; logo do zero/foto à parte, combinado antes.',
+        text: 'Os dois fazem trabalhos diferentes. O Instagram mostra o dia a dia pra quem já conhece você. O site é onde o cliente que pesquisa no Google encontra preço, serviços e o botão de WhatsApp — inclusive de madrugada, comparando com o concorrente. Quem só tem Instagram não aparece nessa pesquisa.',
       },
     },
     {
@@ -448,42 +448,42 @@ const crmFaqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'O que é um CRM?',
+      name: 'O que é um CRM e para que serve?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'É um sistema para centralizar contatos, orçamentos, etapas de negociação e lembretes de retorno (follow-up), evitando que pedidos se percam em conversas soltas ou planilhas.',
+        text: 'É o sistema onde sua empresa organiza clientes, orçamentos e follow-ups num lugar só: quem chamou, o que pediu, quanto foi o orçamento e quando chamar de novo. Sem CRM, orçamento esquecido vira cliente perdido.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Quanto custa criar um CRM?',
+      name: 'Quanto custa um CRM para a minha empresa?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'O valor é sob consulta, conforme os módulos e integrações que sua empresa precisa. O orçamento é gratuito e eu confirmo o valor final com você antes de começar.',
+        text: 'Depende do que sua empresa precisa acompanhar. O CRM do Lucca é sob medida e sob consulta: o orçamento é gratuito e o valor final é definido depois de entender sua operação, antes de começar.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Serve para a minha empresa?',
+      name: 'Como escolher um CRM para minha empresa?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Serve para empresas de todos os tipos e tamanhos que atendem pelo WhatsApp ou recebem pedidos de orçamento e querem organizar o acompanhamento comercial sem depender da memória.',
+        text: 'Veja se ele acompanha o seu jeito de vender: origem do cliente (Google, Instagram, indicação), etapa do orçamento, lembrete de follow-up e histórico da conversa. Sistema cheio de tela que ninguém usa não resolve; o certo é o que sua equipe abre todo dia.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Integra com o WhatsApp?',
+      name: 'Qual a diferença entre CRM e ERP?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sim. O processo comercial é pensado junto com o WhatsApp — desde links diretos de conversa até registro e organização de atendimentos, conforme o escopo do projeto.',
+        text: 'CRM cuida do cliente e da venda (contatos, orçamentos, follow-up). ERP cuida da operação interna (estoque, financeiro, emissão). Empresa que perde cliente por falta de acompanhamento precisa primeiro de CRM.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Em quanto tempo fica pronto?',
+      name: 'Como implementar um CRM sem parar a empresa?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'O prazo é definido no orçamento, antes de começar, de acordo com o tamanho e os recursos do sistema.',
+        text: 'Começa pelo funil que já existe: cadastra os clientes atuais, define as etapas do orçamento e liga os lembretes de follow-up. Com site + CRM + automação integrados, quem chama pelo site já entra organizado no sistema.',
       },
     },
   ],

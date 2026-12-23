@@ -21,9 +21,9 @@ const faqs = [
       'Landing em menos de 24h após aprovação e material; site/loja com prazo no orçamento.',
   },
   {
-    question: 'Preciso já ter logo e fotos?',
+    question: 'Em 2027, minha empresa precisa de site ou só Instagram basta?',
     answer:
-      'Se tiver, adianta; textos curtos organizo com você; logo do zero/foto à parte, combinado antes.',
+      'Os dois fazem trabalhos diferentes. O Instagram mostra o dia a dia pra quem já conhece você. O site é onde o cliente que pesquisa no Google encontra preço, serviços e o botão de WhatsApp — inclusive de madrugada, comparando com o concorrente. Quem só tem Instagram não aparece nessa pesquisa.',
   },
   {
     question: 'Você atende só Divinópolis?',

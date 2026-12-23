@@ -46,29 +46,29 @@ const steps = [
 
 const faqs = [
   {
-    question: 'O que é um CRM?',
+    question: 'O que é um CRM e para que serve?',
     answer:
-      'É um sistema para centralizar contatos, orçamentos, etapas de negociação e lembretes de retorno (follow-up), evitando que pedidos se percam em conversas soltas ou planilhas.',
+      'É o sistema onde sua empresa organiza clientes, orçamentos e follow-ups num lugar só: quem chamou, o que pediu, quanto foi o orçamento e quando chamar de novo. Sem CRM, orçamento esquecido vira cliente perdido.',
   },
   {
-    question: 'Quanto custa criar um CRM?',
+    question: 'Quanto custa um CRM para a minha empresa?',
     answer:
-      'O valor é sob consulta, conforme os módulos e integrações que sua empresa precisa. O orçamento é gratuito e eu confirmo o valor final com você antes de começar.',
+      'Depende do que sua empresa precisa acompanhar. O CRM do Lucca é sob medida e sob consulta: o orçamento é gratuito e o valor final é definido depois de entender sua operação, antes de começar.',
   },
   {
-    question: 'Serve para a minha empresa?',
+    question: 'Como escolher um CRM para minha empresa?',
     answer:
-      'Serve para empresas de todos os tipos e tamanhos que atendem pelo WhatsApp ou recebem pedidos de orçamento e querem organizar o acompanhamento comercial sem depender da memória.',
+      'Veja se ele acompanha o seu jeito de vender: origem do cliente (Google, Instagram, indicação), etapa do orçamento, lembrete de follow-up e histórico da conversa. Sistema cheio de tela que ninguém usa não resolve; o certo é o que sua equipe abre todo dia.',
   },
   {
-    question: 'Integra com o WhatsApp?',
+    question: 'Qual a diferença entre CRM e ERP?',
     answer:
-      'Sim. O processo comercial é pensado junto com o WhatsApp — desde links diretos de conversa até registro e organização de atendimentos, conforme o escopo do projeto.',
+      'CRM cuida do cliente e da venda (contatos, orçamentos, follow-up). ERP cuida da operação interna (estoque, financeiro, emissão). Empresa que perde cliente por falta de acompanhamento precisa primeiro de CRM.',
   },
   {
-    question: 'Em quanto tempo fica pronto?',
+    question: 'Como implementar um CRM sem parar a empresa?',
     answer:
-      'O prazo é definido no orçamento, antes de começar, de acordo com o tamanho e os recursos do sistema.',
+      'Começa pelo funil que já existe: cadastra os clientes atuais, define as etapas do orçamento e liga os lembretes de follow-up. Com site + CRM + automação integrados, quem chama pelo site já entra organizado no sistema.',
   },
 ];
 
