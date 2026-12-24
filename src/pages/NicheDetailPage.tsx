@@ -290,6 +290,28 @@ const NicheDetailPage = ({ slug }: NicheDetailPageProps) => {
           </div>
         </section>
 
+        {niche.extraSeoSection && (
+          <section className="section-padding bg-white dark:bg-slate-900/40 border-t border-[#d0d5dd]/70 dark:border-slate-800">
+            <div className="container-page">
+              <div className="max-w-4xl rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-9 space-y-4">
+                <h2 className="text-2xl md:text-[30px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                  {niche.extraSeoSection.title}
+                </h2>
+                <div className="space-y-4">
+                  {niche.extraSeoSection.paragraphs.map((paragraph, index) => (
+                    <p
+                      key={index}
+                      className="text-[16px] leading-[1.7] text-[#344054] dark:text-slate-200"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className="section-padding bg-white dark:bg-slate-900/40">
           <div className="container-page space-y-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

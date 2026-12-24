@@ -36,6 +36,10 @@ export interface NicheData {
   automationTitle: string;
   automationDescription: string;
   automationHighlights: string[];
+  extraSeoSection?: {
+    title: string;
+    paragraphs: string[];
+  };
   faqs: NicheFaq[];
   whatsappMessage: string;
   extraLink?: {
@@ -215,6 +219,15 @@ export const BASE_NICHES: NicheData[] = [
       'Relatório semanal de atendimentos, planos ativos e cobranças gentis de mensalidade',
       'Aviso automático para clientes que passaram do prazo habitual de retorno',
     ],
+    extraSeoSection: {
+      title: 'Site para barbearia em 2027: agendamento que o cliente faz sozinho',
+      paragraphs: [
+        'Quem procura barbearia no Google quer três coisas antes de chamar: ver o trabalho, saber o preço e marcar o horário. Um site para barbearia junta isso numa página só — fotos dos cortes, serviços com valores, endereço, horário de funcionamento e o botão de agendamento sempre à mão, no celular.',
+        'Em 2027, a diferença não é só ter site: é o cliente conseguir marcar sem depender de resposta no WhatsApp. Com agendamento online, ele escolhe o serviço, o profissional e o horário livre, e a barbearia recebe tudo organizado. Dá pra ir além: confirmação só após pagamento antecipado pelo Pix ou cartão, lembrete automático antes do horário e um painel (CRM) com a agenda, os clientes e quem faz tempo que não volta.',
+        'Isso ataca o problema mais caro da barbearia: o cliente que marca e não aparece. Horário reservado com compromisso vale mais que horário prometido em conversa. E quem pesquisa de madrugada, fora do horário comercial, encontra a informação completa e já deixa o horário marcado — em vez de chamar a próxima barbearia da lista.',
+        'A Luccam cria site profissional para barbearias de todos os tamanhos, em Divinópolis, na região e online para todo o Brasil: página rápida no celular, feita para aparecer nas buscas do Google e gerar agendamento e contato pelo WhatsApp. Site a partir de R$ 645 e landing page por R$ 297, sem mensalidade; sistema de agendamento, CRM e automação são sob consulta, conforme o que a sua barbearia precisa. Orçamento gratuito, sem compromisso.',
+      ],
+    },
     faqs: [
       {
         question: 'O agendamento online está incluído na landing page de R$ 297?',
@@ -230,6 +243,31 @@ export const BASE_NICHES: NicheData[] = [
         question: 'Quanto tempo leva para ficar pronto?',
         answer:
           'A landing page fica pronta em menos de 24 horas após aprovação e envio do material. Site completo com agendamento tem prazo definido no orçamento.',
+      },
+      {
+        question: 'Quanto custa um site para barbearia?',
+        answer:
+          'Landing page R$ 297 sem mensalidade, site completo a partir de R$ 645; agendamento online, pagamento antecipado e CRM sob consulta. Orçamento gratuito, valor final definido antes de começar.',
+      },
+      {
+        question: 'Site para barbearia precisa de agendamento online?',
+        answer:
+          'Não é obrigatório, mas é o que mais ajuda: o cliente marca sozinho a qualquer hora. Pode começar só com site + botão de WhatsApp e adicionar depois.',
+      },
+      {
+        question: 'Dá para o cliente pagar antes de confirmar o horário?',
+        answer:
+          'Dá, Pix ou cartão, com aviso claro antes de pagar. Reduz falta de quem marca e não aparece.',
+      },
+      {
+        question: 'O site funciona bem no celular?',
+        answer:
+          'Sim, feito primeiro para o celular: rápido, botões de agendamento e WhatsApp sempre visíveis.',
+      },
+      {
+        question: 'Um site ajuda a barbearia a aparecer no Google?',
+        answer:
+          'Ajuda a ser encontrada com página própria, serviços, endereço e horário organizados. Ninguém pode prometer posição no Google.',
       },
     ],
     whatsappMessage:
