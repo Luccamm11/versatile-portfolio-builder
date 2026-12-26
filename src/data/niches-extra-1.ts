@@ -71,6 +71,14 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'Confirmação e lembrete automático de visita com endereço e nome do corretor',
       'Publicação organizada de novos imóveis para divulgação nas redes sociais',
     ],
+    extraSeoSection: {
+      title: 'Site para imobiliárias em 2027: imóvel encontrado no Google, contato direto no seu WhatsApp',
+      paragraphs: [
+        'Quem procura imóvel para comprar ou alugar pesquisa no Google antes de chamar qualquer imobiliária — compara opções, olha fotos, preço e bairro, e chama quem apresenta a informação clara. Em 2027 isso continua igual, só que com mais concorrência na mesma busca.',
+        'Um site profissional para a sua imobiliária coloca os imóveis organizados por tipo, bairro e faixa de preço, com foto, descrição completa e botão de WhatsApp em cada imóvel. O cliente já chega na conversa dizendo qual imóvel quer conhecer, sem você precisar responder as mesmas perguntas o dia inteiro.',
+        'E dá para ir além do site: com um CRM sob medida, cada interessado fica registrado com o imóvel que ele viu, o que foi conversado e quando fazer o próximo contato — ninguém some no meio das conversas. Site, CRM e automação podem trabalhar juntos, do primeiro clique até o fechamento.',
+      ],
+    },
     faqs: [
       {
         question: 'Consigo cadastrar novos imóveis ou atualizar os vendidos?',
@@ -86,6 +94,31 @@ export const EXTRA_NICHES_1: NicheData[] = [
         question: 'Quanto custa e em quanto tempo fica pronto?',
         answer:
           'Landing page por R$ 297 (menos de 24h após aprovação e material) e site profissional com vitrine a partir de R$ 645 com prazo fechado no orçamento gratuito.',
+      },
+      {
+        question: 'Quanto custa um site para imobiliária?',
+        answer:
+          'Site profissional a partir de R$ 645, landing page R$ 297 sem mensalidade; orçamento gratuito, valor final antes de começar.',
+      },
+      {
+        question: 'Como fazer um site para imobiliária que gere contato?',
+        answer:
+          'Imóveis organizados e filtráveis, página de cada imóvel completa, botão de WhatsApp visível e presença nas buscas do Google da cidade.',
+      },
+      {
+        question: 'Site para imobiliária precisa de CRM?',
+        answer:
+          'Não é obrigatório, mas ajuda quando o volume cresce; CRM e automação sob consulta.',
+      },
+      {
+        question: 'Já tenho Instagram e anuncio em portal. Preciso de site?',
+        answer:
+          'Portal/Instagram mostram no meio dos concorrentes; o site é seu endereço próprio, contato direto no WhatsApp sem intermediário.',
+      },
+      {
+        question: 'Em quanto tempo fica pronto?',
+        answer:
+          'Landing page em menos de 24 horas; site completo com prazo combinado no orçamento.',
       },
     ],
     whatsappMessage:
