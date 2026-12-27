@@ -192,6 +192,14 @@ export const EXTRA_NICHES_1: NicheData[] = [
       'Registro automático de formulários de avaliação na agenda e painel da recepção',
       'Lembrete programado para pacientes que ainda não concluíram orçamento de avaliação',
     ],
+    extraSeoSection: {
+      title: 'Site para dentistas em 2027: o paciente pesquisa antes de agendar',
+      paragraphs: [
+        'Quem procura um dentista hoje pesquisa no Google antes de ligar: compara tratamentos, localização, horários e a confiança que cada clínica passa. Um site para dentistas organiza isso num lugar só — especialidades e tratamentos explicados com clareza, endereço e como chegar, horários de atendimento e um botão direto para o WhatsApp da clínica, para o paciente pedir informações ou agendar sem fricção.',
+        'Em 2027, essa pesquisa tende a ser ainda mais rápida e pelo celular. Por isso o site precisa abrir rápido, ser fácil de ler na tela pequena e deixar o contato a um toque. Se a clínica quiser, dá para somar agendamento online e um CRM para acompanhar pacientes, lembretes de consulta e retornos — tudo sob consulta, no tamanho da operação.',
+        'Preços de referência do Lucca Miranda: landing page R$ 297 sem mensalidade, site a partir de R$ 645 e loja virtual a partir de R$ 1.200. O orçamento é gratuito e o valor final é definido depois de entender o que a clínica precisa.',
+      ],
+    },
     faqs: [
       {
         question: 'O conteúdo respeita as regras de publicidade odontológica?',
@@ -207,6 +215,31 @@ export const EXTRA_NICHES_1: NicheData[] = [
         question: 'Quanto custa e qual o prazo?',
         answer:
           'Landing page por R$ 297 (pronta em menos de 24h após aprovação e material) e site profissional a partir de R$ 645 com prazo fechado no orçamento gratuito.',
+      },
+      {
+        question: 'Quanto custa um site para dentista?',
+        answer:
+          'Depende do tamanho: uma landing page de apresentação e contato sai por R$ 297 sem mensalidade; um site completo da clínica, com páginas de tratamentos, a partir de R$ 645. CRM e automação são sob consulta. O orçamento é gratuito.',
+      },
+      {
+        question: 'O site ajuda o paciente a agendar?',
+        answer:
+          'Sim: o botão de WhatsApp leva direto para a conversa da clínica, e, se fizer sentido, dá para incluir agendamento online com confirmação e lembrete automático de consulta.',
+      },
+      {
+        question: 'Preciso trocar o Instagram da clínica pelo site?',
+        answer:
+          'Não. O Instagram mostra o dia a dia; o site é onde o paciente que pesquisou no Google encontra tratamentos, endereço, horários e contato organizados — e decide chamar.',
+      },
+      {
+        question: 'O site aparece no Google?',
+        answer:
+          'O site é construído com as boas práticas de SEO (títulos, textos e estrutura pensados para as buscas do nicho e da cidade). Posição no Google ninguém pode prometer; o trabalho é deixar a clínica encontrável e confiável quando o paciente pesquisar.',
+      },
+      {
+        question: 'Em quanto tempo fica pronto?',
+        answer:
+          'A landing page fica pronta em menos de 24 horas após o envio do material (logo e fotos). Site completo tem prazo definido no orçamento, conforme o tamanho.',
       },
     ],
     whatsappMessage:
