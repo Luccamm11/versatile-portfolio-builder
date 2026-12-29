@@ -73,6 +73,31 @@ const faqs = [
     answer:
       'Ajustes e evolução são combinados comigo conforme a necessidade, sem mensalidade obrigatória para manter o site no ar.',
   },
+  {
+    question: 'Qual o melhor criador de sites gratuito?',
+    answer:
+      'Ferramenta gratuita serve pra testar ideia, mas limita domínio, visual e Google; pra empresa, site profissional compensa: landing page a partir de R$ 297 sem mensalidade.',
+  },
+  {
+    question: 'Como criar um site profissional para a minha empresa?',
+    answer:
+      'Você passa logo, fotos e o que vende; o criador monta tudo e você aprova antes de publicar. Orçamento gratuito.',
+  },
+  {
+    question: 'Quanto custa contratar um criador de sites?',
+    answer:
+      'Landing page a partir de R$ 297, site a partir de R$ 645, loja a partir de R$ 1.200, valores de referência.',
+  },
+  {
+    question: 'Site feito em ferramenta gratuita aparece no Google?',
+    answer:
+      'Depende de texto, velocidade, estrutura e Perfil da Empresa; site profissional nasce com essas bases, sem promessa de posição.',
+  },
+  {
+    question: 'Em quanto tempo fica pronto?',
+    answer:
+      'Landing page em menos de 24 horas após o material; site e loja com prazo no orçamento.',
+  },
 ];
 
 const WebsiteCreationPage = () => {
@@ -264,6 +289,28 @@ const WebsiteCreationPage = () => {
                   </p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-white dark:bg-slate-900/40 border-t border-[#d0d5dd]/70 dark:border-slate-800">
+          <div className="container-page">
+            <div className="max-w-4xl rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-9 space-y-4">
+              <h2 className="text-2xl md:text-[30px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                Criador de sites profissional em 2027: feito pra você, sem você virar programador
+              </h2>
+              <p className="text-[16px] leading-[1.7] text-[#344054] dark:text-slate-200">
+                Quem pesquisa 'criador de sites' geralmente quer um site no ar sem dor de cabeça.
+                As ferramentas gratuitas resolvem o básico, mas o dono da empresa gasta horas
+                montando, o site fica parecido com o de todo mundo e nem sempre aparece no Google.
+                Em 2027, o cliente pesquisa, compara e decide a qualquer hora — inclusive de
+                madrugada — e chama quem encontra com informação clara. Com um criador de sites
+                profissional, a empresa recebe a página pronta, rápida no celular, com botão de
+                WhatsApp, textos pensados pra busca do Google e visual que passa confiança. Landing
+                page a partir de R$ 297 sem mensalidade (entrega em menos de 24 horas), site a
+                partir de R$ 645, loja virtual a partir de R$ 1.200. Orçamento gratuito pelo
+                WhatsApp.
+              </p>
             </div>
           </div>
         </section>

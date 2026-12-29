@@ -68,9 +68,11 @@ const LocalDivinopolisPage = () => {
               </h1>
 
               <p className="text-[17px] md:text-[18px] leading-[1.65] text-[#475467] dark:text-slate-300">
-                Sou o Lucca Miranda, criador de sites em Divinópolis. Trabalho com criação de sites
-                em Divinópolis e região para empresas aparecerem no Google, passarem confiança e
-                receberem contatos pelo WhatsApp — com atendimento online para todo o Brasil.
+                Criação de sites em Divinópolis para empresas de todos os tipos e tamanhos: site
+                profissional que aparece no Google, passa confiança e gera contato pelo WhatsApp.
+                Landing page a partir de R$ 297 sem mensalidade, site a partir de R$ 645 e loja
+                virtual a partir de R$ 1.200 — orçamento gratuito, valor final definido depois de
+                entender o que a sua empresa precisa.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3.5 pt-1">

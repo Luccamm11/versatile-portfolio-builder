@@ -219,6 +219,46 @@ const sitesFaqSchema = {
         text: 'Ajustes e evolução são combinados comigo conforme a necessidade, sem mensalidade obrigatória para manter o site no ar.',
       },
     },
+    {
+      '@type': 'Question',
+      name: 'Qual o melhor criador de sites gratuito?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Ferramenta gratuita serve pra testar ideia, mas limita domínio, visual e Google; pra empresa, site profissional compensa: landing page a partir de R$ 297 sem mensalidade.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Como criar um site profissional para a minha empresa?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Você passa logo, fotos e o que vende; o criador monta tudo e você aprova antes de publicar. Orçamento gratuito.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa contratar um criador de sites?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Landing page a partir de R$ 297, site a partir de R$ 645, loja a partir de R$ 1.200, valores de referência.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Site feito em ferramenta gratuita aparece no Google?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Depende de texto, velocidade, estrutura e Perfil da Empresa; site profissional nasce com essas bases, sem promessa de posição.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Em quanto tempo fica pronto?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Landing page em menos de 24 horas após o material; site e loja com prazo no orçamento.',
+      },
+    },
   ],
 };
 
