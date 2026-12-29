@@ -231,7 +231,7 @@ const landingFaqSchema = {
       name: 'O que é uma landing page?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'É uma página única focada num objetivo: apresentar sua empresa ou oferta e fazer o visitante chamar no WhatsApp, sem menu cheio de páginas.',
+        text: 'Página única para uma oferta, sem menu distraindo, levando direto ao contato.',
       },
     },
     {
@@ -239,7 +239,31 @@ const landingFaqSchema = {
       name: 'Qual a diferença entre landing page e site?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Landing page é uma página única, focada em uma oferta e em gerar conversa no WhatsApp, ideal para anúncios e serviços específicos. Site profissional apresenta a empresa inteira, com serviços, projetos, dúvidas e contato, e trabalha para ser encontrado no Google. Quem está começando pode iniciar pela landing page e evoluir depois.',
+        text: 'Site apresenta a empresa completa; landing page foca numa oferta e num botão.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Qual o preço de uma landing page?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'R$ 297, pagamento único, sem mensalidade, domínio/hospedagem por conta do Lucca, manutenção gratuita por 1 ano.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'O que colocar numa landing page para ela converter?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Oferta clara, preço visível, prova real, dúvidas respondidas e WhatsApp visível no celular.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Em quanto tempo fica pronta?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Menos de 24 horas após logo, fotos e informações.',
       },
     },
     {
@@ -248,14 +272,6 @@ const landingFaqSchema = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Aqui, R$ 297 em pagamento único, sem mensalidade, com domínio e hospedagem por minha conta e manutenção gratuita por 1 ano.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Em quanto tempo fica pronta?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Em menos de 24 horas após a aprovação e o envio do material (logo, fotos e informações da empresa).',
       },
     },
     {

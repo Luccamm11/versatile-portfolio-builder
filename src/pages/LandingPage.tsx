@@ -60,22 +60,32 @@ const faqs = [
   {
     question: 'O que é uma landing page?',
     answer:
-      'É uma página única focada num objetivo: apresentar sua empresa ou oferta e fazer o visitante chamar no WhatsApp, sem menu cheio de páginas.',
+      'Página única para uma oferta, sem menu distraindo, levando direto ao contato.',
   },
   {
     question: 'Qual a diferença entre landing page e site?',
     answer:
-      'Landing page é uma página única, focada em uma oferta e em gerar conversa no WhatsApp, ideal para anúncios e serviços específicos. Site profissional apresenta a empresa inteira, com serviços, projetos, dúvidas e contato, e trabalha para ser encontrado no Google. Quem está começando pode iniciar pela landing page e evoluir depois.',
+      'Site apresenta a empresa completa; landing page foca numa oferta e num botão.',
+  },
+  {
+    question: 'Qual o preço de uma landing page?',
+    answer:
+      'R$ 297, pagamento único, sem mensalidade, domínio/hospedagem por conta do Lucca, manutenção gratuita por 1 ano.',
+  },
+  {
+    question: 'O que colocar numa landing page para ela converter?',
+    answer:
+      'Oferta clara, preço visível, prova real, dúvidas respondidas e WhatsApp visível no celular.',
+  },
+  {
+    question: 'Em quanto tempo fica pronta?',
+    answer:
+      'Menos de 24 horas após logo, fotos e informações.',
   },
   {
     question: 'Quanto custa uma landing page?',
     answer:
       'Aqui, R$ 297 em pagamento único, sem mensalidade, com domínio e hospedagem por minha conta e manutenção gratuita por 1 ano.',
-  },
-  {
-    question: 'Em quanto tempo fica pronta?',
-    answer:
-      'Em menos de 24 horas após a aprovação e o envio do material (logo, fotos e informações da empresa).',
   },
   {
     question: 'Preciso já ter logo e fotos?',
@@ -350,6 +360,28 @@ const LandingPage = () => {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-white dark:bg-slate-900/40 border-t border-[#d0d5dd]/70 dark:border-slate-800">
+          <div className="container-page">
+            <div className="max-w-4xl rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-9 space-y-4">
+              <h2 className="text-2xl md:text-[30px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                Landing page em 2027: a página feita para o cliente chamar no WhatsApp
+              </h2>
+              <p className="text-[16px] leading-[1.7] text-[#344054] dark:text-slate-200">
+                Landing page é uma página única, feita para uma oferta só: quem chega nela entende
+                o que a empresa vende, quanto custa a partir de quanto, por que confiar e chama no
+                WhatsApp sem procurar botão. Em 2027, com o cliente pesquisando e comparando pelo
+                celular a qualquer hora, a landing page profissional precisa carregar rápido, dizer
+                o preço ou a faixa de preço com clareza, mostrar prova real (projetos, fotos,
+                avaliações quando existem) e ter um único caminho de contato. É diferente de um
+                site completo: o site apresenta a empresa inteira; a landing page fecha um pedido
+                específico — orçamento, agendamento ou venda. O Lucca Miranda cria landing pages
+                para empresas de todos os tipos e tamanhos, em Divinópolis, na região e online para
+                todas as cidades, com entrega em menos de 24 horas na oferta de entrada.
+              </p>
             </div>
           </div>
         </section>
