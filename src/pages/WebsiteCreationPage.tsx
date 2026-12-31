@@ -98,6 +98,31 @@ const faqs = [
     answer:
       'Landing page em menos de 24 horas após o material; site e loja com prazo no orçamento.',
   },
+  {
+    question: 'Quanto custa criar um site profissional?',
+    answer:
+      'Na Luccam: landing page por R$ 297 sem mensalidade (entrega em menos de 24 horas), site profissional a partir de R$ 645, loja virtual a partir de R$ 1.200 e CRM ou automação sob consulta. Orçamento gratuito.',
+  },
+  {
+    question: 'Quanto custa criar um site do zero?',
+    answer:
+      'Os valores de referência são: landing page R$ 297 sem mensalidade, site profissional a partir de R$ 645 e loja virtual a partir de R$ 1.200. O valor final é confirmado no orçamento gratuito antes de começar.',
+  },
+  {
+    question: 'Quanto custa manter um site por mês?',
+    answer:
+      'A landing page de R$ 297 não tem mensalidade, com domínio, hospedagem e manutenção gratuita por 1 ano. O site profissional inicialmente não tem mensalidade; na loja virtual, a mensalidade depende do projeto.',
+  },
+  {
+    question: 'É possível criar um site de graça?',
+    answer:
+      'É possível usar ferramentas gratuitas, mas elas limitam domínio próprio, visual e chances de aparecer bem no Google. Para empresa que quer passar confiança e receber contato no WhatsApp, o profissional compensa (landing page por R$ 297 sem mensalidade).',
+  },
+  {
+    question: 'Site profissional ou só Instagram?',
+    answer:
+      'Os dois juntos funcionam melhor: o Instagram mostra o dia a dia da empresa, enquanto o site profissional é o endereço próprio que aparece quando o cliente pesquisa no Google, com serviços, preços de referência e botão de WhatsApp.',
+  },
 ];
 
 const WebsiteCreationPage = () => {
@@ -310,6 +335,21 @@ const WebsiteCreationPage = () => {
                 page a partir de R$ 297 sem mensalidade (entrega em menos de 24 horas), site a
                 partir de R$ 645, loja virtual a partir de R$ 1.200. Orçamento gratuito pelo
                 WhatsApp.
+              </p>
+            </div>
+
+            <div className="max-w-4xl rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-9 space-y-4 mt-6">
+              <h2 className="text-2xl md:text-[30px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                Criação de sites profissionais em 2027
+              </h2>
+              <p className="text-[16px] leading-[1.7] text-[#344054] dark:text-slate-200">
+                Criação de sites profissionais em 2027 é para empresa que quer ser encontrada no
+                Google, passar confiança e receber contato pelo WhatsApp — de todos os tipos e
+                tamanhos, em Divinópolis, na região e online. O cliente pesquisa antes de chamar:
+                compara preço, serviço e avaliação, e chama quem encontra com informação clara, a
+                qualquer hora. Na Luccam: landing page R$ 297 sem mensalidade (menos de 24 horas),
+                site a partir de R$ 645, loja virtual a partir de R$ 1.200, CRM e automação sob
+                consulta. Orçamento gratuito, valor final antes de começar.
               </p>
             </div>
           </div>

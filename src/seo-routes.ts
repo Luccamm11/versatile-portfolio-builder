@@ -259,6 +259,46 @@ const sitesFaqSchema = {
         text: 'Landing page em menos de 24 horas após o material; site e loja com prazo no orçamento.',
       },
     },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa criar um site profissional?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Na Luccam: landing page por R$ 297 sem mensalidade (entrega em menos de 24 horas), site profissional a partir de R$ 645, loja virtual a partir de R$ 1.200 e CRM ou automação sob consulta. Orçamento gratuito.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa criar um site do zero?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Os valores de referência são: landing page R$ 297 sem mensalidade, site profissional a partir de R$ 645 e loja virtual a partir de R$ 1.200. O valor final é confirmado no orçamento gratuito antes de começar.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa manter um site por mês?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A landing page de R$ 297 não tem mensalidade, com domínio, hospedagem e manutenção gratuita por 1 ano. O site profissional inicialmente não tem mensalidade; na loja virtual, a mensalidade depende do projeto.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'É possível criar um site de graça?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'É possível usar ferramentas gratuitas, mas elas limitam domínio próprio, visual e chances de aparecer bem no Google. Para empresa que quer passar confiança e receber contato no WhatsApp, o profissional compensa (landing page por R$ 297 sem mensalidade).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Site profissional ou só Instagram?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Os dois juntos funcionam melhor: o Instagram mostra o dia a dia da empresa, enquanto o site profissional é o endereço próprio que aparece quando o cliente pesquisa no Google, com serviços, preços de referência e botão de WhatsApp.',
+      },
+    },
   ],
 };
 
@@ -375,6 +415,46 @@ const pricingFaqSchema = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Chama no WhatsApp, me conta o que sua empresa precisa e eu te passo o valor fechado, sem compromisso.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa a criação de um site?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Na Luccam, a landing page custa a partir de R$ 297 em pagamento único, sem mensalidade, o site profissional parte de R$ 645 e a loja virtual parte de R$ 1.200. CRM e automação são sob consulta, com orçamento gratuito.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa um site completo?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Um site profissional completo parte de R$ 645, inicialmente sem mensalidade, e uma loja virtual parte de R$ 1.200. O valor final é definido no orçamento gratuito, conforme o que a empresa precisa.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa ter um site por mês?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Na landing page de R$ 297 não há mensalidade: domínio e hospedagem ficam por conta do Lucca, com manutenção gratuita por 1 ano. No site profissional, inicialmente não há mensalidade; na loja virtual, a mensalidade depende do projeto.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa para manter um site?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A landing page já inclui domínio, hospedagem e manutenção gratuita por 1 ano, sem mensalidade. No site profissional e na loja virtual, eventuais custos de manutenção ou mensalidade são combinados no orçamento antes de começar.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Site simples e barato aparece no Google?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Um site simples, rápido e bem estruturado — como a landing page a partir de R$ 297 sem mensalidade e com manutenção de 1 ano inclusa — já nasce preparado para as buscas no Google e no Perfil da Empresa. Ninguém pode prometer posição no Google.',
       },
     },
   ],

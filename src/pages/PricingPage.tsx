@@ -106,6 +106,31 @@ const faqs = [
     answer:
       'Chama no WhatsApp, me conta o que sua empresa precisa e eu te passo o valor fechado, sem compromisso.',
   },
+  {
+    question: 'Quanto custa a criação de um site?',
+    answer:
+      'Na Luccam, a landing page custa a partir de R$ 297 em pagamento único, sem mensalidade, o site profissional parte de R$ 645 e a loja virtual parte de R$ 1.200. CRM e automação são sob consulta, com orçamento gratuito.',
+  },
+  {
+    question: 'Quanto custa um site completo?',
+    answer:
+      'Um site profissional completo parte de R$ 645, inicialmente sem mensalidade, e uma loja virtual parte de R$ 1.200. O valor final é definido no orçamento gratuito, conforme o que a empresa precisa.',
+  },
+  {
+    question: 'Quanto custa ter um site por mês?',
+    answer:
+      'Na landing page de R$ 297 não há mensalidade: domínio e hospedagem ficam por conta do Lucca, com manutenção gratuita por 1 ano. No site profissional, inicialmente não há mensalidade; na loja virtual, a mensalidade depende do projeto.',
+  },
+  {
+    question: 'Quanto custa para manter um site?',
+    answer:
+      'A landing page já inclui domínio, hospedagem e manutenção gratuita por 1 ano, sem mensalidade. No site profissional e na loja virtual, eventuais custos de manutenção ou mensalidade são combinados no orçamento antes de começar.',
+  },
+  {
+    question: 'Site simples e barato aparece no Google?',
+    answer:
+      'Um site simples, rápido e bem estruturado — como a landing page a partir de R$ 297 sem mensalidade e com manutenção de 1 ano inclusa — já nasce preparado para as buscas no Google e no Perfil da Empresa. Ninguém pode prometer posição no Google.',
+  },
 ];
 
 const PricingPage = () => {
@@ -376,6 +401,25 @@ const PricingPage = () => {
                 sua cidade. Pra empresa que quer receber pedido pelo WhatsApp, o custo de não ser
                 encontrado sai mais caro. Por isso a landing page aqui é pagamento único, sem
                 mensalidade: você paga uma vez e a página é sua.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-white dark:bg-slate-900/40 border-t border-[#d0d5dd]/70 dark:border-slate-800">
+          <div className="container-page">
+            <div className="max-w-4xl rounded-[20px] bg-[#eef3f7] dark:bg-slate-900 border border-[#d0d5dd]/80 dark:border-slate-800 p-7 md:p-9 space-y-4">
+              <h2 className="text-2xl md:text-[30px] leading-[1.2] font-bold text-[#101828] dark:text-white">
+                Quanto custa um site em 2027? Preço claro, sem mensalidade escondida
+              </h2>
+              <p className="text-[16px] leading-[1.7] text-[#344054] dark:text-slate-200">
+                Quem pesquisa 'quanto custa um site' quer um número pra decidir — e a resposta
+                honesta é: depende do que a empresa precisa, mas dá pra ter referência clara antes
+                de pedir orçamento. Na Luccam, landing page a partir de R$ 297 sem mensalidade
+                (domínio e hospedagem por conta do Lucca, manutenção gratuita por 1 ano, entrega em
+                menos de 24 horas), site profissional a partir de R$ 645 e loja virtual a partir de
+                R$ 1.200. CRM e automação são sob consulta. Orçamento gratuito, valor final definido
+                antes de começar — sem surpresa depois.
               </p>
             </div>
           </div>
