@@ -435,6 +435,12 @@ export const EXTRA_NICHES_2: NicheData[] = [
       'Organização de agenda com envio automático do link da videochamada e recibos mensais',
       'Mensagem de resposta inicial quando você estiver em atendimento informando horário de retorno',
     ],
+    extraSeoSection: {
+      title: 'Site para psicólogos em 2027',
+      paragraphs: [
+        'Quem procura um psicólogo hoje pesquisa antes de chamar: lê sobre a abordagem, confere se atende online ou presencial, vê a cidade e só então manda mensagem. Em 2027, o site para psicólogos é onde essa decisão acontece — página própria, clara e rápida no celular, que apresenta o profissional, as áreas de atendimento e o caminho direto para agendar pelo WhatsApp. Reúne abordagem, demandas atendidas, formato online/presencial, endereço, horários e botão de WhatsApp, sem depender de rede social. Na Luccam: landing page a partir de R$ 297 sem mensalidade (menos de 24 horas), site completo a partir de R$ 645, CRM e automação sob consulta. Orçamento gratuito, valor final antes de começar.',
+      ],
+    },
     faqs: [
       {
         question: 'O modelo segue o código de ética da psicologia?',
@@ -450,6 +456,31 @@ export const EXTRA_NICHES_2: NicheData[] = [
         question: 'Quanto custa e qual o prazo?',
         answer:
           'Landing page por R$ 297 (menos de 24h após aprovação e material) e site profissional a partir de R$ 645 com prazo fechado no orçamento gratuito.',
+      },
+      {
+        question: 'Quanto custa um site para psicólogo?',
+        answer:
+          'Na Luccam: landing page a partir de R$ 297 em pagamento único e sem mensalidade, site completo a partir de R$ 645, e CRM ou automação sob consulta. O orçamento é gratuito e o valor final é definido antes de começar.',
+      },
+      {
+        question: 'Site para psicólogo ajuda a conseguir pacientes?',
+        answer:
+          'O site organiza sua apresentação, abordagem, CRP, horários e botão de WhatsApp para quem pesquisa no Google decidir chamar com segurança. Ninguém pode prometer posição no Google nem quantidade de pacientes.',
+      },
+      {
+        question: 'Atendo só online, preciso de site?',
+        answer:
+          'Sim, ajuda bastante: quem busca terapia online pesquisa no Google e quer ver formação, abordagem, sigilo e forma de agendamento em uma página própria, sem depender apenas do alcance das redes sociais.',
+      },
+      {
+        question: 'O que um site para consultório precisa ter?',
+        answer:
+          'Apresentação do profissional com CRP, abordagem e demandas atendidas, formato de atendimento (online ou presencial), endereço e horários (quando presencial), dúvidas comuns e botão discreto de WhatsApp.',
+      },
+      {
+        question: 'Em quanto tempo fica pronto?',
+        answer:
+          'A landing page fica pronta em menos de 24 horas após aprovação e envio do material (logo, fotos e informações). O site completo tem prazo definido no orçamento gratuito, antes de começar.',
       },
     ],
     whatsappMessage:
