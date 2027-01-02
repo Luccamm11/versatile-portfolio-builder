@@ -299,6 +299,46 @@ const sitesFaqSchema = {
         text: 'Os dois juntos funcionam melhor: o Instagram mostra o dia a dia da empresa, enquanto o site profissional é o endereço próprio que aparece quando o cliente pesquisa no Google, com serviços, preços de referência e botão de WhatsApp.',
       },
     },
+    {
+      '@type': 'Question',
+      name: 'O que é um site institucional?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'É a apresentação oficial da empresa na internet: quem ela é, o que faz, serviços, onde atende e como falar com ela — com endereço próprio, rápido no celular e preparado para ser encontrado no Google.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Quanto custa criar um site institucional?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Na Luccam: site institucional a partir de R$ 645 sem mensalidade inicial, landing page R$ 297 sem mensalidade (entrega em menos de 24 horas), loja virtual a partir de R$ 1.200 e CRM ou automação sob consulta. Orçamento gratuito, valor final antes de começar.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Qual a diferença entre site institucional e landing page?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'O site institucional apresenta a empresa inteira, com páginas de serviços, fotos/portfólio, localização e contato (a partir de R$ 645). A landing page é uma página única focada em uma oferta ou serviço específico, levando direto ao WhatsApp (R$ 297 sem mensalidade).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Site institucional tem mensalidade?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Na Luccam, o site institucional parte de R$ 645 sem mensalidade inicial. A landing page de R$ 297 também não tem mensalidade (domínio, hospedagem e manutenção gratuita por 1 ano). Loja virtual, CRM e automação têm condições definidas no orçamento gratuito.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'O que um site institucional precisa ter?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Apresentação da empresa, serviços, fotos/portfólio, localização, perguntas frequentes (FAQ), formulário e botão de WhatsApp visível no celular — tudo organizado em um endereço próprio, sem depender de rede social.',
+      },
+    },
   ],
 };
 
